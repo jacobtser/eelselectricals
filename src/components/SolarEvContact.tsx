@@ -11,7 +11,7 @@ export function SolarEvContact({
   className?: string;
 }) {
   const href = solarEvWaLink(
-    "Hello PhaseForge, I'd like to speak with your solar & backup power specialist about a solar, inverter or battery project.",
+    "Hello EELS, I'd like to speak with your solar & backup power specialist about a solar, inverter or battery project.",
   );
 
   return (
@@ -34,7 +34,7 @@ export function SolarEvContact({
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-widest text-forge-300">
+          <p className="text-xs font-semibold uppercase tracking-widest text-forge-accent-300">
             Solar &amp; backup power specialist
           </p>
           <h2

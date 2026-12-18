@@ -57,7 +57,7 @@ export function CartContents({
   if (lines.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-white/15 bg-ink-900/40 p-12 text-center">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-volt-500/10 text-volt-300 ring-1 ring-volt-400/20">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-volt-500/10 text-accent-300 ring-1 ring-volt-400/20">
           <CartIcon className="h-7 w-7" />
         </span>
         <h2 className="mt-5 font-display text-xl font-bold text-white">Your cart is empty</h2>
@@ -68,12 +68,12 @@ export function CartContents({
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-5 py-3 font-bold text-ink-950 transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-5 py-3 font-bold text-on-accent transition-transform hover:-translate-y-0.5"
           >
             Browse the shop <ArrowRightIcon className="h-4 w-4" />
           </Link>
           <a
-            href={waLink("Hello PhaseForge, I'm looking for an electrical item — can you help?")}
+            href={waLink("Hello EELS, I'm looking for an electrical item — can you help?")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-bold text-[#052e16] transition-transform hover:-translate-y-0.5"
@@ -189,7 +189,7 @@ export function CartContents({
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="text-sm font-bold text-white">
-                    <Link href={`/shop/${product.slug}`} className="hover:text-volt-300">
+                    <Link href={`/shop/${product.slug}`} className="hover:text-accent-300">
                       {product.name}
                     </Link>
                   </h2>
@@ -231,7 +231,7 @@ export function CartContents({
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <Link
             href="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-volt-300 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-300 hover:underline"
           >
             <ArrowRightIcon className="h-4 w-4 rotate-180" /> Continue shopping
           </Link>
@@ -374,7 +374,7 @@ export function CartContents({
                   onClick={payWithPaystack}
                   disabled={paying}
                   aria-busy={paying}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-5 py-3.5 font-bold text-ink-950 transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-5 py-3.5 font-bold text-on-accent transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70"
                 >
                   <ShieldIcon className="h-5 w-5" />
                   {paying ? "Opening Paystack…" : `Pay ${formatGHS(subtotal)} securely`}
@@ -385,7 +385,7 @@ export function CartContents({
                 </p>
               </>
             ) : (
-              <p className="rounded-xl border border-forge-400/20 bg-forge-500/10 px-3 py-2.5 text-xs leading-relaxed text-forge-200">
+              <p className="rounded-xl border border-forge-400/20 bg-forge-500/10 px-3 py-2.5 text-xs leading-relaxed text-forge-accent-200">
                 This cart includes items priced on request. Send the order on WhatsApp so we can
                 confirm those prices before payment.
               </p>
@@ -419,7 +419,7 @@ export function CartContents({
         </div>
 
         {hasSolar && (
-          <p className="mt-3 rounded-lg border border-forge-400/20 bg-forge-500/10 px-3 py-2 text-xs leading-relaxed text-forge-200">
+          <p className="mt-3 rounded-lg border border-forge-400/20 bg-forge-500/10 px-3 py-2 text-xs leading-relaxed text-forge-accent-200">
             Your cart includes solar/backup equipment, so this order goes straight to our solar
             &amp; EV specialist on {site.solarEv.label}.
           </p>
@@ -444,15 +444,15 @@ export function CartContents({
 
         <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-mist-300">
           <li className="flex items-center gap-2.5">
-            <TruckIcon className="h-4 w-4 shrink-0 text-volt-400" /> Greater Accra &amp; nationwide
+            <TruckIcon className="h-4 w-4 shrink-0 text-accent-400" /> Greater Accra &amp; nationwide
             delivery
           </li>
           <li className="flex items-center gap-2.5">
-            <CheckIcon className="h-4 w-4 shrink-0 text-forge-400" /> Genuine, boxed stock only
+            <CheckIcon className="h-4 w-4 shrink-0 text-forge-accent-400" /> Genuine, boxed stock only
           </li>
           <li className="flex items-center gap-2.5">
             <PhoneIcon className="h-4 w-4 shrink-0 text-emerald-400" /> Prefer to talk?{" "}
-            <a href={`tel:${site.phones[0].tel}`} className="hover:text-volt-300">
+            <a href={`tel:${site.phones[0].tel}`} className="hover:text-accent-300">
               {site.phones[0].label}
             </a>
           </li>

@@ -8,7 +8,7 @@ import { submissionStatuses } from "@/lib/types";
 import { MailIcon, PhoneIcon, TrashIcon, WhatsAppIcon } from "./Icons";
 
 const statusStyle: Record<SubmissionStatus, string> = {
-  new: "bg-volt-500/15 text-volt-300 ring-volt-400/30",
+  new: "bg-volt-500/15 text-accent-300 ring-volt-400/30",
   contacted: "bg-indigo-500/15 text-indigo-300 ring-indigo-400/30",
   scheduled: "bg-amber-500/15 text-amber-300 ring-amber-400/30",
   in_progress: "bg-sky-500/15 text-sky-300 ring-sky-400/30",
@@ -101,7 +101,7 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                   <button
                     type="button"
                     onClick={() => setOpenId(open ? null : r.id)}
-                    className="truncate text-left font-semibold text-white hover:text-volt-300"
+                    className="truncate text-left font-semibold text-white hover:text-accent-300"
                   >
                     {r.name}
                   </button>
@@ -116,7 +116,7 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                       </span>
                     )}
                     {r.referral && (
-                      <span className="rounded bg-volt-500/10 px-1.5 py-0.5 text-[10px] text-volt-300">
+                      <span className="rounded bg-volt-500/10 px-1.5 py-0.5 text-[10px] text-accent-300">
                         via {r.referral}
                       </span>
                     )}
@@ -155,14 +155,14 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                 <div className="flex items-center gap-2 lg:justify-end">
                   <a
                     href={`tel:${r.phone}`}
-                    className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mist-300 hover:border-volt-400/50 hover:text-volt-300"
+                    className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mist-300 hover:border-volt-400/50 hover:text-accent-300"
                     aria-label={`Call ${r.name}`}
                   >
                     <PhoneIcon className="h-4 w-4" />
                   </a>
                   <a
                     href={`mailto:${r.email}`}
-                    className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mist-300 hover:border-volt-400/50 hover:text-volt-300"
+                    className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mist-300 hover:border-volt-400/50 hover:text-accent-300"
                     aria-label={`Email ${r.name}`}
                   >
                     <MailIcon className="h-4 w-4" />
@@ -171,7 +171,7 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                     href={`https://wa.me/${r.phone.replace(/[^\d]/g, "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mist-300 hover:border-[#25D366]/60 hover:text-[#25D366]"
+                    className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-mist-300 hover:border-[#25D366]/60 hover:text-wa-accent"
                     aria-label={`WhatsApp ${r.name}`}
                   >
                     <WhatsAppIcon className="h-4 w-4" />

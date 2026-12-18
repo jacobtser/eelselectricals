@@ -151,7 +151,7 @@ export const products: Product[] = [
     ],
     description:
       "Single-pole miniature circuit breaker for lighting and socket circuits. DIN-rail mount, fits standard distribution boards. The go-to breaker for residential and light commercial work.",
-    notes: "Pairs with the PhaseForge 12-way distribution board. Compatible with all standard 35 mm DIN rails.",
+    notes: "Pairs with the EELS 12-way distribution board. Compatible with all standard 35 mm DIN rails.",
     warranty: "24 months, manufacturer defect",
     art: "mcb",
   },
@@ -273,8 +273,8 @@ export const products: Product[] = [
   },
   {
     slug: "12-way-distribution-board",
-    name: "PhaseForge 12-Way Distribution Board",
-    brand: "PhaseForge",
+    name: "EELS 12-Way Distribution Board",
+    brand: "EELS",
     price: 240,
     unit: "unit",
     stock: "in",
@@ -566,7 +566,7 @@ export const products: Product[] = [
       { label: "Warranty", value: "25-year performance, 12-year product" },
     ],
     description:
-      "High-output mono panel sized for Ghanaian sunshine. The core of most PhaseForge rooftop and hybrid backup installations.",
+      "High-output mono panel sized for Ghanaian sunshine. The core of most EELS rooftop and hybrid backup installations.",
     notes: "Mounting rails and clamps sold separately. Ask us for a free system sizing.",
     warranty: "12-year product / 25-year performance",
     art: "solar",
@@ -976,7 +976,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 1.5 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 1.5 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -998,7 +998,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 2.5 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 2.5 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1020,7 +1020,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 4 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 4 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1042,7 +1042,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 6 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 6 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1064,7 +1064,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 10 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 10 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1086,7 +1086,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 16 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 16 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1108,7 +1108,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 25 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 25 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1130,7 +1130,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 35 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 35 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1152,7 +1152,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 50 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 50 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1174,7 +1174,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 70 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 70 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1196,7 +1196,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 95 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 95 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1218,7 +1218,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 120 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 120 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1240,7 +1240,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 150 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 150 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1262,7 +1262,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 185 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 185 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1284,7 +1284,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 240 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 240 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1306,7 +1306,7 @@ export const products: Product[] = [
       { label: "Spec", value: "450/750 V or 0.6/1 kV" },
       { label: "Spec", value: "standard colours. Domestic/commercial/industrial wiring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 300 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
+    description: "Product from the EELS expanded catalogue. 300 mm² pure copper, PVC insulated, 450/750 V or 0.6/1 kV, standard colours. Domestic/commercial/industrial wiring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1327,7 +1327,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PVC" },
       { label: "Spec", value: "for surface or conduit domestic/commercial circuits." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 1.5 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
+    description: "Product from the EELS expanded catalogue. 1.5 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1348,7 +1348,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PVC" },
       { label: "Spec", value: "for surface or conduit domestic/commercial circuits." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 2.5 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
+    description: "Product from the EELS expanded catalogue. 2.5 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1369,7 +1369,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PVC" },
       { label: "Spec", value: "for surface or conduit domestic/commercial circuits." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 4 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
+    description: "Product from the EELS expanded catalogue. 4 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1390,7 +1390,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PVC" },
       { label: "Spec", value: "for surface or conduit domestic/commercial circuits." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 6 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
+    description: "Product from the EELS expanded catalogue. 6 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1411,7 +1411,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PVC" },
       { label: "Spec", value: "for surface or conduit domestic/commercial circuits." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 10 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
+    description: "Product from the EELS expanded catalogue. 10 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1432,7 +1432,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PVC" },
       { label: "Spec", value: "for surface or conduit domestic/commercial circuits." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 16 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
+    description: "Product from the EELS expanded catalogue. 16 mm² twin + earth, PVC, for surface or conduit domestic/commercial circuits..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1454,7 +1454,7 @@ export const products: Product[] = [
       { label: "Spec", value: "for appliances" },
       { label: "Spec", value: "motors" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 1.5 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
+    description: "Product from the EELS expanded catalogue. 1.5 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1476,7 +1476,7 @@ export const products: Product[] = [
       { label: "Spec", value: "for appliances" },
       { label: "Spec", value: "motors" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 2.5 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
+    description: "Product from the EELS expanded catalogue. 2.5 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1498,7 +1498,7 @@ export const products: Product[] = [
       { label: "Spec", value: "for appliances" },
       { label: "Spec", value: "motors" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 4 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
+    description: "Product from the EELS expanded catalogue. 4 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1520,7 +1520,7 @@ export const products: Product[] = [
       { label: "Spec", value: "for appliances" },
       { label: "Spec", value: "motors" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 6 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
+    description: "Product from the EELS expanded catalogue. 6 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1542,7 +1542,7 @@ export const products: Product[] = [
       { label: "Spec", value: "for appliances" },
       { label: "Spec", value: "motors" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 10 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
+    description: "Product from the EELS expanded catalogue. 10 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1564,7 +1564,7 @@ export const products: Product[] = [
       { label: "Spec", value: "for appliances" },
       { label: "Spec", value: "motors" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 16 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
+    description: "Product from the EELS expanded catalogue. 16 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1586,7 +1586,7 @@ export const products: Product[] = [
       { label: "Spec", value: "for appliances" },
       { label: "Spec", value: "motors" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 25 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
+    description: "Product from the EELS expanded catalogue. 25 mm² flexible copper, PVC or rubber, for appliances, motors, extensions..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1608,7 +1608,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PVC sheath" },
       { label: "Spec", value: "0.6/1 kV." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. XLPE insulation, steel wire armour, PVC sheath, 0.6/1 kV..",
+    description: "Product from the EELS expanded catalogue. XLPE insulation, steel wire armour, PVC sheath, 0.6/1 kV..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1629,7 +1629,7 @@ export const products: Product[] = [
       { label: "Spec", value: "circuit integrity" },
       { label: "Spec", value: "BS/IEC standards." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Fire survival, circuit integrity, BS/IEC standards..",
+    description: "Product from the EELS expanded catalogue. Fire survival, circuit integrity, BS/IEC standards..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1650,7 +1650,7 @@ export const products: Product[] = [
       { label: "Spec", value: "magnesium oxide insulation" },
       { label: "Spec", value: "high temperature." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Copper sheath, magnesium oxide insulation, high temperature..",
+    description: "Product from the EELS expanded catalogue. Copper sheath, magnesium oxide insulation, high temperature..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1670,7 +1670,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Overhead distribution" },
       { label: "Spec", value: "various sizes." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Overhead distribution, various sizes..",
+    description: "Product from the EELS expanded catalogue. Overhead distribution, various sizes..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1690,7 +1690,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Phase + concentric neutral" },
       { label: "Spec", value: "service entry." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Phase + concentric neutral, service entry..",
+    description: "Product from the EELS expanded catalogue. Phase + concentric neutral, service entry..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1710,7 +1710,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Pairs/triads" },
       { label: "Spec", value: "overall or individual screen." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Pairs/triads, overall or individual screen..",
+    description: "Product from the EELS expanded catalogue. Pairs/triads, overall or individual screen..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1730,7 +1730,7 @@ export const products: Product[] = [
       { label: "Spec", value: "0.5–1.5 mm²" },
       { label: "Spec", value: "twisted pairs." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 0.5–1.5 mm², twisted pairs..",
+    description: "Product from the EELS expanded catalogue. 0.5–1.5 mm², twisted pairs..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1750,7 +1750,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Extra flexible copper" },
       { label: "Spec", value: "rubber insulation." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Extra flexible copper, rubber insulation..",
+    description: "Product from the EELS expanded catalogue. Extra flexible copper, rubber insulation..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1770,7 +1770,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Water resistant" },
       { label: "Spec", value: "various sizes." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Water resistant, various sizes..",
+    description: "Product from the EELS expanded catalogue. Water resistant, various sizes..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1789,7 +1789,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Heavy duty outdoor/industrial flexible." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Heavy duty outdoor/industrial flexible..",
+    description: "Product from the EELS expanded catalogue. Heavy duty outdoor/industrial flexible..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1810,7 +1810,7 @@ export const products: Product[] = [
       { label: "Spec", value: "DC 1.5 kV" },
       { label: "Spec", value: "double insulated." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. UV, DC 1.5 kV, double insulated..",
+    description: "Product from the EELS expanded catalogue. UV, DC 1.5 kV, double insulated..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1830,7 +1830,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UTP/FTP/STP" },
       { label: "Spec", value: "305 m boxes." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. UTP/FTP/STP, 305 m boxes..",
+    description: "Product from the EELS expanded catalogue. UTP/FTP/STP, 305 m boxes..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1850,7 +1850,7 @@ export const products: Product[] = [
       { label: "Spec", value: "CCTV/TV" },
       { label: "Spec", value: "various lengths." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. CCTV/TV, various lengths..",
+    description: "Product from the EELS expanded catalogue. CCTV/TV, various lengths..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1870,7 +1870,7 @@ export const products: Product[] = [
       { label: "Spec", value: "OFC or CCA" },
       { label: "Spec", value: "various AWG." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. OFC or CCA, various AWG..",
+    description: "Product from the EELS expanded catalogue. OFC or CCA, various AWG..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1890,7 +1890,7 @@ export const products: Product[] = [
       { label: "Spec", value: "W/m ratings" },
       { label: "Spec", value: "freeze protection / process." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. W/m ratings, freeze protection / process..",
+    description: "Product from the EELS expanded catalogue. W/m ratings, freeze protection / process..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -1909,7 +1909,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Compatible with busduct systems." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Compatible with busduct systems..",
+    description: "Product from the EELS expanded catalogue. Compatible with busduct systems..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -1931,7 +1931,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 6A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 6A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -1953,7 +1953,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 6A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 6A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -1975,7 +1975,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 6A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 6A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -1997,7 +1997,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 10A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 10A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2019,7 +2019,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 10A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 10A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2041,7 +2041,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 10A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 10A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2063,7 +2063,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 16A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 16A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2085,7 +2085,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 16A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 16A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2107,7 +2107,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 16A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 16A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2129,7 +2129,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 20A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 20A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2151,7 +2151,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 20A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 20A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2173,7 +2173,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 20A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 20A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2195,7 +2195,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 25A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 25A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2217,7 +2217,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 25A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 25A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2239,7 +2239,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 25A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 25A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2261,7 +2261,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 32A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 32A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2283,7 +2283,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 32A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 32A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2305,7 +2305,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 32A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 32A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2327,7 +2327,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 40A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 40A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2349,7 +2349,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 40A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 40A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2371,7 +2371,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 40A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 40A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2393,7 +2393,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 50A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 50A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2415,7 +2415,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 50A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 50A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2437,7 +2437,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 50A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 50A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2459,7 +2459,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 63A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 63A, 1P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2481,7 +2481,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 63A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 63A, 2P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2503,7 +2503,7 @@ export const products: Product[] = [
       { label: "Spec", value: "C-curve" },
       { label: "Spec", value: "6 kA or 10 kA" }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 63A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
+    description: "Product from the EELS expanded catalogue. 63A, 3P, C-curve, 6 kA or 10 kA, 230/400 V. Domestic/commercial protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2525,7 +2525,7 @@ export const products: Product[] = [
       { label: "Spec", value: "adjustable" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 80A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. 80A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2547,7 +2547,7 @@ export const products: Product[] = [
       { label: "Spec", value: "adjustable" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 100A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. 100A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2569,7 +2569,7 @@ export const products: Product[] = [
       { label: "Spec", value: "adjustable" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 125A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. 125A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2591,7 +2591,7 @@ export const products: Product[] = [
       { label: "Spec", value: "adjustable" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 160A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. 160A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2613,7 +2613,7 @@ export const products: Product[] = [
       { label: "Spec", value: "adjustable" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 200A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. 200A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2635,7 +2635,7 @@ export const products: Product[] = [
       { label: "Spec", value: "adjustable" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 250A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. 250A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2657,7 +2657,7 @@ export const products: Product[] = [
       { label: "Spec", value: "adjustable" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 320A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. 320A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2679,7 +2679,7 @@ export const products: Product[] = [
       { label: "Spec", value: "adjustable" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 400A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. 400A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2701,7 +2701,7 @@ export const products: Product[] = [
       { label: "Spec", value: "adjustable" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 630A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. 630A frame, thermal-magnetic or electronic trip, adjustable, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2722,7 +2722,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Type AC/A" },
       { label: "Spec", value: "domestic/commercial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Residual current, Type AC/A, domestic/commercial..",
+    description: "Product from the EELS expanded catalogue. Residual current, Type AC/A, domestic/commercial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "rcd",
@@ -2741,7 +2741,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Higher residual for fire risk reduction." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Higher residual for fire risk reduction..",
+    description: "Product from the EELS expanded catalogue. Higher residual for fire risk reduction..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "rcd",
@@ -2761,7 +2761,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Combined MCB+RCD" },
       { label: "Spec", value: "space saving." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Combined MCB+RCD, space saving..",
+    description: "Product from the EELS expanded catalogue. Combined MCB+RCD, space saving..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "rcd",
@@ -2781,7 +2781,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Arc fault detection" },
       { label: "Spec", value: "fire safety." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Arc fault detection, fire safety..",
+    description: "Product from the EELS expanded catalogue. Arc fault detection, fire safety..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2802,7 +2802,7 @@ export const products: Product[] = [
       { label: "Spec", value: "poles" },
       { label: "Spec", value: "Uc." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Surge protection, poles, Uc..",
+    description: "Product from the EELS expanded catalogue. Surge protection, poles, Uc..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2821,7 +2821,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "gG/aM characteristics." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. gG/aM characteristics..",
+    description: "Product from the EELS expanded catalogue. gG/aM characteristics..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2840,7 +2840,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "DIN rail or bolted." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. DIN rail or bolted..",
+    description: "Product from the EELS expanded catalogue. DIN rail or bolted..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2859,7 +2859,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Load break / switch-disconnector." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Load break / switch-disconnector..",
+    description: "Product from the EELS expanded catalogue. Load break / switch-disconnector..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2879,7 +2879,7 @@ export const products: Product[] = [
       { label: "Spec", value: "On-load or off-load" },
       { label: "Spec", value: "open transition." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. On-load or off-load, open transition..",
+    description: "Product from the EELS expanded catalogue. On-load or off-load, open transition..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "changer",
@@ -2900,7 +2900,7 @@ export const products: Product[] = [
       { label: "Spec", value: "interlocking" },
       { label: "Spec", value: "commercial/industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Controller, interlocking, commercial/industrial..",
+    description: "Product from the EELS expanded catalogue. Controller, interlocking, commercial/industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "changer",
@@ -2920,7 +2920,7 @@ export const products: Product[] = [
       { label: "Spec", value: "3-phase motor starting" },
       { label: "Spec", value: "bypass option." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 3-phase motor starting, bypass option..",
+    description: "Product from the EELS expanded catalogue. 3-phase motor starting, bypass option..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -2942,7 +2942,7 @@ export const products: Product[] = [
       { label: "Spec", value: "overload" },
       { label: "Spec", value: "enclosure." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Timer, contactors, overload, enclosure..",
+    description: "Product from the EELS expanded catalogue. Timer, contactors, overload, enclosure..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -2962,7 +2962,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Coil 230 V / 400 V" },
       { label: "Spec", value: "auxiliaries." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Coil 230 V / 400 V, auxiliaries..",
+    description: "Product from the EELS expanded catalogue. Coil 230 V / 400 V, auxiliaries..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -2981,7 +2981,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Direct mount or separate." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Direct mount or separate..",
+    description: "Product from the EELS expanded catalogue. Direct mount or separate..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -3001,7 +3001,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Adjustable current" },
       { label: "Spec", value: "magnetic." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Adjustable current, magnetic..",
+    description: "Product from the EELS expanded catalogue. Adjustable current, magnetic..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -3021,7 +3021,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Dry or oil" },
       { label: "Spec", value: "400 V." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Dry or oil, 400 V..",
+    description: "Product from the EELS expanded catalogue. Dry or oil, 400 V..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -3041,7 +3041,7 @@ export const products: Product[] = [
       { label: "Spec", value: "CT input" },
       { label: "Spec", value: "automatic switching." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. CT input, automatic switching..",
+    description: "Product from the EELS expanded catalogue. CT input, automatic switching..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -3061,7 +3061,7 @@ export const products: Product[] = [
       { label: "Spec", value: "A rating" },
       { label: "Spec", value: "3-phase." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. A rating, 3-phase..",
+    description: "Product from the EELS expanded catalogue. A rating, 3-phase..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -3082,7 +3082,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3103,7 +3103,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3124,7 +3124,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3145,7 +3145,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3166,7 +3166,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3187,7 +3187,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3208,7 +3208,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3229,7 +3229,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3250,7 +3250,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3271,7 +3271,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3292,7 +3292,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3313,7 +3313,7 @@ export const products: Product[] = [
       { label: "Spec", value: "white/ivory/metallic finishes" },
       { label: "Spec", value: "grid or moulded." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial plate switch, white/ivory/metallic finishes, grid or moulded..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3334,7 +3334,7 @@ export const products: Product[] = [
       { label: "Spec", value: "shuttered" },
       { label: "Spec", value: "optional neon/USB." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. BS 1363, shuttered, optional neon/USB..",
+    description: "Product from the EELS expanded catalogue. BS 1363, shuttered, optional neon/USB..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3355,7 +3355,7 @@ export const products: Product[] = [
       { label: "Spec", value: "shuttered" },
       { label: "Spec", value: "optional neon/USB." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. BS 1363, shuttered, optional neon/USB..",
+    description: "Product from the EELS expanded catalogue. BS 1363, shuttered, optional neon/USB..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3374,7 +3374,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "BS 1363 shuttered." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. BS 1363 shuttered..",
+    description: "Product from the EELS expanded catalogue. BS 1363 shuttered..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3393,7 +3393,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Combined power + charging." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Combined power + charging..",
+    description: "Product from the EELS expanded catalogue. Combined power + charging..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3413,7 +3413,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Neon" },
       { label: "Spec", value: "DP switch." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Neon, DP switch..",
+    description: "Product from the EELS expanded catalogue. Neon, DP switch..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3432,7 +3432,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "With or without socket." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. With or without socket..",
+    description: "Product from the EELS expanded catalogue. With or without socket..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3451,7 +3451,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Ceiling fan control." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Ceiling fan control..",
+    description: "Product from the EELS expanded catalogue. Ceiling fan control..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3470,7 +3470,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "LED compatible options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. LED compatible options..",
+    description: "Product from the EELS expanded catalogue. LED compatible options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3490,7 +3490,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Bathroom" },
       { label: "Spec", value: "ceiling mounted." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Bathroom, ceiling mounted..",
+    description: "Product from the EELS expanded catalogue. Bathroom, ceiling mounted..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3509,7 +3509,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "High level switching." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. High level switching..",
+    description: "Product from the EELS expanded catalogue. High level switching..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3528,7 +3528,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Illuminated options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Illuminated options..",
+    description: "Product from the EELS expanded catalogue. Illuminated options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3548,7 +3548,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Single/double" },
       { label: "Spec", value: "Cat6." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Single/double, Cat6..",
+    description: "Product from the EELS expanded catalogue. Single/double, Cat6..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3567,7 +3567,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Coaxial outlet." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Coaxial outlet..",
+    description: "Product from the EELS expanded catalogue. Coaxial outlet..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3586,7 +3586,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Bathroom IP44." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Bathroom IP44..",
+    description: "Product from the EELS expanded catalogue. Bathroom IP44..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3606,7 +3606,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Outdoor" },
       { label: "Spec", value: "sealed." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Outdoor, sealed..",
+    description: "Product from the EELS expanded catalogue. Outdoor, sealed..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3626,7 +3626,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Outdoor" },
       { label: "Spec", value: "hinged lid." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Outdoor, hinged lid..",
+    description: "Product from the EELS expanded catalogue. Outdoor, hinged lid..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3646,7 +3646,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Pop-up or flush" },
       { label: "Spec", value: "power+data." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Pop-up or flush, power+data..",
+    description: "Product from the EELS expanded catalogue. Pop-up or flush, power+data..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3666,7 +3666,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Grid plates" },
       { label: "Spec", value: "interchangeable modules." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Grid plates, interchangeable modules..",
+    description: "Product from the EELS expanded catalogue. Grid plates, interchangeable modules..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3686,7 +3686,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Energy saving" },
       { label: "Spec", value: "commercial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Energy saving, commercial..",
+    description: "Product from the EELS expanded catalogue. Energy saving, commercial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -3705,7 +3705,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Bell circuit supply." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Bell circuit supply..",
+    description: "Product from the EELS expanded catalogue. Bell circuit supply..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -3725,7 +3725,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Loop-in" },
       { label: "Spec", value: "3-plate." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Loop-in, 3-plate..",
+    description: "Product from the EELS expanded catalogue. Loop-in, 3-plate..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -3744,7 +3744,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Straight or angled." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Straight or angled..",
+    description: "Product from the EELS expanded catalogue. Straight or angled..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -3765,7 +3765,7 @@ export const products: Product[] = [
       { label: "Spec", value: "ceiling rose" },
       { label: "Spec", value: "holder." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Flex, ceiling rose, holder..",
+    description: "Product from the EELS expanded catalogue. Flex, ceiling rose, holder..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -3784,7 +3784,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Dry lining or solid wall." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Dry lining or solid wall..",
+    description: "Product from the EELS expanded catalogue. Dry lining or solid wall..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -3803,7 +3803,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Plasterboard mounting." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Plasterboard mounting..",
+    description: "Product from the EELS expanded catalogue. Plasterboard mounting..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -3822,7 +3822,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Industrial domestic look." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Industrial domestic look..",
+    description: "Product from the EELS expanded catalogue. Industrial domestic look..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3842,7 +3842,7 @@ export const products: Product[] = [
       { label: "Spec", value: "230/400 V" },
       { label: "Spec", value: "panel or trailing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 230/400 V, panel or trailing..",
+    description: "Product from the EELS expanded catalogue. 230/400 V, panel or trailing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3861,7 +3861,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Higher current industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Higher current industrial..",
+    description: "Product from the EELS expanded catalogue. Higher current industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3881,7 +3881,7 @@ export const products: Product[] = [
       { label: "Spec", value: "High power" },
       { label: "Spec", value: "IP67." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. High power, IP67..",
+    description: "Product from the EELS expanded catalogue. High power, IP67..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3900,7 +3900,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Matching plugs." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Matching plugs..",
+    description: "Product from the EELS expanded catalogue. Matching plugs..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3919,7 +3919,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "With cable." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. With cable..",
+    description: "Product from the EELS expanded catalogue. With cable..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -3939,7 +3939,7 @@ export const products: Product[] = [
       { label: "Spec", value: "IP68" },
       { label: "Spec", value: "various thread." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. IP68, various thread..",
+    description: "Product from the EELS expanded catalogue. IP68, various thread..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -3960,7 +3960,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PG" },
       { label: "Spec", value: "indoor/outdoor." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Metric &amp; PG, indoor/outdoor..",
+    description: "Product from the EELS expanded catalogue. Metric &amp; PG, indoor/outdoor..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -3980,7 +3980,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Zone 1/2" },
       { label: "Spec", value: "Ex d / Ex e." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Zone 1/2, Ex d / Ex e..",
+    description: "Product from the EELS expanded catalogue. Zone 1/2, Ex d / Ex e..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -4000,7 +4000,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Zone rated" },
       { label: "Spec", value: "industrial hazardous." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Zone rated, industrial hazardous..",
+    description: "Product from the EELS expanded catalogue. Zone rated, industrial hazardous..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -4020,7 +4020,7 @@ export const products: Product[] = [
       { label: "Spec", value: "LED" },
       { label: "Spec", value: "Zone 1/2." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. LED, Zone 1/2..",
+    description: "Product from the EELS expanded catalogue. LED, Zone 1/2..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -4039,7 +4039,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Ex e / Ex d." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Ex e / Ex d..",
+    description: "Product from the EELS expanded catalogue. Ex e / Ex d..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4059,7 +4059,7 @@ export const products: Product[] = [
       { label: "Spec", value: "AC3" },
       { label: "Spec", value: "coil options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. AC3, coil options..",
+    description: "Product from the EELS expanded catalogue. AC3, coil options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -4078,7 +4078,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "MV or heavy LV." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. MV or heavy LV..",
+    description: "Product from the EELS expanded catalogue. MV or heavy LV..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -4097,7 +4097,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Withdraw able or fixed." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Withdraw able or fixed..",
+    description: "Product from the EELS expanded catalogue. Withdraw able or fixed..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4116,7 +4116,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Sandwich or air insulated." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Sandwich or air insulated..",
+    description: "Product from the EELS expanded catalogue. Sandwich or air insulated..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -4136,7 +4136,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Dry type" },
       { label: "Spec", value: "indoor." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Dry type, indoor..",
+    description: "Product from the EELS expanded catalogue. Dry type, indoor..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4155,7 +4155,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "11/0.4 kV etc." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 11/0.4 kV etc..",
+    description: "Product from the EELS expanded catalogue. 11/0.4 kV etc..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4174,7 +4174,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "SF6 or solid insulated." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. SF6 or solid insulated..",
+    description: "Product from the EELS expanded catalogue. SF6 or solid insulated..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4193,7 +4193,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "11–33 kV." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 11–33 kV..",
+    description: "Product from the EELS expanded catalogue. 11–33 kV..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4213,7 +4213,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Accuracy class" },
       { label: "Spec", value: "burden." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Accuracy class, burden..",
+    description: "Product from the EELS expanded catalogue. Accuracy class, burden..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -4232,7 +4232,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Single/three phase." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Single/three phase..",
+    description: "Product from the EELS expanded catalogue. Single/three phase..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -4253,7 +4253,7 @@ export const products: Product[] = [
       { label: "Spec", value: "earth fault" },
       { label: "Spec", value: "differential." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Overcurrent, earth fault, differential..",
+    description: "Product from the EELS expanded catalogue. Overcurrent, earth fault, differential..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -4272,7 +4272,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Industrial control." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Industrial control..",
+    description: "Product from the EELS expanded catalogue. Industrial control..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -4292,7 +4292,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Start/Stop/E-Stop" },
       { label: "Spec", value: "multiple buttons." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Start/Stop/E-Stop, multiple buttons..",
+    description: "Product from the EELS expanded catalogue. Start/Stop/E-Stop, multiple buttons..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -4312,7 +4312,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Twist release" },
       { label: "Spec", value: "NC contacts." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Twist release, NC contacts..",
+    description: "Product from the EELS expanded catalogue. Twist release, NC contacts..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -4332,7 +4332,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Multiple colours" },
       { label: "Spec", value: "24/230 V." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Multiple colours, 24/230 V..",
+    description: "Product from the EELS expanded catalogue. Multiple colours, 24/230 V..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -4351,7 +4351,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Maintained/momentary." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Maintained/momentary..",
+    description: "Product from the EELS expanded catalogue. Maintained/momentary..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -4371,7 +4371,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Multi-pole" },
       { label: "Spec", value: "off-load/on-load." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Multi-pole, off-load/on-load..",
+    description: "Product from the EELS expanded catalogue. Multi-pole, off-load/on-load..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -4391,7 +4391,7 @@ export const products: Product[] = [
       { label: "Spec", value: "IP67" },
       { label: "Spec", value: "industrial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. IP67, industrial..",
+    description: "Product from the EELS expanded catalogue. IP67, industrial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -4412,7 +4412,7 @@ export const products: Product[] = [
       { label: "Spec", value: "NPN/PNP" },
       { label: "Spec", value: "NO/NC." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Inductive, NPN/PNP, NO/NC..",
+    description: "Product from the EELS expanded catalogue. Inductive, NPN/PNP, NO/NC..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -4431,7 +4431,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Various sensing distances." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Various sensing distances..",
+    description: "Product from the EELS expanded catalogue. Various sensing distances..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -4451,7 +4451,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Cable or rigid" },
       { label: "Spec", value: "multiple points." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Cable or rigid, multiple points..",
+    description: "Product from the EELS expanded catalogue. Cable or rigid, multiple points..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -4471,7 +4471,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Adjustable" },
       { label: "Spec", value: "4–20 mA option." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Adjustable, 4–20 mA option..",
+    description: "Product from the EELS expanded catalogue. Adjustable, 4–20 mA option..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -4490,7 +4490,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "With transmitter options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. With transmitter options..",
+    description: "Product from the EELS expanded catalogue. With transmitter options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -4509,7 +4509,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "SSR/relay output." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. SSR/relay output..",
+    description: "Product from the EELS expanded catalogue. SSR/relay output..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -4529,7 +4529,7 @@ export const products: Product[] = [
       { label: "Spec", value: "AC/DC control" },
       { label: "Spec", value: "zero cross." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. AC/DC control, zero cross..",
+    description: "Product from the EELS expanded catalogue. AC/DC control, zero cross..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -4549,7 +4549,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Vector control" },
       { label: "Spec", value: "EMC filter options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Vector control, EMC filter options..",
+    description: "Product from the EELS expanded catalogue. Vector control, EMC filter options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -4569,7 +4569,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Inside delta" },
       { label: "Spec", value: "bypass." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Inside delta, bypass..",
+    description: "Product from the EELS expanded catalogue. Inside delta, bypass..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -4590,7 +4590,7 @@ export const products: Product[] = [
       { label: "Spec", value: "speed" },
       { label: "Spec", value: "encoder." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Torque, speed, encoder..",
+    description: "Product from the EELS expanded catalogue. Torque, speed, encoder..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -4611,7 +4611,7 @@ export const products: Product[] = [
       { label: "Spec", value: "AI/AO" },
       { label: "Spec", value: "communication." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. DI/DO, AI/AO, communication..",
+    description: "Product from the EELS expanded catalogue. DI/DO, AI/AO, communication..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -4632,7 +4632,7 @@ export const products: Product[] = [
       { label: "Spec", value: "serial" },
       { label: "Spec", value: "IP65 front." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Ethernet, serial, IP65 front..",
+    description: "Product from the EELS expanded catalogue. Ethernet, serial, IP65 front..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -4652,7 +4652,7 @@ export const products: Product[] = [
       { label: "Spec", value: "5–24 port" },
       { label: "Spec", value: "DIN rail." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 5–24 port, DIN rail..",
+    description: "Product from the EELS expanded catalogue. 5–24 port, DIN rail..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -4673,7 +4673,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Profibus" },
       { label: "Spec", value: "Ethernet/IP." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Modbus, Profibus, Ethernet/IP..",
+    description: "Product from the EELS expanded catalogue. Modbus, Profibus, Ethernet/IP..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -4693,7 +4693,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Touch" },
       { label: "Spec", value: "fanless options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Touch, fanless options..",
+    description: "Product from the EELS expanded catalogue. Touch, fanless options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -4714,7 +4714,7 @@ export const products: Product[] = [
       { label: "Spec", value: "gland plates" },
       { label: "Spec", value: "mounting plate." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Wall/floor, gland plates, mounting plate..",
+    description: "Product from the EELS expanded catalogue. Wall/floor, gland plates, mounting plate..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4733,7 +4733,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Corrosion resistant." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Corrosion resistant..",
+    description: "Product from the EELS expanded catalogue. Corrosion resistant..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4752,7 +4752,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Food / marine / chemical." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Food / marine / chemical..",
+    description: "Product from the EELS expanded catalogue. Food / marine / chemical..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4772,7 +4772,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Screw or spring" },
       { label: "Spec", value: "multi-level." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Screw or spring, multi-level..",
+    description: "Product from the EELS expanded catalogue. Screw or spring, multi-level..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4791,7 +4791,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Various ways." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Various ways..",
+    description: "Product from the EELS expanded catalogue. Various ways..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4810,7 +4810,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "25x25 to 100x100 mm." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 25x25 to 100x100 mm..",
+    description: "Product from the EELS expanded catalogue. 25x25 to 100x100 mm..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -4829,7 +4829,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Cable management." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Cable management..",
+    description: "Product from the EELS expanded catalogue. Cable management..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -4848,7 +4848,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Screw or adhesive." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Screw or adhesive..",
+    description: "Product from the EELS expanded catalogue. Screw or adhesive..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -4867,7 +4867,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Heat shrink or clip-on." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Heat shrink or clip-on..",
+    description: "Product from the EELS expanded catalogue. Heat shrink or clip-on..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -4886,7 +4886,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Panel / enclosure." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Panel / enclosure..",
+    description: "Product from the EELS expanded catalogue. Panel / enclosure..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4905,7 +4905,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "NO/NC." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. NO/NC..",
+    description: "Product from the EELS expanded catalogue. NO/NC..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -4924,7 +4924,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Various CFM." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Various CFM..",
+    description: "Product from the EELS expanded catalogue. Various CFM..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -4943,7 +4943,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Door switch option." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Door switch option..",
+    description: "Product from the EELS expanded catalogue. Door switch option..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -4964,7 +4964,7 @@ export const products: Product[] = [
       { label: "Spec", value: "CCT options" },
       { label: "Spec", value: "dimmable." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Recessed, CCT options, dimmable..",
+    description: "Product from the EELS expanded catalogue. Recessed, CCT options, dimmable..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -4984,7 +4984,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UFO or linear" },
       { label: "Spec", value: "120–150 lm/W." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. UFO or linear, 120–150 lm/W..",
+    description: "Product from the EELS expanded catalogue. UFO or linear, 120–150 lm/W..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -5003,7 +5003,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Warehouse / workshop." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Warehouse / workshop..",
+    description: "Product from the EELS expanded catalogue. Warehouse / workshop..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -5023,7 +5023,7 @@ export const products: Product[] = [
       { label: "Spec", value: "1.2 m / 1.5 m" },
       { label: "Spec", value: "IP20/IP65." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 1.2 m / 1.5 m, IP20/IP65..",
+    description: "Product from the EELS expanded catalogue. 1.2 m / 1.5 m, IP20/IP65..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -5043,7 +5043,7 @@ export const products: Product[] = [
       { label: "Spec", value: "IP65" },
       { label: "Spec", value: "for wet areas." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. IP65, for wet areas..",
+    description: "Product from the EELS expanded catalogue. IP65, for wet areas..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -5063,7 +5063,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Photocell option" },
       { label: "Spec", value: "photocell." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Photocell option, photocell..",
+    description: "Product from the EELS expanded catalogue. Photocell option, photocell..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -5083,7 +5083,7 @@ export const products: Product[] = [
       { label: "Spec", value: "IP65/66" },
       { label: "Spec", value: "bracket." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. IP65/66, bracket..",
+    description: "Product from the EELS expanded catalogue. IP65/66, bracket..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -5103,7 +5103,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Round/oval" },
       { label: "Spec", value: "emergency option." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Round/oval, emergency option..",
+    description: "Product from the EELS expanded catalogue. Round/oval, emergency option..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -5122,7 +5122,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "For existing luminaires." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. For existing luminaires..",
+    description: "Product from the EELS expanded catalogue. For existing luminaires..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -5142,7 +5142,7 @@ export const products: Product[] = [
       { label: "Spec", value: "LED" },
       { label: "Spec", value: "3 h." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. LED, 3 h..",
+    description: "Product from the EELS expanded catalogue. LED, 3 h..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -5162,7 +5162,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Autonomy" },
       { label: "Spec", value: "monitoring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Autonomy, monitoring..",
+    description: "Product from the EELS expanded catalogue. Autonomy, monitoring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -5181,7 +5181,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "1-phase / 3-phase track." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 1-phase / 3-phase track..",
+    description: "Product from the EELS expanded catalogue. 1-phase / 3-phase track..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -5201,7 +5201,7 @@ export const products: Product[] = [
       { label: "Spec", value: "IP20/IP65" },
       { label: "Spec", value: "various CCT." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. IP20/IP65, various CCT..",
+    description: "Product from the EELS expanded catalogue. IP20/IP65, various CCT..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -5220,7 +5220,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Dimmable options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Dimmable options..",
+    description: "Product from the EELS expanded catalogue. Dimmable options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -5239,7 +5239,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Dusk to dawn." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Dusk to dawn..",
+    description: "Product from the EELS expanded catalogue. Dusk to dawn..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5259,7 +5259,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PIR/Microwave" },
       { label: "Spec", value: "1–10 V or relay." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. PIR/Microwave, 1–10 V or relay..",
+    description: "Product from the EELS expanded catalogue. PIR/Microwave, 1–10 V or relay..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5278,7 +5278,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Constant light control." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Constant light control..",
+    description: "Product from the EELS expanded catalogue. Constant light control..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5297,7 +5297,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Zone 1/2." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Zone 1/2..",
+    description: "Product from the EELS expanded catalogue. Zone 1/2..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -5317,7 +5317,7 @@ export const products: Product[] = [
       { label: "Spec", value: "IP54/65" },
       { label: "Spec", value: "sealed." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. IP54/65, sealed..",
+    description: "Product from the EELS expanded catalogue. IP54/65, sealed..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -5337,7 +5337,7 @@ export const products: Product[] = [
       { label: "Spec", value: "High CRI" },
       { label: "Spec", value: "adjustable." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. High CRI, adjustable..",
+    description: "Product from the EELS expanded catalogue. High CRI, adjustable..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -5357,7 +5357,7 @@ export const products: Product[] = [
       { label: "Spec", value: "6000–60000 counts" },
       { label: "Spec", value: "logging options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 6000–60000 counts, logging options..",
+    description: "Product from the EELS expanded catalogue. 6000–60000 counts, logging options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5378,7 +5378,7 @@ export const products: Product[] = [
       { label: "Spec", value: "inrush" },
       { label: "Spec", value: "power." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. True RMS, inrush, power..",
+    description: "Product from the EELS expanded catalogue. True RMS, inrush, power..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5399,7 +5399,7 @@ export const products: Product[] = [
       { label: "Spec", value: "DAR" },
       { label: "Spec", value: "ramp." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. PI, DAR, ramp..",
+    description: "Product from the EELS expanded catalogue. PI, DAR, ramp..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5418,7 +5418,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Soil resistivity." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Soil resistivity..",
+    description: "Product from the EELS expanded catalogue. Soil resistivity..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5439,7 +5439,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Zs" },
       { label: "Spec", value: "PFC." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Ze, Zs, PFC..",
+    description: "Product from the EELS expanded catalogue. Ze, Zs, PFC..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5459,7 +5459,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Trip time" },
       { label: "Spec", value: "trip current." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Trip time, trip current..",
+    description: "Product from the EELS expanded catalogue. Trip time, trip current..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5479,7 +5479,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Combined tests" },
       { label: "Spec", value: "reporting." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Combined tests, reporting..",
+    description: "Product from the EELS expanded catalogue. Combined tests, reporting..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5498,7 +5498,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Electrical inspection." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Electrical inspection..",
+    description: "Product from the EELS expanded catalogue. Electrical inspection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5519,7 +5519,7 @@ export const products: Product[] = [
       { label: "Spec", value: "transients" },
       { label: "Spec", value: "logging." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Harmonics, transients, logging..",
+    description: "Product from the EELS expanded catalogue. Harmonics, transients, logging..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5538,7 +5538,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Live/dead cable tracing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Live/dead cable tracing..",
+    description: "Product from the EELS expanded catalogue. Live/dead cable tracing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5557,7 +5557,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Cable fault distance." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Cable fault distance..",
+    description: "Product from the EELS expanded catalogue. Cable fault distance..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5576,7 +5576,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Contact and non-contact." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Contact and non-contact..",
+    description: "Product from the EELS expanded catalogue. Contact and non-contact..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5595,7 +5595,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Up to 500 kV options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Up to 500 kV options..",
+    description: "Product from the EELS expanded catalogue. Up to 500 kV options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5614,7 +5614,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Nm range for terminals." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Nm range for terminals..",
+    description: "Product from the EELS expanded catalogue. Nm range for terminals..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5634,7 +5634,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Battery or manual" },
       { label: "Spec", value: "dies." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Battery or manual, dies..",
+    description: "Product from the EELS expanded catalogue. Battery or manual, dies..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5653,7 +5653,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Cu/Al up to 400 mm²." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Cu/Al up to 400 mm²..",
+    description: "Product from the EELS expanded catalogue. Cu/Al up to 400 mm²..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5672,7 +5672,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "0.05–10 mm²." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 0.05–10 mm²..",
+    description: "Product from the EELS expanded catalogue. 0.05–10 mm²..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5693,7 +5693,7 @@ export const products: Product[] = [
       { label: "Spec", value: "long nose" },
       { label: "Spec", value: "side cutters." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Combination, long nose, side cutters..",
+    description: "Product from the EELS expanded catalogue. Combination, long nose, side cutters..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5712,7 +5712,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "SL/PH/PZ/TX." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. SL/PH/PZ/TX..",
+    description: "Product from the EELS expanded catalogue. SL/PH/PZ/TX..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5731,7 +5731,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "1000 V rated." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 1000 V rated..",
+    description: "Product from the EELS expanded catalogue. 1000 V rated..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -5750,7 +5750,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "With leaders." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. With leaders..",
+    description: "Product from the EELS expanded catalogue. With leaders..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5769,7 +5769,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Hand or hydraulic." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Hand or hydraulic..",
+    description: "Product from the EELS expanded catalogue. Hand or hydraulic..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5788,7 +5788,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "BSP/NPT." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. BSP/NPT..",
+    description: "Product from the EELS expanded catalogue. BSP/NPT..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5807,7 +5807,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "For enclosures." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. For enclosures..",
+    description: "Product from the EELS expanded catalogue. For enclosures..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5826,7 +5826,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Variable temperature." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Variable temperature..",
+    description: "Product from the EELS expanded catalogue. Variable temperature..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5845,7 +5845,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Temperature controlled." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Temperature controlled..",
+    description: "Product from the EELS expanded catalogue. Temperature controlled..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5865,7 +5865,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Heat shrink" },
       { label: "Spec", value: "wrap around." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Heat shrink, wrap around..",
+    description: "Product from the EELS expanded catalogue. Heat shrink, wrap around..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -5884,7 +5884,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "For installation measurement." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. For installation measurement..",
+    description: "Product from the EELS expanded catalogue. For installation measurement..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -5905,7 +5905,7 @@ export const products: Product[] = [
       { label: "Spec", value: "PowerAssist" },
       { label: "Spec", value: "VE.Bus." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Inverter/charger, PowerAssist, VE.Bus..",
+    description: "Product from the EELS expanded catalogue. Inverter/charger, PowerAssist, VE.Bus..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -5925,7 +5925,7 @@ export const products: Product[] = [
       { label: "Spec", value: "ESS ready" },
       { label: "Spec", value: "external CT option." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. ESS ready, external CT option..",
+    description: "Product from the EELS expanded catalogue. ESS ready, external CT option..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -5944,7 +5944,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Dual AC inputs." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Dual AC inputs..",
+    description: "Product from the EELS expanded catalogue. Dual AC inputs..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -5963,7 +5963,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Updated platform." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Updated platform..",
+    description: "Product from the EELS expanded catalogue. Updated platform..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -5982,7 +5982,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "All-in-one with GX." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. All-in-one with GX..",
+    description: "Product from the EELS expanded catalogue. All-in-one with GX..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -6002,7 +6002,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Pure sine" },
       { label: "Spec", value: "VE.Direct." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Pure sine, VE.Direct..",
+    description: "Product from the EELS expanded catalogue. Pure sine, VE.Direct..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -6022,7 +6022,7 @@ export const products: Product[] = [
       { label: "Spec", value: "High PV input" },
       { label: "Spec", value: "dual tracker." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. High PV input, dual tracker..",
+    description: "Product from the EELS expanded catalogue. High PV input, dual tracker..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -6041,7 +6041,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "High frequency." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. High frequency..",
+    description: "Product from the EELS expanded catalogue. High frequency..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -6062,7 +6062,7 @@ export const products: Product[] = [
       { label: "Spec", value: "VE.Direct" },
       { label: "Spec", value: "ultra-fast MPPT." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Bluetooth, VE.Direct, ultra-fast MPPT..",
+    description: "Product from the EELS expanded catalogue. Bluetooth, VE.Direct, ultra-fast MPPT..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -6081,7 +6081,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "High voltage PV." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. High voltage PV..",
+    description: "Product from the EELS expanded catalogue. High voltage PV..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -6101,7 +6101,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Non-Bluetooth" },
       { label: "Spec", value: "dongle ready." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Non-Bluetooth, dongle ready..",
+    description: "Product from the EELS expanded catalogue. Non-Bluetooth, dongle ready..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -6120,7 +6120,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Integrated BMS." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Integrated BMS..",
+    description: "Product from the EELS expanded catalogue. Integrated BMS..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "battery",
@@ -6139,7 +6139,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Next gen LiFePO4." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Next gen LiFePO4..",
+    description: "Product from the EELS expanded catalogue. Next gen LiFePO4..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "battery",
@@ -6158,7 +6158,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Deep cycle." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Deep cycle..",
+    description: "Product from the EELS expanded catalogue. Deep cycle..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "battery",
@@ -6177,7 +6177,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Battery monitoring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Battery monitoring..",
+    description: "Product from the EELS expanded catalogue. Battery monitoring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -6196,7 +6196,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "DC bus system." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. DC bus system..",
+    description: "Product from the EELS expanded catalogue. DC bus system..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -6216,7 +6216,7 @@ export const products: Product[] = [
       { label: "Spec", value: "System monitoring" },
       { label: "Spec", value: "VRM." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. System monitoring, VRM..",
+    description: "Product from the EELS expanded catalogue. System monitoring, VRM..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -6235,7 +6235,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Display for Cerbo." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Display for Cerbo..",
+    description: "Product from the EELS expanded catalogue. Display for Cerbo..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -6254,7 +6254,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "4G VRM connectivity." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 4G VRM connectivity..",
+    description: "Product from the EELS expanded catalogue. 4G VRM connectivity..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -6273,7 +6273,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Isolated/non-isolated chargers." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Isolated/non-isolated chargers..",
+    description: "Product from the EELS expanded catalogue. Isolated/non-isolated chargers..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -6292,7 +6292,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "IP22/IP43/IP65/IP67." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. IP22/IP43/IP65/IP67..",
+    description: "Product from the EELS expanded catalogue. IP22/IP43/IP65/IP67..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -6312,7 +6312,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Battery combiners &amp" },
       { label: "Spec", value: "isolators." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Battery combiners &amp; isolators..",
+    description: "Product from the EELS expanded catalogue. Battery combiners &amp; isolators..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -6331,7 +6331,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Over-discharge protection." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Over-discharge protection..",
+    description: "Product from the EELS expanded catalogue. Over-discharge protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "battery",
@@ -6350,7 +6350,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Accessories." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Accessories..",
+    description: "Product from the EELS expanded catalogue. Accessories..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -6369,7 +6369,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Wireless sensing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Wireless sensing..",
+    description: "Product from the EELS expanded catalogue. Wireless sensing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -6390,7 +6390,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6411,7 +6411,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6432,7 +6432,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6453,7 +6453,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6474,7 +6474,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6495,7 +6495,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6516,7 +6516,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6537,7 +6537,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6558,7 +6558,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6579,7 +6579,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6600,7 +6600,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6621,7 +6621,7 @@ export const products: Product[] = [
       { label: "Spec", value: "UV stabilised options" },
       { label: "Spec", value: "2.5–12 mm width." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
+    description: "Product from the EELS expanded catalogue. Natural/black, UV stabilised options, 2.5–12 mm width..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6640,7 +6640,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Electrical grade." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Electrical grade..",
+    description: "Product from the EELS expanded catalogue. Electrical grade..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6659,7 +6659,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Waterproof joints." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Waterproof joints..",
+    description: "Product from the EELS expanded catalogue. Waterproof joints..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6679,7 +6679,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Adhesive lined options" },
       { label: "Spec", value: "colours." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Adhesive lined options, colours..",
+    description: "Product from the EELS expanded catalogue. Adhesive lined options, colours..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6698,7 +6698,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Cable sealing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Cable sealing..",
+    description: "Product from the EELS expanded catalogue. Cable sealing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6719,7 +6719,7 @@ export const products: Product[] = [
       { label: "Spec", value: "A–Z" },
       { label: "Spec", value: "custom." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 0–9, A–Z, custom..",
+    description: "Product from the EELS expanded catalogue. 0–9, A–Z, custom..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6738,7 +6738,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Insulated bootlace." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Insulated bootlace..",
+    description: "Product from the EELS expanded catalogue. Insulated bootlace..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6757,7 +6757,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Red/blue/yellow." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Red/blue/yellow..",
+    description: "Product from the EELS expanded catalogue. Red/blue/yellow..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6776,7 +6776,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Tin plated." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Tin plated..",
+    description: "Product from the EELS expanded catalogue. Tin plated..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6795,7 +6795,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "For aluminium conductors." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. For aluminium conductors..",
+    description: "Product from the EELS expanded catalogue. For aluminium conductors..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6814,7 +6814,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "16–300 mm²." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 16–300 mm²..",
+    description: "Product from the EELS expanded catalogue. 16–300 mm²..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -6833,7 +6833,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Straight / branch." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Straight / branch..",
+    description: "Product from the EELS expanded catalogue. Straight / branch..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6852,7 +6852,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "With or without connector." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. With or without connector..",
+    description: "Product from the EELS expanded catalogue. With or without connector..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6871,7 +6871,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "MV applications." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. MV applications..",
+    description: "Product from the EELS expanded catalogue. MV applications..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6890,7 +6890,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "11/33 kV." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 11/33 kV..",
+    description: "Product from the EELS expanded catalogue. 11/33 kV..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6910,7 +6910,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Threaded" },
       { label: "Spec", value: "couplings." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Threaded, couplings..",
+    description: "Product from the EELS expanded catalogue. Threaded, couplings..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6929,7 +6929,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Various diameters." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Various diameters..",
+    description: "Product from the EELS expanded catalogue. Various diameters..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6948,7 +6948,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Low resistance earthing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Low resistance earthing..",
+    description: "Product from the EELS expanded catalogue. Low resistance earthing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6967,7 +6967,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Inspection chamber." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Inspection chamber..",
+    description: "Product from the EELS expanded catalogue. Inspection chamber..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -6986,7 +6986,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Gunmetal / brass." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Gunmetal / brass..",
+    description: "Product from the EELS expanded catalogue. Gunmetal / brass..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -7005,7 +7005,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Earthing / lightning." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Earthing / lightning..",
+    description: "Product from the EELS expanded catalogue. Earthing / lightning..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7025,7 +7025,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Multiple points" },
       { label: "Spec", value: "base." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Multiple points, base..",
+    description: "Product from the EELS expanded catalogue. Multiple points, base..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -7044,7 +7044,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Copper / aluminium." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Copper / aluminium..",
+    description: "Product from the EELS expanded catalogue. Copper / aluminium..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -7063,7 +7063,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Discharge recording." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Discharge recording..",
+    description: "Product from the EELS expanded catalogue. Discharge recording..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -7083,7 +7083,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Copper" },
       { label: "Spec", value: "insulated mounts." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Copper, insulated mounts..",
+    description: "Product from the EELS expanded catalogue. Copper, insulated mounts..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -7102,7 +7102,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Rigid or adhesive." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Rigid or adhesive..",
+    description: "Product from the EELS expanded catalogue. Rigid or adhesive..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7121,7 +7121,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "LOTO safety." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. LOTO safety..",
+    description: "Product from the EELS expanded catalogue. LOTO safety..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7140,7 +7140,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "With leather protectors." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. With leather protectors..",
+    description: "Product from the EELS expanded catalogue. With leather protectors..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7159,7 +7159,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "cal/cm² rated." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. cal/cm² rated..",
+    description: "Product from the EELS expanded catalogue. cal/cm² rated..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7178,7 +7178,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Contact / non-contact." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Contact / non-contact..",
+    description: "Product from the EELS expanded catalogue. Contact / non-contact..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -7197,7 +7197,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Clamps + cables + bag." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Clamps + cables + bag..",
+    description: "Product from the EELS expanded catalogue. Clamps + cables + bag..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7216,7 +7216,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Electrical fires." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Electrical fires..",
+    description: "Product from the EELS expanded catalogue. Electrical fires..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7235,7 +7235,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Electrical / kitchen." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Electrical / kitchen..",
+    description: "Product from the EELS expanded catalogue. Electrical / kitchen..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7254,7 +7254,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Site box." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Site box..",
+    description: "Product from the EELS expanded catalogue. Site box..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7273,7 +7273,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Colour options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Colour options..",
+    description: "Product from the EELS expanded catalogue. Colour options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7293,7 +7293,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Clear / tinted" },
       { label: "Spec", value: "anti-fog." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Clear / tinted, anti-fog..",
+    description: "Product from the EELS expanded catalogue. Clear / tinted, anti-fog..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7312,7 +7312,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "For site." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. For site..",
+    description: "Product from the EELS expanded catalogue. For site..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7331,7 +7331,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "EH rated soles." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. EH rated soles..",
+    description: "Product from the EELS expanded catalogue. EH rated soles..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7350,7 +7350,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Long pulls." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Long pulls..",
+    description: "Product from the EELS expanded catalogue. Long pulls..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7369,7 +7369,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Various diameters." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Various diameters..",
+    description: "Product from the EELS expanded catalogue. Various diameters..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7388,7 +7388,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Installation aid." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Installation aid..",
+    description: "Product from the EELS expanded catalogue. Installation aid..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7407,7 +7407,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Fibreglass." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Fibreglass..",
+    description: "Product from the EELS expanded catalogue. Fibreglass..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -7426,7 +7426,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Outdoor sealing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Outdoor sealing..",
+    description: "Product from the EELS expanded catalogue. Outdoor sealing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7445,7 +7445,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Switch / connector." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Switch / connector..",
+    description: "Product from the EELS expanded catalogue. Switch / connector..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7464,7 +7464,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Joints." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Joints..",
+    description: "Product from the EELS expanded catalogue. Joints..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7483,7 +7483,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Drum quantities." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Drum quantities..",
+    description: "Product from the EELS expanded catalogue. Drum quantities..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7502,7 +7502,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Coil / board." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Coil / board..",
+    description: "Product from the EELS expanded catalogue. Coil / board..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7521,7 +7521,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Electronics." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Electronics..",
+    description: "Product from the EELS expanded catalogue. Electronics..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7540,7 +7540,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Repair." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Repair..",
+    description: "Product from the EELS expanded catalogue. Repair..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7559,7 +7559,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Flux core." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Flux core..",
+    description: "Product from the EELS expanded catalogue. Flux core..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -7578,7 +7578,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Soldering." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Soldering..",
+    description: "Product from the EELS expanded catalogue. Soldering..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7597,7 +7597,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Thermal interface." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Thermal interface..",
+    description: "Product from the EELS expanded catalogue. Thermal interface..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7616,7 +7616,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Cleaning." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Cleaning..",
+    description: "Product from the EELS expanded catalogue. Cleaning..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7635,7 +7635,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Electronics." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Electronics..",
+    description: "Product from the EELS expanded catalogue. Electronics..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7654,7 +7654,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "ESD protection." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. ESD protection..",
+    description: "Product from the EELS expanded catalogue. ESD protection..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7673,7 +7673,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Component storage." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Component storage..",
+    description: "Product from the EELS expanded catalogue. Component storage..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7692,7 +7692,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Electronics development." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Electronics development..",
+    description: "Product from the EELS expanded catalogue. Electronics development..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7711,7 +7711,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Prototyping." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Prototyping..",
+    description: "Product from the EELS expanded catalogue. Prototyping..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -7730,7 +7730,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Various ways." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Various ways..",
+    description: "Product from the EELS expanded catalogue. Various ways..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -7749,7 +7749,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "5 mm / 7.5 mm pitch." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 5 mm / 7.5 mm pitch..",
+    description: "Product from the EELS expanded catalogue. 5 mm / 7.5 mm pitch..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -7768,7 +7768,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Arduino / PLC interface." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Arduino / PLC interface..",
+    description: "Product from the EELS expanded catalogue. Arduino / PLC interface..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -7787,7 +7787,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Adjustable voltage." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Adjustable voltage..",
+    description: "Product from the EELS expanded catalogue. Adjustable voltage..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -7806,7 +7806,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "DIN rail or enclosed." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. DIN rail or enclosed..",
+    description: "Product from the EELS expanded catalogue. DIN rail or enclosed..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -7825,7 +7825,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "With leads." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. With leads..",
+    description: "Product from the EELS expanded catalogue. With leads..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "battery",
@@ -7844,7 +7844,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "PCB or wire." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. PCB or wire..",
+    description: "Product from the EELS expanded catalogue. PCB or wire..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "battery",
@@ -7863,7 +7863,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "5x20 / 6.3x32 mm." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. 5x20 / 6.3x32 mm..",
+    description: "Product from the EELS expanded catalogue. 5x20 / 6.3x32 mm..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -7882,7 +7882,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Fast/slow blow." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Fast/slow blow..",
+    description: "Product from the EELS expanded catalogue. Fast/slow blow..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -7901,7 +7901,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Various hold currents." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Various hold currents..",
+    description: "Product from the EELS expanded catalogue. Various hold currents..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "mcb",
@@ -7920,7 +7920,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Surge absorption." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Surge absorption..",
+    description: "Product from the EELS expanded catalogue. Surge absorption..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7939,7 +7939,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "ESD / transient." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. ESD / transient..",
+    description: "Product from the EELS expanded catalogue. ESD / transient..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7958,7 +7958,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Inrush / temperature." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Inrush / temperature..",
+    description: "Product from the EELS expanded catalogue. Inrush / temperature..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -7977,7 +7977,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Electronics." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Electronics..",
+    description: "Product from the EELS expanded catalogue. Electronics..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -7996,7 +7996,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Carbon / metal film." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Carbon / metal film..",
+    description: "Product from the EELS expanded catalogue. Carbon / metal film..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -8015,7 +8015,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Indicators." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Indicators..",
+    description: "Product from the EELS expanded catalogue. Indicators..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -8034,7 +8034,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "SPST/SPDT/DPDT." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. SPST/SPDT/DPDT..",
+    description: "Product from the EELS expanded catalogue. SPST/SPDT/DPDT..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -8053,7 +8053,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "NO/NC." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. NO/NC..",
+    description: "Product from the EELS expanded catalogue. NO/NC..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -8072,7 +8072,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "User interface." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. User interface..",
+    description: "Product from the EELS expanded catalogue. User interface..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -8091,7 +8091,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Panel / PCB." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Panel / PCB..",
+    description: "Product from the EELS expanded catalogue. Panel / PCB..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -8110,7 +8110,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Alarms." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Alarms..",
+    description: "Product from the EELS expanded catalogue. Alarms..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -8129,7 +8129,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Audio." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Audio..",
+    description: "Product from the EELS expanded catalogue. Audio..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -8148,7 +8148,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Hobby / small automation." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Hobby / small automation..",
+    description: "Product from the EELS expanded catalogue. Hobby / small automation..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -8167,7 +8167,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Positioning." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Positioning..",
+    description: "Product from the EELS expanded catalogue. Positioning..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -8186,7 +8186,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "RC / robotics." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. RC / robotics..",
+    description: "Product from the EELS expanded catalogue. RC / robotics..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -8207,7 +8207,7 @@ export const products: Product[] = [
       { label: "Spec", value: "shields" },
       { label: "Spec", value: "displays." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Sensors, shields, displays..",
+    description: "Product from the EELS expanded catalogue. Sensors, shields, displays..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -8226,7 +8226,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "I2C / SPI." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. I2C / SPI..",
+    description: "Product from the EELS expanded catalogue. I2C / SPI..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -8245,7 +8245,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Environmental." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Environmental..",
+    description: "Product from the EELS expanded catalogue. Environmental..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -8264,7 +8264,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Security / automation." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Security / automation..",
+    description: "Product from the EELS expanded catalogue. Security / automation..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -8283,7 +8283,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Ranging." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Ranging..",
+    description: "Product from the EELS expanded catalogue. Ranging..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -8302,7 +8302,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Monitoring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Monitoring..",
+    description: "Product from the EELS expanded catalogue. Monitoring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -8321,7 +8321,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Divider." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Divider..",
+    description: "Product from the EELS expanded catalogue. Divider..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -8340,7 +8340,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Isolation." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Isolation..",
+    description: "Product from the EELS expanded catalogue. Isolation..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -8359,7 +8359,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Interfacing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Interfacing..",
+    description: "Product from the EELS expanded catalogue. Interfacing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -8378,7 +8378,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Programming / bus." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Programming / bus..",
+    description: "Product from the EELS expanded catalogue. Programming / bus..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -8397,7 +8397,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Prototyping." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Prototyping..",
+    description: "Product from the EELS expanded catalogue. Prototyping..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -8416,7 +8416,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Various sizes." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Various sizes..",
+    description: "Product from the EELS expanded catalogue. Various sizes..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -8436,7 +8436,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Flanged" },
       { label: "Spec", value: "IP rated options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Flanged, IP rated options..",
+    description: "Product from the EELS expanded catalogue. Flanged, IP rated options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -8455,7 +8455,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Electronics boxes." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Electronics boxes..",
+    description: "Product from the EELS expanded catalogue. Electronics boxes..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8474,7 +8474,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Assembly." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Assembly..",
+    description: "Product from the EELS expanded catalogue. Assembly..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8493,7 +8493,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "PCB mounting." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. PCB mounting..",
+    description: "Product from the EELS expanded catalogue. PCB mounting..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8512,7 +8512,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Assembly." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Assembly..",
+    description: "Product from the EELS expanded catalogue. Assembly..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8531,7 +8531,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Mounting." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Mounting..",
+    description: "Product from the EELS expanded catalogue. Mounting..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8550,7 +8550,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Domestic/commercial." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Domestic/commercial..",
+    description: "Product from the EELS expanded catalogue. Domestic/commercial..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8569,7 +8569,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Installation." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Installation..",
+    description: "Product from the EELS expanded catalogue. Installation..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8588,7 +8588,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Fixings." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Fixings..",
+    description: "Product from the EELS expanded catalogue. Fixings..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8607,7 +8607,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Installation." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Installation..",
+    description: "Product from the EELS expanded catalogue. Installation..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8626,7 +8626,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Short circuit rated." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Short circuit rated..",
+    description: "Product from the EELS expanded catalogue. Short circuit rated..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8645,7 +8645,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Fixing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Fixing..",
+    description: "Product from the EELS expanded catalogue. Fixing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8664,7 +8664,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Support systems." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Support systems..",
+    description: "Product from the EELS expanded catalogue. Support systems..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8683,7 +8683,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Suspension." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Suspension..",
+    description: "Product from the EELS expanded catalogue. Suspension..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8702,7 +8702,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Unistrut." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Unistrut..",
+    description: "Product from the EELS expanded catalogue. Unistrut..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8721,7 +8721,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Structural fixing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Structural fixing..",
+    description: "Product from the EELS expanded catalogue. Structural fixing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8740,7 +8740,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Conduit support." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Conduit support..",
+    description: "Product from the EELS expanded catalogue. Conduit support..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8759,7 +8759,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Concrete fixing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Concrete fixing..",
+    description: "Product from the EELS expanded catalogue. Concrete fixing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8778,7 +8778,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Heavy fixing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Heavy fixing..",
+    description: "Product from the EELS expanded catalogue. Heavy fixing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8797,7 +8797,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Penetration seals." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Penetration seals..",
+    description: "Product from the EELS expanded catalogue. Penetration seals..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -8816,7 +8816,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Fire rated." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Fire rated..",
+    description: "Product from the EELS expanded catalogue. Fire rated..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "toolbox",
@@ -8835,7 +8835,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Bulkhead / wall." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Bulkhead / wall..",
+    description: "Product from the EELS expanded catalogue. Bulkhead / wall..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -8854,7 +8854,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Outdoor." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Outdoor..",
+    description: "Product from the EELS expanded catalogue. Outdoor..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "socket",
@@ -8873,7 +8873,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Outdoor/underground." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Outdoor/underground..",
+    description: "Product from the EELS expanded catalogue. Outdoor/underground..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "dboard",
@@ -8892,7 +8892,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Detectable options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Detectable options..",
+    description: "Product from the EELS expanded catalogue. Detectable options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8911,7 +8911,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Buried cables." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Buried cables..",
+    description: "Product from the EELS expanded catalogue. Buried cables..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8930,7 +8930,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Telecommunications." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Telecommunications..",
+    description: "Product from the EELS expanded catalogue. Telecommunications..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -8949,7 +8949,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Access chambers." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Access chambers..",
+    description: "Product from the EELS expanded catalogue. Access chambers..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8968,7 +8968,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Load rated." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Load rated..",
+    description: "Product from the EELS expanded catalogue. Load rated..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "conduit",
@@ -8988,7 +8988,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Galvanised" },
       { label: "Spec", value: "various heights." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Galvanised, various heights..",
+    description: "Product from the EELS expanded catalogue. Galvanised, various heights..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -9008,7 +9008,7 @@ export const products: Product[] = [
       { label: "Spec", value: "LED" },
       { label: "Spec", value: "photocell." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. LED, photocell..",
+    description: "Product from the EELS expanded catalogue. LED, photocell..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -9027,7 +9027,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Isolation." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Isolation..",
+    description: "Product from the EELS expanded catalogue. Isolation..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "floodlight",
@@ -9046,7 +9046,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Lighting control." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Lighting control..",
+    description: "Product from the EELS expanded catalogue. Lighting control..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "switch",
@@ -9065,7 +9065,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Quiet operation options." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Quiet operation options..",
+    description: "Product from the EELS expanded catalogue. Quiet operation options..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -9084,7 +9084,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Commercial systems." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Commercial systems..",
+    description: "Product from the EELS expanded catalogue. Commercial systems..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "batten",
@@ -9103,7 +9103,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Warehouse." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Warehouse..",
+    description: "Product from the EELS expanded catalogue. Warehouse..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -9122,7 +9122,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Energy saving." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Energy saving..",
+    description: "Product from the EELS expanded catalogue. Energy saving..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -9141,7 +9141,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Monthly test." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Monthly test..",
+    description: "Product from the EELS expanded catalogue. Monthly test..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -9160,7 +9160,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Automatic testing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Automatic testing..",
+    description: "Product from the EELS expanded catalogue. Automatic testing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -9179,7 +9179,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Addressable." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Addressable..",
+    description: "Product from the EELS expanded catalogue. Addressable..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -9198,7 +9198,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Central battery alternative." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Central battery alternative..",
+    description: "Product from the EELS expanded catalogue. Central battery alternative..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -9217,7 +9217,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Maintained luminaires." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Maintained luminaires..",
+    description: "Product from the EELS expanded catalogue. Maintained luminaires..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -9236,7 +9236,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Replacement cells." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Replacement cells..",
+    description: "Product from the EELS expanded catalogue. Replacement cells..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -9255,7 +9255,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Spare parts." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Spare parts..",
+    description: "Product from the EELS expanded catalogue. Spare parts..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -9274,7 +9274,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Non-electrical." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Non-electrical..",
+    description: "Product from the EELS expanded catalogue. Non-electrical..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -9293,7 +9293,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Low location lighting." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Low location lighting..",
+    description: "Product from the EELS expanded catalogue. Low location lighting..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "exit",
@@ -9313,7 +9313,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Type 2" },
       { label: "Spec", value: "tethered/socket." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Type 2, tethered/socket..",
+    description: "Product from the EELS expanded catalogue. Type 2, tethered/socket..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -9332,7 +9332,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "CCS / CHAdeMO." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. CCS / CHAdeMO..",
+    description: "Product from the EELS expanded catalogue. CCS / CHAdeMO..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "inverter",
@@ -9352,7 +9352,7 @@ export const products: Product[] = [
       { label: "Spec", value: "Various lengths" },
       { label: "Spec", value: "current." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Various lengths, current..",
+    description: "Product from the EELS expanded catalogue. Various lengths, current..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "cable",
@@ -9371,7 +9371,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Dynamic balancing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Dynamic balancing..",
+    description: "Product from the EELS expanded catalogue. Dynamic balancing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -9390,7 +9390,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Import/export." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Import/export..",
+    description: "Product from the EELS expanded catalogue. Import/export..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -9409,7 +9409,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Billing." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Billing..",
+    description: "Product from the EELS expanded catalogue. Billing..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -9428,7 +9428,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Monitoring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Monitoring..",
+    description: "Product from the EELS expanded catalogue. Monitoring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -9447,7 +9447,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Large conductors." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Large conductors..",
+    description: "Product from the EELS expanded catalogue. Large conductors..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -9466,7 +9466,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Energy surveys." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Energy surveys..",
+    description: "Product from the EELS expanded catalogue. Energy surveys..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -9487,7 +9487,7 @@ export const products: Product[] = [
       { label: "Spec", value: "current" },
       { label: "Spec", value: "temp." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Voltage, current, temp..",
+    description: "Product from the EELS expanded catalogue. Voltage, current, temp..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",
@@ -9506,7 +9506,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Remote monitoring." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Remote monitoring..",
+    description: "Product from the EELS expanded catalogue. Remote monitoring..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -9525,7 +9525,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Sensor networks." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Sensor networks..",
+    description: "Product from the EELS expanded catalogue. Sensor networks..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -9544,7 +9544,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "App control." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. App control..",
+    description: "Product from the EELS expanded catalogue. App control..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "controller",
@@ -9563,7 +9563,7 @@ export const products: Product[] = [
     specs: [
       { label: "Spec", value: "Cloud dashboard." }
     ],
-    description: "Product from PhaseForge Expanded Catalogue. Cloud dashboard..",
+    description: "Product from the EELS expanded catalogue. Cloud dashboard..",
     notes: "Confirm current price and stock. See DOCX catalogue for full details.",
     warranty: "Manufacturer defect cover",
     art: "meter",

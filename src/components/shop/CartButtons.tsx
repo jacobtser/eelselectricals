@@ -42,7 +42,7 @@ export function AddToCartButton({
         </>
       ) : (
         <>
-          <CartIcon className="h-4 w-4 text-volt-300" />
+          <CartIcon className="h-4 w-4 text-accent-300" />
           {compact ? "Add" : "Add to Cart"}
         </>
       )}
@@ -70,7 +70,7 @@ export function BuyNowButton({
         router.push("/cart");
       }}
       className={clsx(
-        "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-5 py-3.5 font-bold text-ink-950 shadow-[0_0_36px_-10px_rgba(59,155,255,0.9)] transition-transform hover:-translate-y-0.5",
+        "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-5 py-3.5 font-bold text-on-accent shadow-[0_0_36px_-10px_rgba(59,155,255,0.9)] transition-transform hover:-translate-y-0.5",
         className,
       )}
       aria-label={`Buy ${product.name} now`}

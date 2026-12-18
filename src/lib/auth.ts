@@ -13,7 +13,7 @@ function secretKey(): Uint8Array | null {
   // Never fall back to a known secret in production: that would let anyone
   // forge an admin session cookie. Local development keeps a throwaway key.
   if (process.env.NODE_ENV === "production") return null;
-  return new TextEncoder().encode("phaseforge-dev-secret-change-me-in-production-0123456789");
+  return new TextEncoder().encode("eels-dev-secret-change-me-in-production-0123456789");
 }
 
 /** True when session signing is safe to use in this environment. */

@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             <nav aria-label="Breadcrumb" className="text-sm text-mist-400">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
-                  <Link href="/services" className="hover:text-volt-300">
+                  <Link href="/services" className="hover:text-accent-300">
                     Services
                   </Link>
                 </li>
@@ -84,12 +84,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                 </Link>
               )}
               <a
-                href={waLink(`Hello PhaseForge, I'd like help with: ${group.title}.`)}
+                href={waLink(`Hello EELS, I'd like help with: ${group.title}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-secondary"
               >
-                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp us
+                <WhatsAppIcon className="h-4 w-4 text-wa-accent" /> WhatsApp us
               </a>
             </div>
             {isEmergency && (
@@ -113,7 +113,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             <ul className="mt-4 space-y-3 text-sm text-mist-200">
               {group.items.map((item) => (
                 <li key={item} className="flex gap-2.5">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-volt-400" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
                   {item}
                 </li>
               ))}
@@ -124,7 +124,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             <ul className="mt-4 space-y-3 text-sm text-mist-200">
               {group.reasons.map((item) => (
                 <li key={item} className="flex gap-2.5">
-                  <BoltIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-400" />
+                  <BoltIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-accent-400" />
                   {item}
                 </li>
               ))}
@@ -135,7 +135,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             <ul className="mt-4 space-y-3 text-sm text-mist-200">
               {group.quoteNeeds.map((item) => (
                 <li key={item} className="flex gap-2.5">
-                  <ClipboardIcon className="mt-0.5 h-4 w-4 shrink-0 text-volt-400" />
+                  <ClipboardIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
                   {item}
                 </li>
               ))}

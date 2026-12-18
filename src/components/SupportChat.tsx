@@ -20,7 +20,7 @@ const INITIAL_MESSAGE: Message = {
 
 const SUGGESTIONS = [
   "How much are MCBs?",
-  "Who owns PhaseForge?",
+  "Who owns EELS?",
   "What solar backup do I need?",
   "Do you deliver to Tema?",
   "I need an electrician",
@@ -159,12 +159,12 @@ export function SupportChat() {
         <div
           id="pf-assistant-panel"
           role="dialog"
-          aria-label="PhaseForge AI assistant"
+          aria-label="EELS AI assistant"
           className="fixed bottom-24 right-4 z-[70] flex h-[min(72dvh,560px)] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-900 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)] sm:right-5"
         >
           <header className="flex items-start justify-between gap-3 border-b border-white/10 bg-ink-950/85 p-4">
             <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-volt-500/15 text-volt-300 ring-1 ring-volt-400/25">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-volt-500/15 text-accent-300 ring-1 ring-volt-400/25">
                 <SparkIcon className="h-4 w-4" />
               </span>
               <div>
@@ -203,7 +203,7 @@ export function SupportChat() {
                   className={clsx(
                     "max-w-[86%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed",
                     message.role === "user"
-                      ? "rounded-br-md bg-gradient-to-br from-volt-400 to-volt-600 font-medium text-ink-950"
+                      ? "rounded-br-md bg-gradient-to-br from-volt-400 to-volt-600 font-medium text-on-accent"
                       : "rounded-bl-md border border-white/10 bg-white/5 text-mist-100",
                   )}
                 >
@@ -222,14 +222,14 @@ export function SupportChat() {
                         <button
                           type="button"
                           onClick={() => void sendFeedback(index, message.content, true)}
-                          className="font-semibold text-mist-300 transition-colors hover:text-volt-300"
+                          className="font-semibold text-mist-300 transition-colors hover:text-accent-300"
                         >
                           Yes
                         </button>
                         <button
                           type="button"
                           onClick={() => void sendFeedback(index, message.content, false)}
-                          className="font-semibold text-mist-300 transition-colors hover:text-volt-300"
+                          className="font-semibold text-mist-300 transition-colors hover:text-accent-300"
                         >
                           Not quite
                         </button>
@@ -308,14 +308,14 @@ export function SupportChat() {
                 rows={1}
                 maxLength={1200}
                 placeholder="Ask about a product, delivery, payment…"
-                aria-label="Message the PhaseForge assistant"
+                aria-label="Message the EELS assistant"
                 className="max-h-24 min-h-[20px] flex-1 resize-none bg-transparent text-sm text-white outline-none placeholder:text-mist-500"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label="Send message"
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-volt-500 text-ink-950 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-volt-500 text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ArrowRightIcon className="h-4 w-4" />
               </button>
@@ -327,7 +327,7 @@ export function SupportChat() {
                 href={helpHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-mist-300 hover:text-volt-300"
+                className="font-semibold text-mist-300 hover:text-accent-300"
               >
                 WhatsApp us
               </a>
@@ -340,12 +340,12 @@ export function SupportChat() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open PhaseForge AI assistant"
+          aria-label="Open EELS AI assistant"
           aria-controls="pf-assistant-panel"
           aria-expanded={open}
           className="fixed bottom-24 right-4 z-50 flex items-center gap-2 rounded-full border border-volt-400/30 bg-ink-900/95 px-4 py-3 text-sm font-bold text-white shadow-[0_10px_35px_-8px_rgba(59,155,255,0.65)] backdrop-blur transition-transform hover:-translate-y-0.5 sm:right-5"
         >
-          <SparkIcon className="h-5 w-5 text-volt-300" /> Ask AI
+          <SparkIcon className="h-5 w-5 text-accent-300" /> Ask AI
         </button>
       )}
     </>

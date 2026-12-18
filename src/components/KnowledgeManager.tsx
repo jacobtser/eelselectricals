@@ -139,7 +139,7 @@ function SplitForm({
             type="button"
             onClick={() => void save()}
             disabled={busy !== null}
-            className="rounded-lg bg-gradient-to-br from-volt-400 to-volt-600 px-4 py-2 text-sm font-bold text-ink-950 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg bg-gradient-to-br from-volt-400 to-volt-600 px-4 py-2 text-sm font-bold text-on-accent disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy === "save" ? "Saving…" : "Save answer"}
           </button>
@@ -248,7 +248,7 @@ function AddEntryForm({ onDone }: { onDone: () => void }) {
         type="button"
         onClick={() => void save()}
         disabled={busy}
-        className="mt-4 rounded-lg bg-gradient-to-br from-volt-400 to-volt-600 px-4 py-2 text-sm font-bold text-ink-950 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-4 rounded-lg bg-gradient-to-br from-volt-400 to-volt-600 px-4 py-2 text-sm font-bold text-on-accent disabled:cursor-not-allowed disabled:opacity-50"
       >
         {busy ? "Saving…" : "Add to knowledge"}
       </button>
@@ -303,7 +303,7 @@ export function KnowledgeManager({ entries, gaps, persistent, builtInCount }: Pr
       </div>
 
       {!persistent && (
-        <p className="rounded-xl border border-forge-500/25 bg-forge-500/10 px-4 py-3 text-sm text-forge-200">
+        <p className="rounded-xl border border-forge-500/25 bg-forge-500/10 px-4 py-3 text-sm text-forge-accent-200">
           <strong>Heads up:</strong> no <code>DATABASE_URL</code> is set. In production,
           learned answers need Postgres to survive a redeploy. The built-in facts still work.
         </p>

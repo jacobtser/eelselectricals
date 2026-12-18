@@ -3,15 +3,15 @@ import type { ServiceGroup } from "@/lib/site";
 
 /*
  * Illustrated headers for the six service categories. These are original
- * line drawings, used until genuine PhaseForge project photos are available
+ * line drawings, used until genuine EELS project photos are available
  * (spec 5.1: do not imply staff, equipment or work that isn't real).
  * Swap a card to a photo by rendering an <img> in its place.
  */
 
-const GOLD = "#3b9bff";
-const GOLD_SOFT = "#8cc4ff";
-const LINE = "rgba(225,232,240,0.55)";
-const FAINT = "rgba(225,232,240,0.18)";
+const GOLD = "var(--art-accent)";
+const GOLD_SOFT = "var(--art-accent-soft)";
+const LINE = "var(--art-line)";
+const FAINT = "var(--art-faint)";
 
 function Scene({ id }: { id: ServiceGroup["id"] }) {
   switch (id) {
@@ -48,7 +48,7 @@ function Scene({ id }: { id: ServiceGroup["id"] }) {
                 height="12"
                 rx="2"
                 stroke={r === 1 && c === 1 ? GOLD : FAINT}
-                fill={r === 1 && c === 1 ? "rgba(59,155,255,0.25)" : "none"}
+                fill={r === 1 && c === 1 ? "var(--art-accent-fill)" : "none"}
                 strokeWidth="1.8"
               />
             )),
@@ -138,7 +138,7 @@ function Scene({ id }: { id: ServiceGroup["id"] }) {
             [210, 116],
             [210, 80],
           ].map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" fill="#08111f" stroke={GOLD} strokeWidth="2" />
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" fill="var(--art-node)" stroke={GOLD} strokeWidth="2" />
           ))}
           {/* Ruler */}
           <path d="M62 166 H258" stroke={GOLD_SOFT} strokeWidth="2" />
@@ -168,14 +168,14 @@ export function ServiceArt({
     >
       <defs>
         <pattern id={pid} width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0 H0 V20" fill="none" stroke="rgba(59,155,255,0.07)" strokeWidth="1" />
+          <path d="M20 0 H0 V20" fill="none" stroke="var(--art-grid)" strokeWidth="1" />
         </pattern>
         <radialGradient id={`${pid}-glow`} cx="0.5" cy="0.45" r="0.6">
-          <stop offset="0" stopColor="rgba(59,155,255,0.16)" />
-          <stop offset="1" stopColor="rgba(59,155,255,0)" />
+          <stop offset="0" stopColor="var(--art-glow-start)" />
+          <stop offset="1" stopColor="var(--art-glow-end)" />
         </radialGradient>
       </defs>
-      <rect width="320" height="180" fill="#0b1628" />
+      <rect width="320" height="180" fill="var(--art-bg)" />
       <rect width="320" height="180" fill={`url(#${pid})`} />
       <rect width="320" height="180" fill={`url(#${pid}-glow)`} />
       <Scene id={id} />

@@ -205,6 +205,12 @@ export const SunIcon = (p: IconProps) => (
   </Base>
 );
 
+export const MoonIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+  </Base>
+);
+
 export const BriefcaseIcon = (p: IconProps) => (
   <Base {...p}>
     <rect x="3" y="7" width="18" height="13" rx="2" />

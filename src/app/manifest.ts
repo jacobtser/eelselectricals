@@ -35,14 +35,14 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "1280x800",
         type: "image/png",
         form_factor: "wide",
-        label: "PhaseForge on a laptop",
+        label: "EELS on a laptop",
       },
       {
         src: "/screenshots/narrow.png",
         sizes: "390x844",
         type: "image/png",
         form_factor: "narrow",
-        label: "PhaseForge on a phone",
+        label: "EELS on a phone",
       },
     ],
     shortcuts: [

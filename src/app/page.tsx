@@ -80,22 +80,22 @@ export default function HomePage() {
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-mist-300">
               <li>
-                <a href={`tel:${site.phones[0].tel}`} className="inline-flex items-center gap-2 hover:text-volt-300">
-                  <PhoneIcon className="h-4 w-4 text-volt-400" /> {site.phones[0].label}
+                <a href={`tel:${site.phones[0].tel}`} className="inline-flex items-center gap-2 hover:text-accent-300">
+                  <PhoneIcon className="h-4 w-4 text-accent-400" /> {site.phones[0].label}
                 </a>
               </li>
               <li>
                 <a
-                  href={waLink("Hello PhaseForge, I'd like help with some electrical work.")}
+                  href={waLink("Hello EELS, I'd like help with some electrical work.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-volt-300"
+                  className="inline-flex items-center gap-2 hover:text-accent-300"
                 >
-                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp us
+                  <WhatsAppIcon className="h-4 w-4 text-wa-accent" /> WhatsApp us
                 </a>
               </li>
               <li className="inline-flex items-center gap-2">
-                <MapPinIcon className="h-4 w-4 text-volt-400" /> {site.location}
+                <MapPinIcon className="h-4 w-4 text-accent-400" /> {site.location}
               </li>
             </ul>
           </div>
@@ -106,7 +106,7 @@ export default function HomePage() {
             </div>
             <div className="absolute -left-2 top-8 hidden rounded-xl border border-white/10 bg-ink-950/95 px-4 py-3 text-sm shadow-xl backdrop-blur sm:block lg:-left-8">
               <p className="flex items-center gap-2 font-semibold text-white">
-                <CheckIcon className="h-4 w-4 text-volt-400" /> Price agreed before work
+                <CheckIcon className="h-4 w-4 text-accent-400" /> Price agreed before work
               </p>
             </div>
             <div className="absolute -right-2 bottom-10 hidden rounded-xl border border-white/10 bg-ink-950/95 px-4 py-3 text-sm shadow-xl backdrop-blur sm:block lg:-right-4">
@@ -162,7 +162,7 @@ export default function HomePage() {
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {STEPS.map((s, i) => (
               <li key={s.title} className="card card-quiet flex gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-volt-400 font-display text-sm font-extrabold text-ink-950">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-volt-400 font-display text-sm font-extrabold text-on-accent">
                   {i + 1}
                 </span>
                 <div>
@@ -194,7 +194,7 @@ export default function HomePage() {
                   Book a visit <ArrowRightIcon className="h-4 w-4" />
                 </Link>
                 <a
-                  href={waLink("Hello PhaseForge, I'd like help with some electrical work.")}
+                  href={waLink("Hello EELS, I'd like help with some electrical work.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-wa"
@@ -206,12 +206,12 @@ export default function HomePage() {
 
             <dl className="grid gap-6 text-sm sm:grid-cols-2">
               <div className="flex gap-3">
-                <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-volt-400" />
+                <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
                 <div>
                   <dt className="font-bold text-white">Call</dt>
                   {site.phones.map((p) => (
                     <dd key={p.tel}>
-                      <a href={`tel:${p.tel}`} className="text-mist-300 hover:text-volt-300">
+                      <a href={`tel:${p.tel}`} className="text-mist-300 hover:text-accent-300">
                         {p.label}
                       </a>
                     </dd>
@@ -219,11 +219,11 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="flex gap-3">
-                <BoltIcon className="mt-0.5 h-5 w-5 shrink-0 text-forge-400" />
+                <BoltIcon className="mt-0.5 h-5 w-5 shrink-0 text-forge-accent-400" />
                 <div>
                   <dt className="font-bold text-white">Emergency line</dt>
                   <dd>
-                    <a href={`tel:${site.emergencyPhone.tel}`} className="text-mist-300 hover:text-volt-300">
+                    <a href={`tel:${site.emergencyPhone.tel}`} className="text-mist-300 hover:text-accent-300">
                       {site.emergencyPhone.label}
                     </a>
                   </dd>
@@ -231,7 +231,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="flex gap-3">
-                <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-volt-400" />
+                <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
                 <div>
                   <dt className="font-bold text-white">Hours</dt>
                   {site.hours.map((h) => (
@@ -243,11 +243,11 @@ export default function HomePage() {
               </div>
               {site.email && (
                 <div className="flex gap-3">
-                  <MailIcon className="mt-0.5 h-5 w-5 shrink-0 text-volt-400" />
+                  <MailIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
                   <div>
                     <dt className="font-bold text-white">Email</dt>
                     <dd>
-                      <a href={`mailto:${site.email}`} className="break-all text-mist-300 hover:text-volt-300">
+                      <a href={`mailto:${site.email}`} className="break-all text-mist-300 hover:text-accent-300">
                         {site.email}
                       </a>
                     </dd>
@@ -255,7 +255,7 @@ export default function HomePage() {
                 </div>
               )}
               <div className="flex gap-3 sm:col-span-2">
-                <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-volt-400" />
+                <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
                 <div>
                   <dt className="font-bold text-white">Service area</dt>
                   <dd className="text-mist-300">{site.serviceArea}</dd>

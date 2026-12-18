@@ -133,7 +133,7 @@ export function ShopCatalog({
             </a>{" "}
             — we can source it.
             {solarFocused && (
-              <span className="mt-1 block text-xs text-forge-300">
+              <span className="mt-1 block text-xs text-forge-accent-300">
                 Solar enquiries go directly to our solar &amp; EV specialist.
               </span>
             )}

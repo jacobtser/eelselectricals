@@ -26,7 +26,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-base font-bold leading-snug text-white">
-            <Link href={`/shop/${product.slug}`} className="hover:text-volt-300">
+            <Link href={`/shop/${product.slug}`} className="hover:text-accent-300">
               {product.name}
             </Link>
           </h3>
@@ -40,7 +40,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
               {formatGHS(product.price)}
             </span>
           ) : (
-            <span className="font-display text-base font-bold text-forge-300">
+            <span className="font-display text-base font-bold text-forge-accent-300">
               Request a quote
             </span>
           )}
@@ -60,7 +60,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Order ${product.name} on WhatsApp`}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#25D366]/10 text-[#25D366] ring-1 ring-[#25D366]/30 transition-colors hover:bg-[#25D366]/20"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#25D366]/10 text-wa-accent ring-1 ring-[#25D366]/30 transition-colors hover:bg-[#25D366]/20"
           >
             <WhatsAppIcon className="h-5 w-5" />
           </a>

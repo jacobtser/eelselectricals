@@ -1,15 +1,15 @@
 {
-  "name": "phaseforge-electrical",
+  "name": "eels-electrical",
   "version": "1.0.0",
   "private": true,
-  "description": "PhaseForge Electrical & Power - website, appointment booking and order system with WhatsApp + email notifications.",
+  "description": "EELS Electrical Service & Power Solutions - website, appointment booking and order system with WhatsApp + email notifications.",
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3001",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3001",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

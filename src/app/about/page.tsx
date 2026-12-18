@@ -16,7 +16,7 @@ import { PageHero } from "@/components/PageHero";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "PhaseForge Electrical & Power is a Ghanaian electrical contractor serving Greater Accra with safety-first residential, commercial and backup-power expertise.",
+    "EELS Electrical Service & Power Solutions is a Ghanaian electrical contractor serving Greater Accra with safety-first residential, commercial and backup-power expertise.",
   alternates: { canonical: "/about" },
 };
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
             <h2 className="section-title">Our story</h2>
             <div className="mt-4 space-y-4 text-mist-300">
               <p>
-                PhaseForge was founded on a simple belief: electrical work should be safe, honest and
+                EELS was founded on a simple belief: electrical work should be safe, honest and
                 done properly the first time. Too many homes and businesses live with dodgy wiring,
                 nuisance tripping and unreliable power. We exist to fix that.
               </p>
@@ -94,7 +94,7 @@ export default function AboutPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               {VALUES.map((v) => (
                 <div key={v.title} className="card h-full">
-                  <v.icon className="h-6 w-6 text-volt-400" />
+                  <v.icon className="h-6 w-6 text-accent-400" />
                   <h3 className="mt-4 font-bold text-white">{v.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist-400">{v.text}</p>
                 </div>
@@ -112,7 +112,7 @@ export default function AboutPage() {
             { value: site.location, label: "Where we operate" },
           ].map((s, i) => (
             <Reveal key={s.label} delay={i * 70} className="text-center">
-              <div className="font-display text-2xl font-extrabold text-volt-300 sm:text-3xl">
+              <div className="font-display text-2xl font-extrabold text-accent-300 sm:text-3xl">
                 {s.value}
               </div>
               <div className="mt-2 text-sm text-mist-400">{s.label}</div>
@@ -136,7 +136,7 @@ export default function AboutPage() {
               <ul className="mt-5 space-y-2.5">
                 {AREAS.map((a) => (
                   <li key={a} className="flex items-center gap-2.5 text-sm text-mist-200">
-                    <CheckIcon className="h-4 w-4 shrink-0 text-volt-300" /> {a}
+                    <CheckIcon className="h-4 w-4 shrink-0 text-accent-300" /> {a}
                   </li>
                 ))}
               </ul>
@@ -157,7 +157,7 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 rounded-xl border border-forge-500/20 bg-forge-500/10 px-4 py-3 text-sm text-forge-300">
+              <p className="mt-4 rounded-xl border border-forge-500/20 bg-forge-500/10 px-4 py-3 text-sm text-forge-accent-300">
                 {site.emergency} — call {site.phones[0].label}.
               </p>
             </div>

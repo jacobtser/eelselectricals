@@ -8,7 +8,7 @@ import { PageHero } from "@/components/PageHero";
 export const metadata: Metadata = {
   title: "Book a Visit or Order a Service",
   description:
-    "Book an electrical appointment, order a service or request a quote from PhaseForge Electrical & Power in Greater Accra.",
+    "Book an electrical appointment, order a service or request a quote from EELS Electrical Service & Power Solutions in Greater Accra.",
   alternates: { canonical: "/book" },
 };
 
@@ -63,7 +63,7 @@ export default async function BookPage({
                 <ol className="mt-4 space-y-3 text-sm text-mist-300">
                   {NEXT_STEPS.map((s, i) => (
                     <li key={s} className="flex gap-3">
-                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-volt-500/15 text-xs font-bold text-volt-300">
+                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-volt-500/15 text-xs font-bold text-accent-300">
                         {i + 1}
                       </span>
                       {s}
@@ -75,7 +75,7 @@ export default async function BookPage({
               <div className="card space-y-3">
                 {REASSURANCE.map((r) => (
                   <div key={r.title} className="flex gap-3">
-                    <r.icon className="mt-0.5 h-5 w-5 shrink-0 text-forge-400" />
+                    <r.icon className="mt-0.5 h-5 w-5 shrink-0 text-forge-accent-400" />
                     <div>
                       <div className="text-sm font-semibold text-white">{r.title}</div>
                       <div className="text-xs text-mist-400">{r.text}</div>
@@ -88,7 +88,7 @@ export default async function BookPage({
                 <h2 className="font-display text-lg font-extrabold text-white">
                   Urgent electrical fault?
                 </h2>
-                <p className="mt-2 text-sm text-forge-200/90">
+                <p className="mt-2 text-sm text-forge-accent-200">
                   Don&apos;t wait on a form — call the emergency line to check availability. Keep
                   away from sparking or live equipment.
                 </p>
@@ -99,15 +99,15 @@ export default async function BookPage({
                       href={`tel:${p.tel}`}
                       className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-ink-950/40 px-3 py-2 text-sm font-medium text-white transition-colors hover:border-forge-400/50"
                     >
-                      <PhoneIcon className="h-4 w-4 text-forge-400" /> {p.label}
+                      <PhoneIcon className="h-4 w-4 text-forge-accent-400" /> {p.label}
                     </a>
                   ))}
                   <a
                     href={`tel:${site.emergencyPhone.tel}`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-forge-400/40 bg-forge-500/15 px-3 py-2 text-sm font-semibold text-forge-100 transition-colors hover:border-forge-300/70"
+                    className="inline-flex items-center gap-2 rounded-lg border border-forge-400/40 bg-forge-500/15 px-3 py-2 text-sm font-semibold text-forge-accent-100 transition-colors hover:border-forge-300/70"
                   >
-                    <PhoneIcon className="h-4 w-4 text-forge-300" /> {site.emergencyPhone.label}{" "}
-                    <span className="text-xs font-normal text-forge-200/80">(emergency)</span>
+                    <PhoneIcon className="h-4 w-4 text-forge-accent-300" /> {site.emergencyPhone.label}{" "}
+                    <span className="text-xs font-normal text-forge-accent-200">(emergency)</span>
                   </a>
                   <a
                     href={`https://wa.me/${site.whatsapp}`}

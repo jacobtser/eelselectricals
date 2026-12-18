@@ -67,7 +67,7 @@ export function ShopSection() {
                   </span>
                   <h3 className="mt-4 text-base font-bold text-white">{c.title}</h3>
                   <p className="mt-1.5 flex-1 text-sm leading-relaxed text-mist-400">{c.blurb}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-volt-300">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-300">
                     {count} {count === 1 ? "product" : "products"}
                     <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>

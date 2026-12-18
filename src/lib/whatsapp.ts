@@ -63,7 +63,7 @@ export async function sendOwnerWhatsApp(
                           .replace(/[\r\n\t]+/g, " | ")
                           .replace(/\s{2,}/g, " ")
                           .trim()
-                          .slice(0, 900) || "New PhaseForge alert",
+                          .slice(0, 900) || "New EELS alert",
                     },
                   ],
                 },

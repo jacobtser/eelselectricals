@@ -18,7 +18,7 @@ export function Footer() {
           <div className="flex flex-wrap gap-3">
             <a
               href={`https://wa.me/${site.whatsapp}`}
-              className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-mist-200 transition-colors hover:border-[#25D366]/60 hover:text-[#25D366]"
+              className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-mist-200 transition-colors hover:border-[#25D366]/60 hover:text-wa-accent"
               aria-label="Chat on WhatsApp"
               target="_blank"
               rel="noopener noreferrer"
@@ -28,15 +28,24 @@ export function Footer() {
             {site.email && (
             <a
               href={`mailto:${site.email}`}
-              className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-mist-200 transition-colors hover:border-volt-400/60 hover:text-volt-300"
+              className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-mist-200 transition-colors hover:border-volt-400/60 hover:text-accent-300"
               aria-label="Email us"
             >
               <MailIcon className="h-5 w-5" />
             </a>
             )}
             <a
+              href={site.whatsappChannel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm text-mist-200 transition-colors hover:border-[#25D366]/60 hover:text-wa-accent"
+              aria-label={`WhatsApp channel: ${site.whatsappChannel.name}`}
+            >
+              <WhatsAppIcon className="h-4 w-4" /> Channel
+            </a>
+            <a
               href={`tel:${site.phones[0].tel}`}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm text-mist-200 transition-colors hover:border-volt-400/60 hover:text-volt-300"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm text-mist-200 transition-colors hover:border-volt-400/60 hover:text-accent-300"
             >
               <PhoneIcon className="h-4 w-4" /> {site.phones[0].label}
             </a>
@@ -55,7 +64,7 @@ export function Footer() {
               <li key={g.id}>
                 <Link
                   href={`/services/${g.id}`}
-                  className="text-mist-400 transition-colors hover:text-volt-300"
+                  className="text-mist-400 transition-colors hover:text-accent-300"
                 >
                   {g.title}
                 </Link>
@@ -76,7 +85,7 @@ export function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-mist-400 transition-colors hover:text-volt-300"
+                  className="text-mist-400 transition-colors hover:text-accent-300"
                 >
                   {item.label}
                 </Link>
@@ -85,7 +94,7 @@ export function Footer() {
             <li>
               <Link
                 href="/book"
-                className="text-mist-400 transition-colors hover:text-volt-300"
+                className="text-mist-400 transition-colors hover:text-accent-300"
               >
                 Book a visit
               </Link>
@@ -93,13 +102,13 @@ export function Footer() {
             <li>
               <Link
                 href="/payment"
-                className="text-mist-400 transition-colors hover:text-volt-300"
+                className="text-mist-400 transition-colors hover:text-accent-300"
               >
                 Payment information
               </Link>
             </li>
             <li>
-              <InstallAppButton className="font-semibold text-volt-300 transition-colors hover:text-volt-200" />
+              <InstallAppButton className="font-semibold text-accent-300 transition-colors hover:text-accent-200" />
             </li>
             <li>
               <Link
@@ -118,48 +127,67 @@ export function Footer() {
           </h2>
           <ul className="mt-4 space-y-3 text-sm text-mist-400">
             <li className="flex gap-2.5">
-              <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-volt-400" />
+              <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
               <span className="flex flex-col">
                 {site.phones.map((p) => (
                   <a
                     key={p.tel}
                     href={`tel:${p.tel}`}
-                    className="transition-colors hover:text-volt-300"
+                    className="transition-colors hover:text-accent-300"
                   >
                     {p.label}
                   </a>
                 ))}
                 <a
                   href={`tel:${site.emergencyPhone.tel}`}
-                  className="transition-colors hover:text-forge-300"
+                  className="transition-colors hover:text-forge-accent-300"
                 >
                   {site.emergencyPhone.label} — emergency
                 </a>
               </span>
             </li>
             <li className="flex gap-2.5">
-              <SunIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-400" />
+              <SunIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-accent-400" />
               <a
                 href={solarEvWaLink(
-                  "Hello PhaseForge, I'd like to speak with your solar & EV specialist.",
+                  "Hello EELS, I'd like to speak with your solar & EV specialist.",
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-forge-300"
+                className="transition-colors hover:text-forge-accent-300"
               >
                 Solar &amp; EV: {site.solarEv.label}
               </a>
             </li>
+            <li className="flex gap-2.5">
+              <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-wa-accent" />
+              <span className="flex flex-col">
+                <a
+                  href={site.whatsappChannel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-wa-accent"
+                >
+                  Follow our WhatsApp channel
+                </a>
+                <span className="mt-0.5 text-xs leading-snug text-mist-500">
+                  {site.whatsappChannel.name}
+                </span>
+              </span>
+            </li>
             {site.email && (
-              <li className="flex gap-2.5">
-                <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-volt-400" />
-                <a href={`mailto:${site.email}`} className="transition-colors hover:text-volt-300">
+              <li className="flex min-w-0 gap-2.5">
+                <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
+                <a
+                  href={`mailto:${site.email}`}
+                  className="break-all transition-colors hover:text-accent-300"
+                >
                   {site.email}
                 </a>
               </li>
             )}
             <li className="flex gap-2.5">
-              <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-volt-400" />
+              <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
               {site.location}
             </li>
           </ul>

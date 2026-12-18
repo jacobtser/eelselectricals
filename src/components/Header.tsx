@@ -7,6 +7,7 @@ import clsx from "clsx";
 import { Logo } from "./Logo";
 import { CartButton } from "./CartButton";
 import { MenuIcon, CloseIcon, PhoneIcon, BoltIcon } from "./Icons";
+import { ThemeToggle } from "./ThemeToggle";
 import { headerNav, site } from "@/lib/site";
 
 export function Header() {
@@ -33,26 +34,27 @@ export function Header() {
     <header className="sticky top-0 z-50">
       {/* Utility bar — contact details only */}
       <div className="hidden border-b border-white/5 bg-ink-950/80 backdrop-blur md:block">
-        <div className="shell flex items-center justify-between py-1.5 text-xs text-mist-400">
+        <div className="shell flex items-center justify-between gap-4 py-1.5 text-xs text-mist-400">
           <a
             href={`tel:${site.phones[0].tel}`}
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-volt-300"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-accent-300"
           >
-            <BoltIcon className="h-3.5 w-3.5 text-forge-400" />
+            <BoltIcon className="h-3.5 w-3.5 text-forge-accent-400" />
             <span className="text-mist-200">{site.emergency}</span>
-            <span className="text-mist-500">·</span>
-            <span>{site.serviceArea}</span>
+            <span className="hidden text-mist-500 lg:inline">·</span>
+            <span className="hidden lg:inline">{site.serviceArea}</span>
           </a>
-          <span className="flex items-center gap-4">
+          <span className="flex items-center gap-4 whitespace-nowrap">
             {site.phones.map((p) => (
               <a
                 key={p.tel}
                 href={`tel:${p.tel}`}
-                className="font-medium text-mist-300 transition-colors hover:text-volt-300"
+                className="font-medium text-mist-300 transition-colors hover:text-accent-300"
               >
                 {p.label}
               </a>
             ))}
+            <ThemeToggle />
           </span>
         </div>
       </div>
@@ -101,7 +103,7 @@ export function Header() {
               href={`tel:${site.phones[0].tel}`}
               className="btn btn-secondary btn-sm hidden sm:inline-flex"
             >
-              <PhoneIcon className="h-4 w-4 text-volt-400" />
+              <PhoneIcon className="h-4 w-4 text-accent-400" />
               Call now
             </a>
             <Link href="/book" className="btn btn-primary btn-sm hidden xs:inline-flex">
@@ -144,6 +146,7 @@ export function Header() {
               );
             })}
             <div className="mt-2 grid gap-2 border-t border-white/5 pt-3">
+              <ThemeToggle variant="menu" />
               <Link
                 href="/book"
                 onClick={() => setOpen(false)}

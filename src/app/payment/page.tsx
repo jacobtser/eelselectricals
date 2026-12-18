@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Payment Information",
   description:
-    "Payment information for PhaseForge Electrical orders: Mobile Money, bank transfer, cash on delivery or pickup, and online card payments when available.",
+    "Payment information for EELS Electrical Service & Power Solutions orders: Mobile Money, bank transfer, cash on delivery or pickup, and online card payments when available.",
   alternates: { canonical: "/payment" },
 };
 
@@ -77,7 +77,7 @@ export default function PaymentPage() {
             </Link>
             <a
               href={waLink(
-                "Hello PhaseForge, I need help with a payment for my order.",
+                "Hello EELS, I need help with a payment for my order.",
                 site.payments.mobileMoney.whatsapp,
               )}
               target="_blank"
@@ -126,7 +126,7 @@ export default function PaymentPage() {
                 <ol className="mt-5 space-y-4">
                   {steps.map((step, i) => (
                     <li key={step.title} className="flex gap-3.5">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt-500/15 text-sm font-bold text-volt-300">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt-500/15 text-sm font-bold text-accent-300">
                         {i + 1}
                       </span>
                       <div>
@@ -140,12 +140,12 @@ export default function PaymentPage() {
 
               <div className="card card-p6">
                 <h2 className="flex items-center gap-2 font-display text-lg font-extrabold text-white">
-                  <ShieldIcon className="h-5 w-5 text-forge-400" /> Pay safely
+                  <ShieldIcon className="h-5 w-5 text-forge-accent-400" /> Pay safely
                 </h2>
                 <ul className="mt-4 space-y-2.5 text-sm text-mist-300">
                   {safetyItems.map((item) => (
                     <li key={item} className="flex gap-2.5">
-                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-400" />
+                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-accent-400" />
                       {item}
                     </li>
                   ))}
@@ -163,7 +163,7 @@ export default function PaymentPage() {
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a
                     href={waLink(
-                      "Hello PhaseForge, I need help with a payment for my order.",
+                      "Hello EELS, I need help with a payment for my order.",
                       site.payments.mobileMoney.whatsapp,
                     )}
                     target="_blank"

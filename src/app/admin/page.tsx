@@ -58,7 +58,7 @@ export default async function AdminPage({
           </a>
           <Link
             href="/admin/orders"
-            className="rounded-lg border border-volt-400/30 bg-volt-500/10 px-3.5 py-2 text-sm font-semibold text-volt-200 transition-colors hover:border-volt-400/60"
+            className="rounded-lg border border-volt-400/30 bg-volt-500/10 px-3.5 py-2 text-sm font-semibold text-accent-200 transition-colors hover:border-volt-400/60"
           >
             Shop orders
           </Link>
@@ -79,7 +79,7 @@ export default async function AdminPage({
       </div>
 
       {!persistent && (
-        <p className="mt-6 rounded-xl border border-forge-500/25 bg-forge-500/10 px-4 py-3 text-sm text-forge-200">
+        <p className="mt-6 rounded-xl border border-forge-500/25 bg-forge-500/10 px-4 py-3 text-sm text-forge-accent-200">
           <strong>Heads up:</strong> no <code>DATABASE_URL</code> is set, so submissions are stored in
           a local file and won&apos;t persist on a serverless host. Add a free Neon/Vercel Postgres
           database before going live.
@@ -109,7 +109,7 @@ export default async function AdminPage({
               href={href}
               className={
                 active
-                  ? "rounded-lg bg-volt-500/15 px-3 py-1.5 text-sm font-semibold text-volt-300 ring-1 ring-volt-400/30"
+                  ? "rounded-lg bg-volt-500/15 px-3 py-1.5 text-sm font-semibold text-accent-300 ring-1 ring-volt-400/30"
                   : "rounded-lg px-3 py-1.5 text-sm text-mist-300 hover:bg-white/5 hover:text-white"
               }
             >

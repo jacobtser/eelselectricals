@@ -274,7 +274,7 @@ export function BookingForm({
                   )}
                   aria-pressed={active}
                 >
-                  <Icon className={clsx("h-5 w-5", active ? "text-volt-300" : "text-mist-400")} />
+                  <Icon className={clsx("h-5 w-5", active ? "text-accent-300" : "text-mist-400")} />
                   <div className="mt-2 text-sm font-semibold text-white">{c.label}</div>
                   <div className="text-xs text-mist-400">{c.hint}</div>
                 </button>
@@ -460,7 +460,7 @@ export function BookingForm({
             </button>
             {form.latitude && form.longitude && (
               <span className="text-xs text-mist-400">
-                {form.latitude.toFixed(5)}, {form.longitude.toFixed(5)} <a href={`https://maps.google.com/?q=${form.latitude},${form.longitude}`} target="_blank" rel="noopener" className="text-volt-300 ml-1">View on Map</a>
+                {form.latitude.toFixed(5)}, {form.longitude.toFixed(5)} <a href={`https://maps.google.com/?q=${form.latitude},${form.longitude}`} target="_blank" rel="noopener" className="text-accent-300 ml-1">View on Map</a>
               </span>
             )}
             {(form.latitude || form.longitude) && (
@@ -512,7 +512,7 @@ export function BookingForm({
             onChange={onPickPhotos}
             className={clsx(
               inputBase,
-              "file:mr-3 file:rounded-lg file:border-0 file:bg-volt-500/20 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-volt-200 disabled:cursor-not-allowed disabled:opacity-60",
+              "file:mr-3 file:rounded-lg file:border-0 file:bg-volt-500/20 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-200 disabled:cursor-not-allowed disabled:opacity-60",
             )}
           />
           <p className="mt-1.5 text-xs text-mist-500">
@@ -609,7 +609,7 @@ export function BookingForm({
         </button>
         <p className="text-xs text-mist-500">
           We reply fast. Prefer to talk?{" "}
-          <a href={`tel:${site.phones[0].tel}`} className="text-volt-300 hover:underline">
+          <a href={`tel:${site.phones[0].tel}`} className="text-accent-300 hover:underline">
             {site.phones[0].label}
           </a>
         </p>
@@ -664,12 +664,12 @@ function SuccessPanel({
     ? "A confirmation has been emailed to you."
     : "Your request has been received.";
   const waFallbackText = waLink(
-    `Hello PhaseForge, I just submitted a request. My reference is ${result.ref}.`,
+    `Hello EELS, I just submitted a request. My reference is ${result.ref}.`,
   );
 
   return (
     <div className="rounded-2xl border border-volt-400/30 bg-gradient-to-b from-volt-500/10 to-transparent p-6 sm:p-8">
-      <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-volt-400 to-volt-600 text-ink-950 shadow-[0_0_36px_-8px_rgba(59,155,255,0.9)]">
+      <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-volt-400 to-volt-600 text-on-accent shadow-[0_0_36px_-8px_rgba(59,155,255,0.9)]">
         <CheckIcon className="h-7 w-7" strokeWidth={2.4} />
       </div>
       <h3 className="mt-5 text-2xl font-extrabold text-white">
@@ -679,20 +679,20 @@ function SuccessPanel({
 
       <div className="mt-5 rounded-xl border border-white/10 bg-ink-900/60 p-4">
         <div className="text-xs uppercase tracking-wide text-mist-400">Your reference</div>
-        <div className="mt-1 font-mono text-xl font-bold text-volt-300">{result.ref}</div>
+        <div className="mt-1 font-mono text-xl font-bold text-accent-300">{result.ref}</div>
       </div>
 
       <ul className="mt-5 space-y-2.5 text-sm text-mist-300">
         <li className="flex gap-2.5">
-          <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-volt-300" />
+          <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-300" />
           {channelNote}
         </li>
         <li className="flex gap-2.5">
-          <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-volt-300" />
+          <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-300" />
           We aim to respond within a few hours during working hours.
         </li>
         <li className="flex gap-2.5">
-          <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-volt-300" />
+          <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-300" />
           Keep your reference for faster follow-up.
         </li>
       </ul>

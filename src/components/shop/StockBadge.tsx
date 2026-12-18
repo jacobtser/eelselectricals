@@ -3,7 +3,7 @@ import { stockLabel, type StockStatus } from "@/lib/products";
 
 const tone: Record<StockStatus, string> = {
   in: "bg-emerald-500/10 text-emerald-300 ring-emerald-400/25",
-  low: "bg-forge-500/10 text-forge-300 ring-forge-400/25",
+  low: "bg-forge-500/10 text-forge-accent-300 ring-forge-400/25",
   request: "bg-mist-400/10 text-mist-200 ring-white/15",
 };
 
@@ -34,7 +34,7 @@ export function StockBadge({
       />
       {stockLabel[status]}
       {status === "low" && typeof stockLeft === "number" && (
-        <span className="font-medium opacity-80">· {stockLeft} left</span>
+        <span className="font-medium">· {stockLeft} left</span>
       )}
     </span>
   );

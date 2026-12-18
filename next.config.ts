@@ -33,6 +33,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  experimental: {
+    // The shop has 470+ prerendered product pages. The defaults (11 workers,
+    // 8 concurrent renders each on this machine) can exhaust RAM and abort a
+    // build worker with STATUS_STACK_BUFFER_OVERRUN (0xC0000409) on Windows.
+    // Keep 4 workers × 4 pages = 16 renders at once and retry transient failures.
+    staticGenerationMinPagesPerWorker: 125,
+    staticGenerationMaxConcurrency: 4,
+    staticGenerationRetryCount: 2,
+  },
   async headers() {
     return [
       {

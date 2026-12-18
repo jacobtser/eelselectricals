@@ -26,7 +26,7 @@ export default function ServicesPage() {
               Request a Quote <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <a href={`tel:${site.phones[0].tel}`} className="btn btn-secondary">
-              <PhoneIcon className="h-4 w-4 text-volt-400" /> {site.phones[0].label}
+              <PhoneIcon className="h-4 w-4 text-accent-400" /> {site.phones[0].label}
             </a>
           </>
         }
@@ -44,7 +44,7 @@ export default function ServicesPage() {
 
       <section className="shell pb-4">
         <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 p-8 text-center sm:p-12">
-          <BoltIcon className="mx-auto h-8 w-8 text-volt-400" />
+          <BoltIcon className="mx-auto h-8 w-8 text-accent-400" />
           <h2 className="section-title mt-4">Not sure which service you need?</h2>
           <p className="mx-auto mt-3 max-w-xl text-base text-mist-300">
             Describe the problem in your own words and add a photo if you can. We&apos;ll recommend

@@ -19,7 +19,7 @@ export function PaymentDetails({
     ? site.payments.methods
     : site.payments.methods.filter((method) => !/paystack/i.test(method));
   const waHref = waLink(
-    "Hello PhaseForge, I've made a payment. My order/reference is: ",
+    "Hello EELS, I've made a payment. My order/reference is: ",
     momo.whatsapp,
   );
 
@@ -33,7 +33,7 @@ export function PaymentDetails({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-lg font-extrabold text-white">Payment</h2>
-        <span className="rounded-full bg-forge-500/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-forge-200 ring-1 ring-forge-400/30">
+        <span className="rounded-full bg-forge-500/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-forge-accent-200 ring-1 ring-forge-400/30">
           Mobile Money
         </span>
       </div>
@@ -54,7 +54,7 @@ export function PaymentDetails({
           </span>
           <span className="mt-0.5 block font-mono text-lg font-bold text-white">{momo.label}</span>
         </span>
-        <PhoneIcon className="h-5 w-5 shrink-0 text-forge-400" />
+        <PhoneIcon className="h-5 w-5 shrink-0 text-forge-accent-400" />
       </a>
 
       {!compact && (
@@ -65,7 +65,7 @@ export function PaymentDetails({
             "Use your order reference as the payment reference, then send the receipt on WhatsApp.",
           ].map((step, i) => (
             <li key={step} className="flex gap-2.5">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-forge-500/15 text-[10px] font-bold text-forge-300">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-forge-500/15 text-[10px] font-bold text-forge-accent-300">
                 {i + 1}
               </span>
               {step}
@@ -97,7 +97,7 @@ export function PaymentDetails({
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-white/10 pt-3 text-xs text-mist-400">
           {paymentMethods.map((method) => (
             <li key={method} className="inline-flex items-center gap-1.5">
-              <CheckIcon className="h-3.5 w-3.5 text-forge-400" /> {method}
+              <CheckIcon className="h-3.5 w-3.5 text-forge-accent-400" /> {method}
             </li>
           ))}
         </ul>

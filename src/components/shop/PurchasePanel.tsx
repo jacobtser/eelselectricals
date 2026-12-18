@@ -31,7 +31,7 @@ export function PurchasePanel({
         </div>
       ) : (
         <div className="rounded-xl border border-forge-400/30 bg-forge-500/10 p-4">
-          <p className="font-display text-lg font-bold text-forge-300">
+          <p className="font-display text-lg font-bold text-forge-accent-300">
             Request a quote / availability
           </p>
           <p className="mt-1 text-sm text-mist-300">
@@ -76,10 +76,10 @@ export function PurchasePanel({
 
       {isSolar && (
         <p className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-center text-xs text-mist-400">
-          <span className="font-semibold text-forge-300">Solar &amp; EV specialist:</span>
+          <span className="font-semibold text-forge-accent-300">Solar &amp; EV specialist:</span>
           <a
             href={`tel:${site.solarEv.label.replace(/[^\d+]/g, "")}`}
-            className="font-semibold text-white hover:text-forge-300"
+            className="font-semibold text-white hover:text-forge-accent-300"
           >
             {site.solarEv.label}
           </a>
@@ -104,11 +104,11 @@ export function PurchasePanel({
       {/* Reassurance strip */}
       <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-mist-300">
         <li className="flex items-center gap-2.5">
-          <TruckIcon className="h-4 w-4 shrink-0 text-volt-400" />
+          <TruckIcon className="h-4 w-4 shrink-0 text-accent-400" />
           Delivery: Greater Accra &amp; nationwide
         </li>
         <li className="flex items-center gap-2.5">
-          <CheckIcon className="h-4 w-4 shrink-0 text-forge-400" />
+          <CheckIcon className="h-4 w-4 shrink-0 text-forge-accent-400" />
           Pickup from our {site.location} workshop
         </li>
         <li className="flex items-center gap-2.5">

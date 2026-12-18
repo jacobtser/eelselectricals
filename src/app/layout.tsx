@@ -10,6 +10,7 @@ import { CartProvider } from "@/lib/cart";
 import { ProductImagesProvider } from "@/components/shop/ProductImages";
 import { site } from "@/lib/site";
 import { jsonLdString } from "@/lib/security";
+import { themeInitScript } from "@/lib/theme";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     "generator installation Accra",
     "solar and inverter installation Ghana",
     "emergency electrician",
-    "PhaseForge Electrical",
+    "EELS Electrical",
   ],
   authors: [{ name: site.name }],
   openGraph: {
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     title: `${site.name} — Electrical Services in Greater Accra`,
     description: site.description,
     locale: "en_GH",
-    images: [{ url: "/logo.jpg", width: 1280, height: 1280, alt: site.name }],
+    images: [{ url: "/logo.jpg", width: 1024, height: 1024, alt: site.name }],
   },
   twitter: {
     card: "summary",
@@ -59,7 +60,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#040a14",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#040a14" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f6fc" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -80,8 +84,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${sora.variable}`}
+    >
       <head>
+        {/* Apply the saved/system colour theme before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
         {/* Catch the browser's install prompt before React loads, so the
             install popup can always offer one-tap install. */}
         <script
@@ -94,7 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-volt-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-ink-950"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-volt-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
         >
           Skip to content
         </a>

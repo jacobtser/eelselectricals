@@ -72,7 +72,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <nav aria-label="Breadcrumb" className="text-sm text-mist-400">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
-            <Link href="/shop" className="hover:text-volt-300">
+            <Link href="/shop" className="hover:text-accent-300">
               Shop
             </Link>
           </li>
@@ -80,7 +80,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           {category && (
             <>
               <li>
-                <Link href={`/shop?category=${category.id}`} className="hover:text-volt-300">
+                <Link href={`/shop?category=${category.id}`} className="hover:text-accent-300">
                   {category.label}
                 </Link>
               </li>
@@ -122,7 +122,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <p className="mt-3 leading-relaxed text-mist-300">{product.description}</p>
             {product.notes && (
               <div className="mt-4 rounded-xl border border-volt-400/20 bg-volt-500/5 p-4">
-                <h3 className="text-sm font-bold text-volt-300">Compatibility &amp; safety notes</h3>
+                <h3 className="text-sm font-bold text-accent-300">Compatibility &amp; safety notes</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-mist-300">{product.notes}</p>
               </div>
             )}
@@ -141,7 +141,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight text-white">
             {product.name}
           </h1>
-          <p className="mt-2 text-lg font-semibold text-volt-300">{product.keySpec}</p>
+          <p className="mt-2 text-lg font-semibold text-accent-300">{product.keySpec}</p>
 
           <div className="mt-6">
             <PurchasePanel product={product} onlinePayments={onlinePayments} />
@@ -160,20 +160,20 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-mist-300">
               <li className="flex gap-2.5">
-                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-400" />
+                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-accent-400" />
                 Order request received → we confirm stock on WhatsApp → payment method agreed →
                 delivery or pickup.
               </li>
               <li className="flex gap-2.5">
-                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-400" />
+                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-accent-400" />
                 Greater Accra delivery same/next day. Nationwide 2–4 working days by courier.
               </li>
               <li className="flex gap-2.5">
-                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-400" />
+                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-accent-400" />
                 Pickup from our workshop — {site.location}.
               </li>
               <li className="flex gap-2.5">
-                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-400" />
+                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-forge-accent-400" />
                 Sealed-box returns within 7 days. Installed or cut-to-length items excluded.
               </li>
             </ul>
@@ -196,7 +196,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             </div>
             <Link
               href={`/shop?category=${product.category}`}
-              className="hidden items-center gap-1.5 text-sm font-semibold text-volt-300 hover:underline sm:inline-flex"
+              className="hidden items-center gap-1.5 text-sm font-semibold text-accent-300 hover:underline sm:inline-flex"
             >
               View all <ArrowRightIcon className="h-4 w-4" />
             </Link>

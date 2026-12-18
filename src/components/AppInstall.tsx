@@ -292,7 +292,7 @@ export function AppInstall() {
           <img src="/icons/icon-192.png" alt="" width={48} height={48} className="h-12 w-12 rounded-xl" />
           <div>
             <h2 id="pf-install-title" className="text-base font-bold text-white">
-              Get the PhaseForge app
+              Get the EELS app
             </h2>
             <p className="text-xs text-mist-400">Free · no app store · always up to date</p>
           </div>
@@ -359,7 +359,7 @@ function InstallSteps({
           Scroll and tap <strong>Add to Home Screen</strong>.
         </li>
         <li>
-          Tap <strong>Add</strong>. The PhaseForge icon appears on your home screen.
+          Tap <strong>Add</strong>. The EELS icon appears on your home screen.
         </li>
       </Steps>
     );
@@ -385,7 +385,7 @@ function InstallSteps({
           In the menu bar, click <strong>File</strong> → <strong>Add to Dock</strong>.
         </li>
         <li>
-          Click <strong>Add</strong>. PhaseForge opens like any other Mac app.
+          Click <strong>Add</strong>. EELS opens like any other Mac app.
         </li>
       </Steps>
     );

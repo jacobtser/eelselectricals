@@ -2,7 +2,7 @@ import clsx from "clsx";
 
 /*
  * Hero illustration: a distribution board drawn in the brand palette.
- * Original artwork used in place of a stock photo until genuine PhaseForge
+ * Original artwork used in place of a stock photo until genuine EELS
  * project photography is supplied (spec 5.1).
  */
 

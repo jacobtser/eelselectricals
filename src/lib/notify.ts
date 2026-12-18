@@ -78,7 +78,7 @@ function ownerHtml(r: SubmissionRecord): string {
   return `<!doctype html><html><body style="margin:0;background:#040a14;font-family:Arial,Helvetica,sans-serif;color:#e1e8f0">
   <div style="max-width:600px;margin:0 auto;padding:24px">
     <div style="background:linear-gradient(135deg,#3b9bff,#1264d6);border-radius:14px;padding:20px 24px">
-      <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.85">PhaseForge</div>
+      <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.85">EELS</div>
       <div style="font-size:22px;font-weight:700;margin-top:4px">New ${typeLabel[r.type] ?? r.type}</div>
     </div>
     <table style="width:100%;border-collapse:collapse;margin-top:18px;background:#0b1628;border-radius:12px;overflow:hidden">
@@ -105,13 +105,13 @@ function customerHtml(r: SubmissionRecord): string {
   return `<!doctype html><html><body style="margin:0;background:#f5f8fc;font-family:Arial,Helvetica,sans-serif;color:#040a14">
   <div style="max-width:600px;margin:0 auto;padding:24px">
     <div style="background:#040a14;border-radius:14px 14px 0 0;padding:22px 24px;color:#fff">
-      <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8cc4ff">PhaseForge Electrical</div>
+      <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8cc4ff">EELS Electrical</div>
       <div style="font-size:22px;font-weight:700;margin-top:4px">Thanks, ${escapeHtml(r.name.split(" ")[0])} — we've got it.</div>
     </div>
     <div style="background:#fff;border-radius:0 0 14px 14px;padding:24px;border:1px solid #e1e8f0;border-top:none">
       <p style="font-size:15px;line-height:1.6;margin-top:0">
         Your request has been received and logged under reference
-        <strong style="color:#0b4aa3">${r.ref}</strong>. A PhaseForge electrician will review it and get back to you
+        <strong style="color:#0b4aa3">${r.ref}</strong>. An EELS electrician will review it and get back to you
         shortly — usually within a few hours during working hours.
       </p>
       <table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:14px">
@@ -204,7 +204,7 @@ function orderOwnerHtml(order: OrderRecord): string {
   return `<!doctype html><html><body style="margin:0;background:#040a14;font-family:Arial,Helvetica,sans-serif;color:#e1e8f0">
   <div style="max-width:600px;margin:0 auto;padding:24px">
     <div style="background:linear-gradient(135deg,#059669,#0d9488);border-radius:14px;padding:20px 24px">
-      <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.85">PhaseForge</div>
+      <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.85">EELS</div>
       <div style="font-size:22px;font-weight:700;margin-top:4px">Payment received — ${escapeHtml(total)}</div>
     </div>
     <table style="width:100%;border-collapse:collapse;margin-top:18px;background:#0b1628;border-radius:12px;overflow:hidden">
@@ -268,7 +268,7 @@ function orderCustomerHtml(order: OrderRecord): string {
   return `<!doctype html><html><body style="margin:0;background:#f5f8fc;font-family:Arial,Helvetica,sans-serif;color:#040a14">
   <div style="max-width:600px;margin:0 auto;padding:24px">
     <div style="background:#040a14;border-radius:14px 14px 0 0;padding:22px 24px;color:#fff">
-      <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#6ee7b7">PhaseForge Electrical</div>
+      <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#6ee7b7">EELS Electrical</div>
       <div style="font-size:22px;font-weight:700;margin-top:4px">Payment received, ${escapeHtml(firstName)}.</div>
     </div>
     <div style="background:#fff;border-radius:0 0 14px 14px;padding:24px;border:1px solid #e1e8f0;border-top:none">

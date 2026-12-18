@@ -71,7 +71,7 @@ export default async function AdminOrdersPage() {
         </div>
         <Link
           href="/admin"
-          className="text-sm font-semibold text-volt-300 hover:underline"
+          className="text-sm font-semibold text-accent-300 hover:underline"
         >
           ← Back to service requests
         </Link>
@@ -123,10 +123,10 @@ export default async function AdminOrdersPage() {
                         timeStyle: "short",
                       })}
                     </div>
-                    <span className="mt-1 inline-block text-[11px] font-semibold text-volt-300 group-open:hidden">
+                    <span className="mt-1 inline-block text-[11px] font-semibold text-accent-300 group-open:hidden">
                       Show details
                     </span>
-                    <span className="mt-1 hidden text-[11px] font-semibold text-volt-300 group-open:inline-block">
+                    <span className="mt-1 hidden text-[11px] font-semibold text-accent-300 group-open:inline-block">
                       Hide details
                     </span>
                   </div>

@@ -185,7 +185,7 @@ export default async function PaymentCallbackPage({
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-5 py-3 font-bold text-ink-950 transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-5 py-3 font-bold text-on-accent transition-transform hover:-translate-y-0.5"
               >
                 Continue shopping
               </Link>

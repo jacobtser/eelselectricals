@@ -18,7 +18,7 @@ export type MailResult = {
 
 const FROM =
   process.env.EMAIL_FROM ||
-  `PhaseForge Electrical <onboarding@resend.dev>`;
+  `EELS Electrical <onboarding@resend.dev>`;
 
 export function ownerEmail(): string | null {
   return process.env.OWNER_EMAIL?.trim() || site.email;

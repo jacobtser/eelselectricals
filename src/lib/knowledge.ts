@@ -190,7 +190,7 @@ const SYNONYMS: Record<string, string[]> = {
   cost: ["price", "how much"],
   owner: ["founder", "proprietor", "who owns", "management"],
   founder: ["owner", "founded"],
-  company: ["business", "phaseforge"],
+  company: ["business", "eels"],
 };
 
 /** Words that describe what the customer wants, not which product. */
@@ -240,8 +240,7 @@ const PRODUCT_INTENT_WORDS = new Set([
   "owner",
   "founder",
   "company",
-  "phaseforge",
-  "forge",
+  "eels",
   "about",
   "looking",
   "look",
@@ -377,13 +376,13 @@ function scoreKnowledge(
   for (const token of exact) {
     // The brand name appears in almost every fact. It must not drown out the
     // actual subject of the question.
-    const brand = token === "phaseforge" || token === "forge";
+    const brand = token === "eels" || token === "eel";
     if (question.has(token) || keywords.has(token)) score += brand ? 1 : 4;
     else if (answer.has(token)) score += brand ? 0.25 : 1;
   }
   for (const token of expanded) {
     if (exact.has(token)) continue;
-    const brand = token === "phaseforge" || token === "forge";
+    const brand = token === "eels" || token === "eel";
     if (question.has(token) || keywords.has(token)) score += brand ? 0.5 : 2;
     else if (answer.has(token)) score += brand ? 0.125 : 0.5;
   }
@@ -496,7 +495,7 @@ const paymentMethodsAnswer = onlinePayments
 export const builtInKnowledge: KnowledgeEntry[] = [
   {
     id: "owner",
-    question: "Who owns PhaseForge?",
+    question: "Who owns EELS?",
     answer: ownerAnswer(),
     keywords: [
       "owner",
@@ -509,13 +508,13 @@ export const builtInKnowledge: KnowledgeEntry[] = [
       "management",
       "company",
       "business",
-      "who owns phaseforge",
+      "who owns eels",
     ],
     source: "built-in",
   },
   {
     id: "company",
-    question: "Tell me about PhaseForge",
+    question: "Tell me about EELS",
     answer: companyAnswer,
     keywords: [
       "about",
@@ -526,7 +525,7 @@ export const builtInKnowledge: KnowledgeEntry[] = [
       "experience",
       "licensed",
       "contractor",
-      "phaseforge",
+      "eels",
       "trust",
       "reviews",
       "guarantee",

@@ -72,7 +72,7 @@ export function AdminLoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-6 py-3 font-bold text-ink-950 transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-volt-400 to-volt-600 px-6 py-3 font-bold text-on-accent transition-transform hover:-translate-y-0.5 disabled:opacity-60"
       >
         {loading ? "Signing in…" : "Sign in"}
         {!loading && <ArrowRightIcon className="h-4 w-4" />}

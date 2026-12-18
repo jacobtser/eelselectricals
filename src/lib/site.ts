@@ -3,19 +3,19 @@ const siteUrl =
   "https://phaseforge-electrical.vercel.app";
 
 export const site = {
-  name: "PhaseForge Electrical & Power",
-  shortName: "PhaseForge",
+  name: "EELS Electrical Service & Power Solutions",
+  shortName: "EELS",
   tagline: "Power done right, every single time.",
   description:
-    "PhaseForge Electrical & Power delivers residential, commercial and backup-power electrical work across Greater Accra. Safety-first, code-compliant and done right the first time.",
+    "EELS Electrical Service & Power Solutions delivers residential, commercial and backup-power electrical work across Greater Accra. Safety-first, code-compliant and done right the first time.",
   url: siteUrl,
-  /** Bare host shown in the footer, e.g. "phaseforge-electrical.vercel.app". */
+  /** Bare host shown in the footer, e.g. "your-site.vercel.app". */
   domain: siteUrl.replace(/^https?:\/\//, ""),
   /**
-   * Public contact email. Hidden everywhere until NEXT_PUBLIC_CONTACT_EMAIL is
-   * set to a mailbox the business actually owns.
+   * Public contact email. Overridable with NEXT_PUBLIC_CONTACT_EMAIL when the
+   * business moves to a different mailbox.
    */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null,
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "eelselectricalservice@gmail.com",
   phones: [
     { label: "+233 55 281 3116", tel: "+233552813116" },
     { label: "+233 24 590 9523", tel: "+233245909523" },
@@ -24,6 +24,11 @@ export const site = {
   emergencyPhone: { label: "+233 24 722 7789", tel: "+233247227789" },
   whatsapp: process.env.NEXT_PUBLIC_OWNER_WHATSAPP || "233552813116",
   whatsappAlt: "233245909523",
+  /** Public WhatsApp Channel for news and service updates. */
+  whatsappChannel: {
+    url: "https://whatsapp.com/channel/0029VbAAgVb5a23wjefSkC1k",
+    name: "EEL ELECTRICAL SERVICE & POWER SOLUTIONS",
+  },
   /** Solar & backup-power enquiries have their own WhatsApp line. */
   solarEv: {
     whatsapp: process.env.NEXT_PUBLIC_SOLAR_WHATSAPP || "233592760553",
@@ -71,7 +76,7 @@ export function getServiceGroup(id: string): ServiceGroup | undefined {
   return serviceGroups.find((g) => g.id === id);
 }
 
-/** The six approved PhaseForge service categories from the specification. */
+/** The six approved EELS service categories from the specification. */
 export const serviceGroups: ServiceGroup[] = [
   {
     id: "home-electrical",

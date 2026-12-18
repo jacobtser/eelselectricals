@@ -284,7 +284,7 @@ function PhotoCard({
           </div>
         )}
         {row.source && (
-          <span className="absolute left-2 top-2 rounded-md bg-ink-950/85 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-volt-300">
+          <span className="absolute left-2 top-2 rounded-md bg-ink-950/85 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-300">
             {row.source === "ai" ? "AI photo" : "Uploaded"}
           </span>
         )}

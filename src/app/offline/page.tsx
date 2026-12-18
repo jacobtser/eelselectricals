@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function OfflinePage() {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 py-20 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-volt-500/10 text-volt-300 ring-1 ring-volt-400/20">
+      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-volt-500/10 text-accent-300 ring-1 ring-volt-400/20">
         <BoltIcon className="h-7 w-7" />
       </span>
       <h1 className="mt-6 font-display text-3xl font-extrabold text-white">No connection</h1>
@@ -29,7 +29,7 @@ export default function OfflinePage() {
         </a>
       </div>
       <a
-        href={waLink("Hello PhaseForge, I need help.")}
+        href={waLink("Hello EELS, I need help.")}
         className="mt-6 text-sm text-mist-400 underline-offset-4 hover:underline"
       >
         WhatsApp us when you&apos;re back online

@@ -35,7 +35,7 @@ export async function sendOwnerSms(
     return { ok: false, channel: "none", detail: "ARKESEL_API_KEY not set", to };
   }
 
-  const sender = (process.env.ARKESEL_SENDER_ID || "PhaseForge").trim().slice(0, 11);
+  const sender = (process.env.ARKESEL_SENDER_ID || "EELS").trim().slice(0, 11);
 
   try {
     const res = await fetch("https://sms.arkesel.com/api/v2/sms/send", {

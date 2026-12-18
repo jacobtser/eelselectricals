@@ -8,7 +8,7 @@ import { PageHero } from "@/components/PageHero";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact PhaseForge Electrical & Power in Greater Accra. Call, email or WhatsApp us, or send a message and we'll get back to you.",
+    "Contact EELS Electrical Service & Power Solutions in Greater Accra. Call, email or WhatsApp us, or send a message and we'll get back to you.",
   alternates: { canonical: "/contact" },
 };
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
                   <a
                     key={p.tel}
                     href={`tel:${p.tel}`}
-                    className="block text-mist-200 transition-colors hover:text-volt-300"
+                    className="block text-mist-200 transition-colors hover:text-accent-300"
                   >
                     {p.label}
                   </a>
@@ -42,27 +42,41 @@ export default function ContactPage() {
                   href={waLink(`Hello ${site.shortName}, I have a question.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-mist-200 transition-colors hover:text-[#25D366]"
+                  className="block text-mist-200 transition-colors hover:text-wa-accent"
                 >
                   Chat with us now
                 </a>
                 <a
                   href={solarEvWaLink(
-                    "Hello PhaseForge, I'd like to speak with your solar & EV specialist.",
+                    "Hello EELS, I'd like to speak with your solar & EV specialist.",
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-forge-300 transition-colors hover:text-forge-200"
+                  className="block text-forge-accent-300 transition-colors hover:text-forge-accent-200"
                 >
                   Solar &amp; EV specialist: {site.solarEv.label}
                 </a>
+              </ContactCard>
+
+              <ContactCard icon={WhatsAppIcon} title="WhatsApp channel">
+                <a
+                  href={site.whatsappChannel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block font-medium text-mist-200 transition-colors hover:text-wa-accent"
+                >
+                  Follow our channel for updates
+                </a>
+                <span className="block text-xs leading-snug text-mist-500">
+                  {site.whatsappChannel.name}
+                </span>
               </ContactCard>
 
               {site.email && (
                 <ContactCard icon={MailIcon} title="Email">
                   <a
                     href={`mailto:${site.email}`}
-                    className="text-mist-200 transition-colors hover:text-volt-300"
+                    className="break-all text-mist-200 transition-colors hover:text-accent-300"
                   >
                     {site.email}
                   </a>
@@ -80,7 +94,7 @@ export default function ContactPage() {
                     <span className="text-mist-200">{h.time}</span>
                   </div>
                 ))}
-                <p className="mt-2 font-semibold text-forge-300">{site.emergency}</p>
+                <p className="mt-2 font-semibold text-forge-accent-300">{site.emergency}</p>
                 <a
                   href={`tel:${site.emergencyPhone.tel}`}
                   className="link-accent mt-2 text-sm"
@@ -91,7 +105,7 @@ export default function ContactPage() {
 
               <div className="overflow-hidden rounded-2xl border border-white/10">
                 <iframe
-                  title="PhaseForge service area map"
+                  title="EELS service area map"
                   src="https://www.google.com/maps?q=Accra%2C%20Ghana&output=embed"
                   className="h-64 w-full"
                   loading="lazy"

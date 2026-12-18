@@ -18,7 +18,7 @@ export function CartButton() {
     >
       <CartIcon className="h-5 w-5" />
       {showCount && (
-        <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-forge-400 px-1 text-[10px] font-extrabold leading-5 text-ink-950">
+        <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-forge-400 px-1 text-[10px] font-extrabold leading-5 text-on-accent">
           {count > 99 ? "99+" : count}
         </span>
       )}

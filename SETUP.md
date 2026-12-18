@@ -1,4 +1,4 @@
-# PhaseForge production setup
+# EELS production setup
 
 Live site: <https://phaseforge-electrical.vercel.app>
 
@@ -33,8 +33,7 @@ Money details are entered on Paystack's page and never touch this site.
    - Environments: Production, Preview, Development
 4. Set the webhook URL to:
    `https://phaseforge-electrical.vercel.app/api/paystack/webhook`
-   (or `https://phaseforgeelectrical.com/api/paystack/webhook` once the custom
-   domain works).
+   (or your custom domain's `/api/paystack/webhook` once one is connected).
 5. Redeploy the project after adding or changing the key.
 
 The payment return URL is built automatically from `NEXT_PUBLIC_SITE_URL`, so
@@ -69,13 +68,13 @@ message, or paid order arrives.
 
 1. Create an account at <https://account.arkesel.com/signup> and verify your
    email and phone number.
-2. Register the sender ID `PhaseForge` (1–11 characters, at least one letter).
+2. Register the sender ID `EELS` (1–11 characters, at least one letter).
 3. Open the SMS API section and generate an API key.
 4. Buy a small credit pack. GHS 20 is roughly 645–696 SMS credits; each alert is
    capped at about three SMS parts.
 5. In Vercel, add:
    - `ARKESEL_API_KEY` = the API key
-   - `ARKESEL_SENDER_ID` = `PhaseForge` (already set)
+   - `ARKESEL_SENDER_ID` = `EELS` (already set)
    - `SMS_TO` = `233552813116` (already set; change if alerts should go elsewhere)
 6. Redeploy the project.
 
@@ -103,27 +102,27 @@ Studio key if the assistant falls back too often.
 - **AI product photos:** `/admin/photos` can generate photos with Gemini.
   Image models need billing enabled on the Google AI Studio project.
 - **Meta WhatsApp:** add `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, and an
-  approved `WHATSAPP_TEMPLATE_NAME` (`phaseforge_owner_alert`, body
-  `PhaseForge alert: {{1}}`). SMS remains the primary owner alert channel.
-- **Custom domain:** no domain is registered yet (`phaseforge-electrical.com`
-  and `phaseforgeelectrical.com` were both unregistered in Nov 2026). Once one
-  is bought, add it to the Vercel project, set `NEXT_PUBLIC_SITE_URL` to it,
-  and redeploy.
+  approved `WHATSAPP_TEMPLATE_NAME` (`eels_owner_alert`, body
+  `EELS alert: {{1}}`). SMS remains the primary owner alert channel.
+- **Custom domain:** no custom domain is registered yet. Once one is bought,
+  add it to the Vercel project, set `NEXT_PUBLIC_SITE_URL` to it, and redeploy.
 
 ## 6. Owner verification before launch
 
-The public site was aligned with
+The public site was aligned with the business details in
 `PhaseForge_Complete_Developer_Implementation_and_Testing_Specification.pdf`.
 The following details come from that document and **must be confirmed by the
 owner before launch** (spec section 5, "Business identity" / "Credentials and
 claims"):
 
-- **Business name:** "PhaseForge Electrical & Power".
+- **Business name:** "EELS Electrical Service & Power Solutions" (short name
+  "EELS").
 - **Slogan:** "POWER DONE RIGHT, every single time."
-- **Email:** the public email is hidden until `NEXT_PUBLIC_CONTACT_EMAIL` is
-  set. Only set it to a mailbox that exists and is monitored (the old
-  `info@phaseforge-electrical.com` was on an unregistered domain). Owner
-  alert emails go to `OWNER_EMAIL`.
+- **Email:** `eelselectricalservice@gmail.com` (set by default in
+  `src/lib/site.ts`; override with `NEXT_PUBLIC_CONTACT_EMAIL` if it changes).
+  Owner alert emails go to `OWNER_EMAIL`.
+- **WhatsApp channel:** <https://whatsapp.com/channel/0029VbAAgVb5a23wjefSkC1k>
+  ("EEL ELECTRICAL SERVICE & POWER SOLUTIONS").
 - **Emergency line:** `+233 24 722 7789`. The site labels it "call to check
   availability" rather than promising 24/7 cover. If a genuine 24/7 rota is
   staffed, the wording in `src/lib/site.ts` (`emergency`, `hours`) can be

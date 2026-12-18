@@ -1,5 +1,5 @@
 /*
- * PhaseForge service worker.
+ * EELS service worker.
  *
  * Goal: the installed app always shows the LIVE site. Pages are fetched from
  * the network first on every visit, so a new deploy is visible the next time
@@ -12,7 +12,7 @@
  *
  * Bump VERSION when this file's caching logic changes.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `pf-pages-${VERSION}`;
 const STATIC = `pf-static-${VERSION}`;
 const ASSETS = `pf-assets-${VERSION}`;
@@ -122,6 +122,7 @@ self.addEventListener("fetch", (event) => {
   if (
     url.pathname.startsWith("/icons/") ||
     url.pathname === "/logo.jpg" ||
+    url.pathname === "/eels-mark.png" ||
     /\.(?:woff2?|ttf)$/.test(url.pathname)
   ) {
     event.respondWith(staleWhileRevalidate(event, ASSETS));
