@@ -1,6 +1,6 @@
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") ||
-  "https://phaseforge-electrical.vercel.app";
+  "https://eelselectricals.vercel.app";
 
 export const site = {
   name: "EELS Electrical Service & Power Solutions",

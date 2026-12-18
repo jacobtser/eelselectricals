@@ -1,6 +1,6 @@
 # EELS production setup
 
-Live site: <https://phaseforge-electrical.vercel.app>
+Live site: <https://eelselectricals.vercel.app>
 
 The site works without the optional integrations below, but online payments and
 automatic owner alerts stay disabled until their keys are added.
@@ -32,7 +32,7 @@ Money details are entered on Paystack's page and never touch this site.
    - `PAYSTACK_SECRET_KEY` = the secret key
    - Environments: Production, Preview, Development
 4. Set the webhook URL to:
-   `https://phaseforge-electrical.vercel.app/api/paystack/webhook`
+   `https://eelselectricals.vercel.app/api/paystack/webhook`
    (or your custom domain's `/api/paystack/webhook` once one is connected).
 5. Redeploy the project after adding or changing the key.
 
