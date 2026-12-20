@@ -63,6 +63,7 @@ export default async function AdminPhotosPage() {
           <Link href="/admin" className={nav}>Service requests</Link>
           <Link href="/admin/orders" className={nav}>Shop orders</Link>
           <Link href="/admin/knowledge" className={nav}>Assistant knowledge</Link>
+          <Link href="/admin/readiness" className={nav}>Launch readiness</Link>
           <LogoutButton />
         </div>
       </div>

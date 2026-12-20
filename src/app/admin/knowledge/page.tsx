@@ -26,7 +26,7 @@ export default async function AdminKnowledgePage() {
     <div className="mx-auto max-w-5xl px-4 py-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Logo />
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <span className="hidden text-sm text-mist-400 sm:inline">
             Signed in as <span className="text-mist-200">{session.user}</span>
           </span>
@@ -47,6 +47,12 @@ export default async function AdminKnowledgePage() {
             className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
           >
             Product photos
+          </Link>
+          <Link
+            href="/admin/readiness"
+            className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
+          >
+            Launch readiness
           </Link>
           <LogoutButton />
         </div>

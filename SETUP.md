@@ -5,6 +5,14 @@ Live site: <https://eelselectricals.vercel.app>
 The site works without the optional integrations below, but online payments and
 automatic owner alerts stay disabled until their keys are added.
 
+## Launch readiness dashboard
+
+Sign in at `/admin/login` and open `/admin/readiness`. It shows which
+integrations are configured in the current environment (passwords and keys are
+never displayed), the exact Paystack webhook URL to register, and a **Send test
+alert** button that tries each configured owner channel. Use it after every
+environment-variable change and redeploy.
+
 ## 1. Paystack (online payments)
 
 Paystack must be created under the business owner's identity. The site uses
@@ -28,13 +36,19 @@ Money details are entered on Paystack's page and never touch this site.
 1. In Paystack, open **Settings → API Keys & Webhooks**.
 2. Copy the **secret key**. Test keys start `sk_test_`; live keys start
    `sk_live_`. Never use a public key here and never commit the secret.
-3. In Vercel, open **Project → Settings → Environment Variables** and add:
-   - `PAYSTACK_SECRET_KEY` = the secret key
-   - Environments: Production, Preview, Development
+3. In Vercel, open **Project → Settings → Environment Variables** and add
+   `PAYSTACK_SECRET_KEY` with a separate value per environment:
+   - **Production:** your live secret key (`sk_live_...`)
+   - **Preview / Development:** your test secret key (`sk_test_...`)
+   Never use a public key here, and never put a test key in Production (it is
+   ignored there unless `PAYSTACK_ALLOW_TEST_MODE=true`, which only exists for
+   deliberate pre-activation testing).
 4. Set the webhook URL to:
    `https://eelselectricals.vercel.app/api/paystack/webhook`
    (or your custom domain's `/api/paystack/webhook` once one is connected).
-5. Redeploy the project after adding or changing the key.
+   Server-to-server webhooks do not follow the redirect from the old domain.
+5. Redeploy the project after adding or changing the key, then confirm
+   `/admin/readiness` shows **Online payments: Ready**.
 
 The payment return URL is built automatically from `NEXT_PUBLIC_SITE_URL`, so
 customers always come back to the canonical domain. On localhost it returns to
@@ -83,8 +97,9 @@ The API key is server-side only. Do not paste it into chat or commit it.
 ## 3. Database and admin
 
 Neon Postgres and the admin login are already configured in Vercel. The admin
-dashboard is at `/admin/knowledge`; the username is `admin`. To reset the
-password, change `ADMIN_PASSWORD` in Vercel and redeploy.
+dashboard is at `/admin`; the launch readiness checklist is at
+`/admin/readiness`; the username is `admin`. To reset the password, change
+`ADMIN_PASSWORD` in Vercel and redeploy.
 
 ## 4. AI assistant
 
@@ -92,13 +107,18 @@ Gemini is configured with `gemini-3.5-flash` and a `gemini-3.5-flash-lite`
 fallback. Free-tier keys have low daily limits; enable billing on the Google AI
 Studio key if the assistant falls back too often.
 
-## 5. Optional integrations
+## 5. Email, storage and optional integrations
 
-- **Resend email:** add `RESEND_API_KEY`, `EMAIL_FROM`, and `OWNER_EMAIL`, then
-  verify the sending domain in Resend.
+- **Resend email (needed for customer confirmations):** add `RESEND_API_KEY`,
+  `EMAIL_FROM` (for example `EELS Electrical <notifications@yourdomain.com>`),
+  and `OWNER_EMAIL` (the mailbox the owner reads). Verify the sending domain in
+  Resend first. Resend's default `onboarding@resend.dev` sender only delivers
+  to your own Resend account address, so customer receipts will not arrive
+  until a real sending domain is verified and `EMAIL_FROM` is updated.
 - **Cloudinary uploads:** add `CLOUDINARY_CLOUD_NAME` and
   `CLOUDINARY_UPLOAD_PRESET` (an unsigned preset) so quote photos and product
-  photos from `/admin/photos` persist on Vercel.
+  photos from `/admin/photos` persist on Vercel. Without these, uploads are
+  written to local disk and disappear on deploys.
 - **AI product photos:** `/admin/photos` can generate photos with Gemini.
   Image models need billing enabled on the Google AI Studio project.
 - **Meta WhatsApp:** add `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, and an
@@ -107,7 +127,21 @@ Studio key if the assistant falls back too often.
 - **Custom domain:** no custom domain is registered yet. Once one is bought,
   add it to the Vercel project, set `NEXT_PUBLIC_SITE_URL` to it, and redeploy.
 
-## 6. Owner verification before launch
+## 6. External dashboards and links
+
+Server-to-server webhooks and search properties do not follow the redirect from
+the old Vercel domain, so keep these pointed at the canonical URL:
+
+- **Paystack webhook:** `https://eelselectricals.vercel.app/api/paystack/webhook`
+  (or your custom domain equivalent).
+- **Google Search Console and Bing Webmaster Tools:** verify the current domain
+  and submit `https://eelselectricals.vercel.app/sitemap.xml`.
+- **Google Business Profile:** set the website link to the current domain.
+- **If a custom domain is connected later:** add it in Vercel, set
+  `NEXT_PUBLIC_SITE_URL`, redeploy, then update all the links above plus social
+  and WhatsApp profiles.
+
+## 7. Owner verification before launch
 
 The public site was aligned with the business details in
 `PhaseForge_Complete_Developer_Implementation_and_Testing_Specification.pdf`.
@@ -148,18 +182,23 @@ Required for production:
 
 Payments:
 
-- `PAYSTACK_SECRET_KEY`
+- `PAYSTACK_SECRET_KEY` (live key in Production; test key in Preview/Development)
 - `PAYSTACK_ALLOW_TEST_MODE` (only while intentionally testing on Vercel; leave unset/false in normal use)
 
-Owner alerts:
+Owner SMS alerts:
 
 - `ARKESEL_API_KEY`
-- `ARKESEL_SENDER_ID`
+- `ARKESEL_SENDER_ID` = `EELS`
 - `SMS_TO`
+
+Customer email confirmations and owner email alerts:
+
+- `RESEND_API_KEY`
+- `EMAIL_FROM` (an address on a verified Resend sending domain)
+- `OWNER_EMAIL`
 
 Optional:
 
-- `RESEND_API_KEY`, `EMAIL_FROM`, `OWNER_EMAIL`
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_UPLOAD_PRESET`
-- `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TEMPLATE_NAME`
+- `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TEMPLATE_NAME`, `WHATSAPP_TEMPLATE_LANGUAGE`, `WHATSAPP_PROVIDER`
 - `BUSINESS_OWNER_NAME` (leave blank to keep ownership private)
