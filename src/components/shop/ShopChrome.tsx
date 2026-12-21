@@ -19,7 +19,7 @@ export function ShopChrome({ q = "", dept = "" }: { q?: string; dept?: string })
               : `Delivery across Greater Accra and nationwide, or pickup in ${site.location}`}
           </p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={`tel:${EMERGENCY.tel}`} className="font-semibold text-white hover:underline">
+            <a href={`tel:${EMERGENCY.tel}`} className="font-semibold text-[#ffffff] hover:underline">
               Emergency: {EMERGENCY.label}
             </a>
             <Link href="/track" className="hover:underline">
@@ -57,7 +57,7 @@ function DepartmentMenu({ current }: { current: string }) {
             All departments
           </Link>
         </li>
-        {departments.map((d) => (
+        {departments.map((d, i) => (
           <li key={d.id} className="group relative">
             <Link
               href={`/shop?dept=${d.id}`}
@@ -69,7 +69,11 @@ function DepartmentMenu({ current }: { current: string }) {
               {d.short}
             </Link>
             {d.subs.length > 0 && (
-              <div className="invisible absolute left-0 top-full z-40 hidden w-72 rounded-xl border border-white/10 bg-ink-900 p-4 opacity-0 shadow-2xl transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 lg:block">
+              <div
+                className={`absolute top-full z-40 hidden w-72 rounded-xl border border-white/10 bg-ink-900 p-4 shadow-2xl lg:group-focus-within:block lg:group-hover:block ${
+                  i >= departments.length - 4 ? "right-0" : "left-0"
+                }`}
+              >
                 <p className="font-display text-sm font-bold text-white">{d.label}</p>
                 <p className="mt-1 text-xs text-mist-400">{d.blurb}</p>
                 <ul className="mt-3 space-y-0.5">
