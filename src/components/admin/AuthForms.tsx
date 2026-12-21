@@ -140,10 +140,14 @@ export function LoginForm() {
         <label htmlFor="email" className={labelCls}>
           Work email
         </label>
+        {/* Plain text, not type="email": the very first sign-in uses the
+            ADMIN_USERNAME from the hosting settings, which may not be an email. */}
         <input
           id="email"
-          type="email"
+          type="text"
           inputMode="email"
+          autoCapitalize="none"
+          spellCheck={false}
           className={field}
           placeholder="name@company.com"
           value={email}
