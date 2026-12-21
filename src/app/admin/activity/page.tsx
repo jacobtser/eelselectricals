@@ -24,6 +24,8 @@ const ACTIONS = [
   "Request deleted",
   "Call logged",
   "Customer list exported",
+  "Passkey added",
+  "Passkey removed",
 ];
 
 const field =

@@ -57,6 +57,18 @@ export type StaffDevice = {
   lastSeenAt: string;
 };
 
+export type StaffPasskey = {
+  /** WebAuthn credential id (base64url). */
+  id: string;
+  userId: string;
+  publicKey: string;
+  counter: number;
+  transports: string[];
+  label: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+};
+
 export type ActivityEntry = {
   id: string;
   at: string;
@@ -134,6 +146,18 @@ async function ready(): Promise<Sql | null> {
     )
   `;
   await sql`CREATE INDEX IF NOT EXISTS staff_activity_at_idx ON staff_activity (at DESC)`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS staff_passkeys (
+      id text PRIMARY KEY,
+      user_id text NOT NULL,
+      public_key text NOT NULL,
+      counter bigint NOT NULL DEFAULT 0,
+      transports jsonb NOT NULL DEFAULT '[]'::jsonb,
+      label text NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now(),
+      last_used_at timestamptz
+    )
+  `;
   // The activity log is append-only: the database itself refuses edits and deletes.
   await sql`
     CREATE OR REPLACE FUNCTION staff_activity_read_only() RETURNS trigger AS $$
@@ -162,6 +186,7 @@ const files = {
   tokens: path.join(DATA_DIR, "staff-tokens.json"),
   devices: path.join(DATA_DIR, "staff-devices.json"),
   activity: path.join(DATA_DIR, "staff-activity.json"),
+  passkeys: path.join(DATA_DIR, "staff-passkeys.json"),
 };
 
 async function readJson<T>(file: string): Promise<T[]> {
@@ -556,4 +581,83 @@ export async function listActivity(opts: {
         (!opts.action || e.action === opts.action),
     )
     .slice(0, limit);
+}
+
+/* --------------------------------- Passkeys ------------------------------- */
+
+function rowToPasskey(r: Record<string, unknown>): StaffPasskey {
+  return {
+    id: String(r.id),
+    userId: String(r.user_id),
+    publicKey: String(r.public_key),
+    counter: Number(r.counter ?? 0),
+    transports: Array.isArray(r.transports) ? (r.transports as string[]) : [],
+    label: String(r.label),
+    createdAt: iso(r.created_at)!,
+    lastUsedAt: iso(r.last_used_at),
+  };
+}
+
+export async function addPasskey(p: Omit<StaffPasskey, "createdAt" | "lastUsedAt">): Promise<void> {
+  const now = new Date().toISOString();
+  const sql = await ready();
+  if (sql) {
+    await sql`
+      INSERT INTO staff_passkeys (id, user_id, public_key, counter, transports, label, created_at)
+      VALUES (${p.id}, ${p.userId}, ${p.publicKey}, ${p.counter}, ${JSON.stringify(p.transports)}::jsonb, ${p.label}, ${now})
+    `;
+    return;
+  }
+  const rows = await readJson<StaffPasskey>(files.passkeys);
+  rows.push({ ...p, createdAt: now, lastUsedAt: null });
+  await writeJson(files.passkeys, rows);
+}
+
+export async function getPasskey(id: string): Promise<StaffPasskey | null> {
+  const sql = await ready();
+  if (sql) {
+    const rows = await sql`SELECT * FROM staff_passkeys WHERE id = ${id} LIMIT 1`;
+    return rows[0] ? rowToPasskey(rows[0] as Record<string, unknown>) : null;
+  }
+  return (await readJson<StaffPasskey>(files.passkeys)).find((k) => k.id === id) ?? null;
+}
+
+export async function listPasskeys(userId: string): Promise<StaffPasskey[]> {
+  const sql = await ready();
+  if (sql) {
+    const rows = await sql`SELECT * FROM staff_passkeys WHERE user_id = ${userId} ORDER BY created_at ASC`;
+    return rows.map((r) => rowToPasskey(r as Record<string, unknown>));
+  }
+  return (await readJson<StaffPasskey>(files.passkeys)).filter((k) => k.userId === userId);
+}
+
+export async function touchPasskey(id: string, counter: number): Promise<void> {
+  const now = new Date().toISOString();
+  const sql = await ready();
+  if (sql) {
+    await sql`UPDATE staff_passkeys SET counter = ${counter}, last_used_at = ${now} WHERE id = ${id}`;
+    return;
+  }
+  const rows = await readJson<StaffPasskey>(files.passkeys);
+  const k = rows.find((r) => r.id === id);
+  if (k) {
+    k.counter = counter;
+    k.lastUsedAt = now;
+    await writeJson(files.passkeys, rows);
+  }
+}
+
+/** Removes one passkey (if `id` given) or all of a person's passkeys. */
+export async function removePasskeys(userId: string, id?: string): Promise<void> {
+  const sql = await ready();
+  if (sql) {
+    if (id) await sql`DELETE FROM staff_passkeys WHERE user_id = ${userId} AND id = ${id}`;
+    else await sql`DELETE FROM staff_passkeys WHERE user_id = ${userId}`;
+    return;
+  }
+  const rows = await readJson<StaffPasskey>(files.passkeys);
+  await writeJson(
+    files.passkeys,
+    rows.filter((k) => !(k.userId === userId && (!id || k.id === id))),
+  );
 }

@@ -4,6 +4,7 @@ import { getSession } from "@/lib/auth";
 import { homeFor } from "@/lib/staff/roles";
 import { AuthScreen } from "@/components/admin/AuthScreen";
 import { LoginForm } from "@/components/admin/AuthForms";
+import { PasskeyLoginButton } from "@/components/admin/Passkeys";
 
 export const metadata: Metadata = {
   title: "Team Login",
@@ -23,6 +24,7 @@ export default async function AdminLoginPage() {
       footer={<p>Need access? Ask your manager to send an invite.</p>}
     >
       <LoginForm />
+      <PasskeyLoginButton />
     </AuthScreen>
   );
 }

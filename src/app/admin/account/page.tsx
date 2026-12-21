@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
-import { getStaff, listDevices } from "@/lib/staff/store";
+import { getStaff, listDevices, listPasskeys } from "@/lib/staff/store";
+import { PasskeyManager } from "@/components/admin/Passkeys";
 import { roleLabels } from "@/lib/staff/roles";
 import { AdminBar } from "@/components/admin/AdminBar";
 
@@ -9,7 +10,11 @@ export const dynamic = "force-dynamic";
 
 export default async function AccountPage() {
   const session = await requireAdmin();
-  const [user, devices] = await Promise.all([getStaff(session.id), listDevices(session.id)]);
+  const [user, devices, passkeys] = await Promise.all([
+    getStaff(session.id),
+    listDevices(session.id),
+    listPasskeys(session.id),
+  ]);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
@@ -24,6 +29,16 @@ export default async function AccountPage() {
         <Row label="Second step" value={user?.totpEnabled ? "On (authenticator app)" : "Off"} />
         <Row label="Backup codes left" value={String(user?.backupCodeHashes.length ?? 0)} />
       </dl>
+
+      <h2 className="mt-8 font-display text-lg font-bold text-white">Fingerprint / passkey sign-in</h2>
+      <p className="mt-1 text-sm text-mist-400">
+        The quickest way in: touch the fingerprint sensor or use face unlock, with no password or code to type.
+      </p>
+      <div className="mt-3">
+        <PasskeyManager
+          keys={passkeys.map((k) => ({ id: k.id, label: k.label, createdAt: k.createdAt, lastUsedAt: k.lastUsedAt }))}
+        />
+      </div>
 
       <h2 className="mt-8 font-display text-lg font-bold text-white">Trusted phones</h2>
       <p className="mt-1 text-sm text-mist-400">

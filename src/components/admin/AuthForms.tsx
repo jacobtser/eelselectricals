@@ -328,6 +328,10 @@ export function EnrollForm({ secret, url, account }: { secret: string; url: stri
           />
           I have saved my backup codes
         </label>
+        <p className="text-sm text-mist-400">
+          Tip: on your phone, open <strong className="text-mist-200">My account</strong> and add fingerprint
+          sign-in, so next time you just touch the sensor.
+        </p>
         <button
           type="button"
           disabled={!saved}

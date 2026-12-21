@@ -9,6 +9,7 @@ import {
   getStaffByEmail,
   peekToken,
   removeDevices,
+  removePasskeys,
   saveToken,
   updateStaff,
   consumeToken,
@@ -250,6 +251,7 @@ export async function teamAction(
         bumpSessionVersion: true,
       });
       await removeDevices(target.id);
+      await removePasskeys(target.id);
       await audit(actor, "Second step reset", who);
       return { ok: true };
     case "sign-out-all":
@@ -260,6 +262,7 @@ export async function teamAction(
     case "disable":
       await updateStaff(target.id, { status: "disabled", bumpSessionVersion: true });
       await removeDevices(target.id);
+      await removePasskeys(target.id);
       await audit(actor, "Access disabled", who);
       await alertOwner(`${actor.name} disabled access for ${who}.`);
       return { ok: true };
