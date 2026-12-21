@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site, waLink } from "@/lib/site";
 import { ClipboardIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
+import { ShopTabBar, isShopPath } from "./shop/ShopTabBar";
 
 /**
  * Sticky bar on phones with the three actions people use most: Call,
@@ -12,6 +13,8 @@ import { ClipboardIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 export function MobileContactBar() {
   const pathname = usePathname() ?? "/";
   if (pathname.startsWith("/admin")) return null;
+  // Shop pages have their own bottom bar (Home, Shop, Search, Cart, Help).
+  if (isShopPath(pathname)) return <ShopTabBar />;
 
   return (
     <>

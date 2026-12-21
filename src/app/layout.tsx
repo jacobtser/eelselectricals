@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { MobileContactBar } from "@/components/MobileContactBar";
+import { MiniCart } from "@/components/shop/MiniCart";
 import { PublicOnly } from "@/components/PublicOnly";
 import { SupportChat } from "@/components/SupportChat";
 import { AppInstall } from "@/components/AppInstall";
@@ -120,6 +121,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </PublicOnly>
           <MobileContactBar />
+          <PublicOnly>
+            <MiniCart />
+          </PublicOnly>
           </ProductImagesProvider>
         </CartProvider>
         <PublicOnly>

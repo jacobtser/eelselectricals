@@ -66,6 +66,15 @@
   --color-wa-accent: var(--theme-wa-accent);
   /* Dark text used on top of bright accent/gradient buttons in both themes. */
   --color-on-accent: #031024;
+
+  /* Shop colours (blueprint step 1): amber means "buy", green in stock, red sale or low stock,
+     navy for the shop's promo bar. They follow light and dark mode. */
+  --color-buy: var(--theme-buy);
+  --color-buy-hover: var(--theme-buy-hover);
+  --color-on-buy: #1a1300;
+  --color-instock: var(--theme-instock);
+  --color-sale: var(--theme-sale);
+  --color-navy: #0b2a4a;
 }
 
 :root {
@@ -78,6 +87,10 @@
   --theme-forge-accent-300: #7fdcff;
   --theme-forge-accent-400: #2ec5f5;
   --theme-wa-accent: #25d366;
+  --theme-buy: #ffb400;
+  --theme-buy-hover: #ffc633;
+  --theme-instock: #3ccf84;
+  --theme-sale: #ff6b70;
   --theme-text-gradient: linear-gradient(100deg, #8cc4ff 0%, #3b9bff 45%, #7fdcff 110%);
   --theme-grid-line: rgba(59, 155, 255, 0.06);
   --theme-body-glow-a: rgba(59, 155, 255, 0.1);
@@ -124,6 +137,10 @@ html[data-theme="light"] {
   --theme-forge-accent-300: #075e7e;
   --theme-forge-accent-400: #075e7e;
   --theme-wa-accent: #0b6b36;
+  --theme-buy: #ffb400;
+  --theme-buy-hover: #e6a200;
+  --theme-instock: #17814a;
+  --theme-sale: #c8343a;
   --theme-text-gradient: linear-gradient(100deg, #0a4a9e 0%, #0b5cc0 45%, #075e7e 110%);
   --theme-grid-line: rgba(11, 92, 192, 0.07);
   --theme-body-glow-a: rgba(59, 155, 255, 0.14);

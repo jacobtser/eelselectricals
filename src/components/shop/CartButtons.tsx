@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { CheckIcon, CartIcon } from "@/components/Icons";
 import { useCart } from "@/lib/cart";
 import type { Product } from "@/lib/products";
+import { CART_ADDED_EVENT } from "@/lib/shop/settings";
 
 export function AddToCartButton({
   product,
@@ -27,10 +28,11 @@ export function AddToCartButton({
       onClick={() => {
         add(product.slug, qty);
         setAdded(true);
+        window.dispatchEvent(new CustomEvent(CART_ADDED_EVENT, { detail: { slug: product.slug, qty } }));
         window.setTimeout(() => setAdded(false), 1800);
       }}
       className={clsx(
-        "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/15 bg-white/5 font-semibold text-white transition-colors hover:border-volt-400/60 hover:bg-white/10",
+        "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-buy font-bold text-on-buy transition-colors hover:bg-buy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-buy",
         compact ? "h-11 px-4 text-sm" : "px-5 py-3.5",
         className,
       )}
@@ -38,11 +40,11 @@ export function AddToCartButton({
     >
       {added ? (
         <>
-          <CheckIcon className="h-4 w-4 text-emerald-300" /> Added
+          <CheckIcon className="h-4 w-4" /> Added
         </>
       ) : (
         <>
-          <CartIcon className="h-4 w-4 text-accent-300" />
+          <CartIcon className="h-4 w-4" />
           {compact ? "Add" : "Add to Cart"}
         </>
       )}

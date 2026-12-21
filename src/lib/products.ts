@@ -9591,6 +9591,72 @@ export function formatGHS(amount: number): string {
   return `GHS ${amount.toLocaleString("en-GH")}`;
 }
 
+/** True when the item has a real online price. A price of 0 is treated as "on request", as checkout already does. */
+export function isPriced(p: Product): p is Product & { price: number } {
+  return p.price !== null && p.price > 0;
+}
+
+const ENTITIES: Record<string, string> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+};
+
+/** Some catalogue names were imported with HTML entities (e.g. "&amp;"); show them as plain text. */
+export function cleanText(text: string): string {
+  return text.replace(/&(amp|lt|gt|quot|#39);/g, (m) => ENTITIES[m] ?? m);
+}
+
+const KNOWN_BRANDS = [
+  "Schneider", "ABB", "Legrand", "MK", "Chint", "Hager", "Siemens", "Victron", "Nexans", "Fluke",
+  "UNI-T", "Knipex", "Philips", "LEDVANCE", "Wago", "Phoenix", "Omron", "Delta", "D-Link", "3M",
+  "Brady", "Brother", "Ingco", "Coleman", "Luminous", "Nova", "Evolution", "TCL", "JA Solar",
+  "Crabtree", "RR", "Tropical", "Ghana Cable", "BAF", "EELS",
+];
+
+function brandParts(p: Product): string[] {
+  const out: string[] = [];
+  for (const raw of p.brand.split("/")) {
+    // A part marked "style" is a look-alike, so it is not shown as that brand.
+    if (/\bstyle\b/i.test(raw)) continue;
+    const part = raw
+      .replace(/\b(verified|premium|industrial|commercial|audio|ex|fp|pv|tuv|turkish)\b/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (part && !out.some((b) => b.toLowerCase() === part.toLowerCase())) out.push(part);
+  }
+  return out;
+}
+
+/**
+ * Brands an item is offered in, as plain brand names for filtering (e.g. "Schneider").
+ * The catalogue data is left as it is; words like "verified" are dropped.
+ */
+export function brandList(p: Product): string[] {
+  const out: string[] = [];
+  for (const part of brandParts(p)) {
+    const known = KNOWN_BRANDS.find((b) => part.toLowerCase().startsWith(b.toLowerCase()));
+    const name = known ?? part;
+    if (!out.some((b) => b.toLowerCase() === name.toLowerCase())) out.push(name);
+  }
+  return out;
+}
+
+/** Brand names as the catalogue writes them (e.g. "Schneider Electric"), cleaned for display. */
+export function brandNames(p: Product): string[] {
+  return brandParts(p);
+}
+
+/** Short brand label for cards, e.g. "Schneider / ABB +4"; null when no brand is named. */
+export function brandLabel(p: Product): string | null {
+  const list = brandNames(p);
+  if (list.length === 0) return null;
+  if (list.length <= 2) return list.join(" / ");
+  return `${list.slice(0, 2).join(" / ")} +${list.length - 2}`;
+}
+
 export function searchProducts(params: {
   q?: string;
   category?: string;
@@ -9616,10 +9682,10 @@ export function productOrderMessage(p: Product, qty: number): string {
   const lines = [
     `Hello ${site.shortName}, I'd like to order:`,
     ``,
-    `• ${p.name} (${p.brand})`,
+    `• ${cleanText(p.name)}${brandNames(p).length ? ` (${brandNames(p).slice(0, 3).join(" / ")})` : ""}`,
     `  SKU: ${p.sku}`,
     `  Quantity: ${qty} ${p.unit}${qty > 1 ? "s" : ""}`,
-    p.price !== null
+    isPriced(p)
       ? `  Price: ${formatGHS(p.price)} each — ${formatGHS(p.price * qty)} total`
       : `  Price: please confirm availability and price`,
     ``,
