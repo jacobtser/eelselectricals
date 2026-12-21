@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/book",
     "/payment",
+    "/track",
+    "/privacy",
   ];
   const now = new Date();
   const pages = routes.map((r) => ({

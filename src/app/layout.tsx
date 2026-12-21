@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { MobileContactBar } from "@/components/MobileContactBar";
 import { SupportChat } from "@/components/SupportChat";
 import { AppInstall } from "@/components/AppInstall";
 import { CartProvider } from "@/lib/cart";
@@ -113,6 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <MobileContactBar />
           </ProductImagesProvider>
         </CartProvider>
         <WhatsAppFloat />

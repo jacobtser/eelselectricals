@@ -101,6 +101,14 @@ export function Footer() {
             </li>
             <li>
               <Link
+                href="/track"
+                className="text-mist-400 transition-colors hover:text-accent-300"
+              >
+                Track a request
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/payment"
                 className="text-mist-400 transition-colors hover:text-accent-300"
               >
@@ -199,7 +207,12 @@ export function Footer() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <p>{site.domain}</p>
+          <p className="flex items-center gap-4">
+            <Link href="/privacy" className="transition-colors hover:text-mist-300">
+              Privacy
+            </Link>
+            <span>{site.domain}</span>
+          </p>
         </div>
       </div>
     </footer>

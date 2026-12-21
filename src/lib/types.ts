@@ -1,19 +1,36 @@
 export type SubmissionStatus =
   | "new"
   | "contacted"
+  | "quoted"
   | "scheduled"
   | "in_progress"
   | "completed"
+  | "paid"
   | "cancelled";
 
+/** Order matches the six customer stages shown on /track and the homepage. */
 export const submissionStatuses: SubmissionStatus[] = [
   "new",
   "contacted",
+  "quoted",
   "scheduled",
   "in_progress",
   "completed",
+  "paid",
   "cancelled",
 ];
+
+/** Staff-facing names for each status (team inbox). */
+export const submissionStatusLabels: Record<SubmissionStatus, string> = {
+  new: "New",
+  contacted: "In review",
+  quoted: "Quote sent",
+  scheduled: "Scheduled",
+  in_progress: "In progress",
+  completed: "Done",
+  paid: "Paid",
+  cancelled: "Cancelled",
+};
 
 export type SubmissionRecord = {
   id: string;
@@ -124,4 +141,12 @@ export function makeRef(): string {
     rand += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
   }
   return `PF-${y}${m}${d}-${rand}`;
+}
+
+/** "EELS-YYMMDD-" prefix for Contact Hub references, in Ghana time (GMT). */
+export function contactRefPrefix(now: Date = new Date()): string {
+  const y = String(now.getUTCFullYear()).slice(2);
+  const m = String(now.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(now.getUTCDate()).padStart(2, "0");
+  return `EELS-${y}${m}${d}-`;
 }

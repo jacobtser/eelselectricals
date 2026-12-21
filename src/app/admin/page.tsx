@@ -5,7 +5,8 @@ import { getStats, isPersistent, listSubmissions } from "@/lib/db";
 import { Logo } from "@/components/Logo";
 import { LogoutButton } from "@/components/LogoutButton";
 import { SubmissionsTable } from "@/components/SubmissionsTable";
-import { submissionStatuses } from "@/lib/types";
+import { AddCallButton } from "@/components/AddCallButton";
+import { submissionStatusLabels, submissionStatuses } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -14,15 +15,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const statusLabels: Record<string, string> = {
-  all: "All",
-  new: "New",
-  contacted: "Contacted",
-  scheduled: "Scheduled",
-  in_progress: "In progress",
-  completed: "Completed",
-  cancelled: "Cancelled",
-};
+const statusLabels: Record<string, string> = { all: "All", ...submissionStatusLabels };
 
 export default async function AdminPage({
   searchParams,
@@ -92,12 +85,16 @@ export default async function AdminPage({
         </p>
       )}
 
-      <h1 className="mt-8 font-display text-2xl font-extrabold text-white sm:text-3xl">
-        Service requests
-      </h1>
+      <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
+        <h1 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+          Service requests
+        </h1>
+        <p className="text-sm text-mist-400">Reply promise: 30 minutes in opening hours.</p>
+      </div>
+      <AddCallButton />
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {["all", "new", "contacted", "scheduled", "completed", "cancelled"].map((s) => (
+      <div className="mt-5 grid gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        {["all", "new", "contacted", "quoted", "scheduled", "completed", "cancelled"].map((s) => (
           <div key={s} className="rounded-xl border border-white/10 bg-ink-900/60 px-4 py-3">
             <div className="font-display text-2xl font-extrabold text-white">{stats[s] ?? 0}</div>
             <div className="text-xs uppercase tracking-wide text-mist-400">{statusLabels[s]}</div>

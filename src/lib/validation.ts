@@ -156,3 +156,59 @@ export function fieldErrors(issues: readonly Issue[]) {
   }
   return out;
 }
+
+/* --------------------------- Contact Hub requests -------------------------- */
+
+const contactReasons = ["quote", "solar", "question"] as const;
+
+const optionalText = (max: number) => z.string().trim().max(max).optional().or(z.literal(""));
+
+/**
+ * Short forms on the Contact Hub. Phone is always required; email is optional
+ * because many customers prefer a call or WhatsApp.
+ */
+export const contactRequestSchema = z
+  .object({
+    reason: z.enum(contactReasons),
+    name: z.string().trim().min(2, "Please enter your name.").max(80),
+    phone: z.string().trim().min(1, "Please enter your phone number.").max(30),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .max(254, "Enter a valid email address.")
+      .refine((v) => v === "" || emailRe.test(v), "Enter a valid email address.")
+      .optional()
+      .or(z.literal("")),
+    area: optionalText(60),
+    propertyType: optionalText(60),
+    serviceType: optionalText(60),
+    topic: optionalText(40),
+    interest: optionalText(60),
+    contactMethod: optionalText(20),
+    contactTime: optionalText(40),
+    message: z
+      .string()
+      .trim()
+      .min(10, "Tell us a little more (10+ characters).")
+      .max(2000, "Please keep it under 2,000 characters."),
+    photos: z
+      .array(z.string().max(500).regex(photoUrlRe, "Invalid photo reference."))
+      .max(5, "Up to 5 photos.")
+      .optional(),
+    consent: z.boolean().refine((v) => v === true, "Please tick the box so we can reply to you."),
+    // Honeypot: real people never see or fill this field.
+    company: z.string().max(0, "Please leave this field empty.").optional().or(z.literal("")),
+  })
+  .refine((d) => d.reason !== "question" || Boolean(d.topic), {
+    message: "Please choose a topic.",
+    path: ["topic"],
+  });
+
+export type ContactRequestInput = z.input<typeof contactRequestSchema>;
+export type ContactRequestData = z.output<typeof contactRequestSchema>;
+
+export const trackRequestSchema = z.object({
+  ref: z.string().trim().min(6, "Enter your reference number.").max(40),
+  phone: z.string().trim().min(7, "Enter the phone number you used.").max(30),
+});

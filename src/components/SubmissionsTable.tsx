@@ -4,15 +4,18 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import type { SubmissionRecord, SubmissionStatus } from "@/lib/types";
-import { submissionStatuses } from "@/lib/types";
+import { submissionStatusLabels, submissionStatuses } from "@/lib/types";
+import { ResponseTimer } from "./ResponseTimer";
 import { MailIcon, PhoneIcon, TrashIcon, WhatsAppIcon } from "./Icons";
 
 const statusStyle: Record<SubmissionStatus, string> = {
   new: "bg-volt-500/15 text-accent-300 ring-volt-400/30",
   contacted: "bg-indigo-500/15 text-indigo-300 ring-indigo-400/30",
+  quoted: "bg-violet-500/15 text-violet-300 ring-violet-400/30",
   scheduled: "bg-amber-500/15 text-amber-300 ring-amber-400/30",
   in_progress: "bg-sky-500/15 text-sky-300 ring-sky-400/30",
   completed: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/30",
+  paid: "bg-teal-500/15 text-teal-300 ring-teal-400/30",
   cancelled: "bg-red-500/15 text-red-300 ring-red-400/30",
 };
 
@@ -123,7 +126,10 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                   </div>
                 </div>
 
-                <div className="font-mono text-sm text-mist-200">{r.ref}</div>
+                <div>
+                  <div className="font-mono text-sm text-mist-200">{r.ref}</div>
+                  {r.status === "new" && <ResponseTimer createdAt={r.createdAt} />}
+                </div>
 
                 <div className="min-w-0 text-sm text-mist-300">
                   <div className="truncate">
@@ -146,7 +152,7 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                   >
                     {submissionStatuses.map((s) => (
                       <option key={s} value={s} className="bg-ink-900 text-white">
-                        {s.replace("_", " ")}
+                        {submissionStatusLabels[s]}
                       </option>
                     ))}
                   </select>
