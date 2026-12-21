@@ -57,7 +57,12 @@ export async function POST(req: Request) {
       serviceCategory: d.serviceCategory,
       service: d.service || null,
       propertyType: d.propertyType || null,
-      address: d.address || null,
+      // GhanaPost GPS and landmark travel with the address, so staff see them everywhere the address shows.
+      address:
+        [d.address, d.gpsAddress ? `GhanaPost GPS ${d.gpsAddress}` : "", d.landmark ? `near ${d.landmark}` : ""]
+          .filter(Boolean)
+          .join(" · ")
+          .slice(0, 300) || null,
       city: d.city || null,
       latitude: d.latitude ?? null,
       longitude: d.longitude ?? null,

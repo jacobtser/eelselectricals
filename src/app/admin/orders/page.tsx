@@ -4,6 +4,11 @@ import { AdminBar } from "@/components/admin/AdminBar";
 import { requirePermission } from "@/lib/auth";
 import { listOrders } from "@/lib/db";
 import { formatGHS } from "@/lib/products";
+import { OrderActions } from "@/components/admin/OrderActions";
+import { normalizeGhanaPhone } from "@/lib/contact";
+import { waLink } from "@/lib/site";
+import { can } from "@/lib/staff/roles";
+import { orderStatusLabels } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Shop orders",
@@ -16,7 +21,20 @@ const statusStyles: Record<string, string> = {
   paid: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/30",
   pending: "bg-amber-500/15 text-amber-300 ring-amber-400/30",
   failed: "bg-red-500/15 text-red-300 ring-red-400/30",
+  packing: "bg-sky-500/15 text-sky-300 ring-sky-400/30",
+  out_for_delivery: "bg-sky-500/15 text-sky-300 ring-sky-400/30",
+  ready_for_pickup: "bg-sky-500/15 text-sky-300 ring-sky-400/30",
+  delivered: "bg-emerald-500/15 text-emerald-200 ring-emerald-400/30",
+  cancelled: "bg-white/10 text-mist-300 ring-white/15",
+  refunded: "bg-white/10 text-mist-300 ring-white/15",
 };
+
+function customerLink(phone: string, name: string, reference: string): string | null {
+  const n = normalizeGhanaPhone(phone);
+  if (!n) return null;
+  const first = name.split(" ")[0] || "there";
+  return waLink(`Hello ${first}, this is EELS about your order ${reference}.`, n.replace(/[^\d]/g, ""));
+}
 
 const fulfilmentLabels: Record<string, string> = {
   "delivery-accra": "Delivery — Greater Accra",
@@ -38,7 +56,8 @@ export default async function AdminOrdersPage() {
             Shop orders
           </h1>
           <p className="mt-1 text-sm text-mist-400">
-            Online payments confirmed by Paystack. Showing the latest {orders.length} order
+            Online payments confirmed by Paystack. Move each order along as you pack and deliver it; the customer
+            gets an email at each step. Showing the latest {orders.length} order
             {orders.length === 1 ? "" : "s"}.
           </p>
         </div>
@@ -77,7 +96,7 @@ export default async function AdminOrdersPage() {
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ring-1 ${statusClass}`}
                       >
-                        {order.status}
+                        {orderStatusLabels[order.status] ?? order.status}
                       </span>
                     </div>
                     <p className="mt-1 truncate font-semibold text-white">
@@ -168,6 +187,15 @@ export default async function AdminOrdersPage() {
                     </div>
                   </div>
                 </div>
+                <OrderActions
+                  reference={order.reference}
+                  status={order.status}
+                  fulfilment={order.fulfilment}
+                  canEdit={can(session.role, "orders", "edit")}
+                  canCancel={session.role === "owner" || session.role === "manager"}
+                  canReview={can(session.role, "customers", "edit")}
+                  customerWhatsApp={customerLink(order.phone, order.name, order.reference)}
+                />
               </details>
             );
           })}

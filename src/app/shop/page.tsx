@@ -4,6 +4,7 @@ import { ShopHome } from "@/components/shop/ShopHome";
 import { ShopListing } from "@/components/shop/ShopListing";
 import { getDepartment, hasFilters, list, type ListingQuery } from "@/lib/shop/catalog";
 import { paystackConfigured } from "@/lib/paystack";
+import { liveCatalog } from "@/lib/shop/inventory";
 
 type Search = Record<string, string | string[] | undefined>;
 
@@ -37,7 +38,8 @@ export async function generateMetadata({
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<Search> }) {
   const params = await searchParams;
-  const listing = list(toQuery(params));
+  const live = await liveCatalog();
+  const listing = list(toQuery(params), live);
   const front = !hasFilters(listing.query) && listing.query.page === 1;
 
   return (
@@ -46,7 +48,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
       <div className="shell py-8 sm:py-10">
         {front ? (
           <>
-            <ShopHome onlinePayments={paystackConfigured()} />
+            <ShopHome onlinePayments={paystackConfigured()} live={live} />
             <div className="mt-14">
               <ShopListing listing={listing} anchor="all-products" embedded />
             </div>

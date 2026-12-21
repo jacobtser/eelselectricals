@@ -5,7 +5,8 @@ import {
   paystackCallbackUrl,
   paystackConfigured,
 } from "@/lib/paystack";
-import { getProduct } from "@/lib/products";
+import { cleanText } from "@/lib/products";
+import { holdForOrder, liveCatalog, releaseOrderStock } from "@/lib/shop/inventory";
 import type { OrderItem } from "@/lib/types";
 import { makeRef } from "@/lib/types";
 import {
@@ -94,8 +95,10 @@ export async function POST(req: Request) {
   const items: OrderItem[] = [];
   let amount = 0;
 
+  const live = await liveCatalog();
+  const holdLines: { sku: string; qty: number }[] = [];
   for (const [slug, qty] of quantities) {
-    const product = getProduct(slug);
+    const product = live.get(slug);
     if (!product) {
       return NextResponse.json(
         { ok: false, message: "One of the items is no longer available. Please refresh your cart." },
@@ -113,6 +116,16 @@ export async function POST(req: Request) {
       );
     }
 
+    if (product.stock === "out") {
+      return NextResponse.json(
+        {
+          ok: false,
+          message: `${cleanText(product.name)} is out of stock now. Please remove it from your cart, or ask us on WhatsApp.`,
+        },
+        { status: 409 },
+      );
+    }
+    holdLines.push({ sku: product.sku, qty });
     const unitPricePesewas = Math.round(product.price * 100);
     const lineTotalPesewas = unitPricePesewas * qty;
     items.push({
@@ -135,10 +148,34 @@ export async function POST(req: Request) {
     );
   }
 
+  // Hold counted stock for this customer while they pay (Shop Link, flow B).
+  const reference = makeRef();
+  try {
+    const short = await holdForOrder(reference, holdLines);
+    if (short.length > 0) {
+      const names = short
+        .map((s) => {
+          const p = [...live.values()].find((x) => x.sku === s.sku);
+          return `${p ? cleanText(p.name) : s.sku} (${s.available} left)`;
+        })
+        .join(", ");
+      return NextResponse.json(
+        { ok: false, message: `Not enough stock for: ${names}. Please lower the quantity and try again.` },
+        { status: 409 },
+      );
+    }
+  } catch (err) {
+    console.error("[/api/paystack/initialize] could not hold stock", err);
+    return NextResponse.json(
+      { ok: false, message: "We couldn't check stock just now. Please try again in a moment." },
+      { status: 503 },
+    );
+  }
+
   let order;
   try {
     order = await createOrder({
-      reference: makeRef(),
+      reference,
       amount,
       currency: "GHS",
       email: data.customer.email,
@@ -150,6 +187,7 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("[/api/paystack/initialize] could not create order", err);
+    await releaseOrderStock(reference).catch(() => {});
     return NextResponse.json(
       {
         ok: false,

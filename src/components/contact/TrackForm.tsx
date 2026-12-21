@@ -13,6 +13,8 @@ type Result = {
   note: string | null;
   updatedAt: string;
   solar: boolean;
+  /** shop orders show their own steps */
+  steps?: string[];
 };
 
 const inputBase =
@@ -106,9 +108,9 @@ export function TrackForm({ initialRef = "", compact }: { initialRef?: string; c
           <p className="mt-1 font-display text-xl font-extrabold text-white">{result.stage}</p>
           {result.note && <p className="mt-1 text-sm text-mist-300">{result.note}</p>}
           {result.stageIndex >= 0 && (
-            <ol className="mt-4 grid gap-2 sm:grid-cols-6">
-              {stages.map((s, i) => {
-                const done = i < result.stageIndex || (i === result.stageIndex && i === stages.length - 1);
+            <ol className={clsx("mt-4 grid gap-2", result.steps ? "sm:grid-cols-4" : "sm:grid-cols-6")}>
+              {(result.steps ?? stages).map((s, i, list) => {
+                const done = i < result.stageIndex || (i === result.stageIndex && i === list.length - 1);
                 const current = i === result.stageIndex;
                 return (
                   <li

@@ -1,6 +1,6 @@
 import { site } from "./site";
 
-export type StockStatus = "in" | "low" | "request";
+export type StockStatus = "in" | "low" | "request" | "out";
 
 export type ProductArt =
   | "mcb"
@@ -127,6 +127,7 @@ export const stockLabel: Record<StockStatus, string> = {
   in: "In stock",
   low: "Low stock",
   request: "On request",
+  out: "Out of stock",
 };
 
 export const products: Product[] = [

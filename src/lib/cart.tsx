@@ -4,11 +4,55 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { getProduct, type Product } from "./products";
+import { getProduct as getCatalogProduct, type Product, type StockStatus } from "./products";
+
+/* -------------------------------------------------------------------------- */
+/* Live price and stock from the Stock and prices screen (Shop Link). The     */
+/* cart shows them as soon as they load; checkout always re-checks them on    */
+/* the server.                                                                 */
+/* -------------------------------------------------------------------------- */
+
+type LiveInfo = { published: boolean; price: number | null; stock: StockStatus; stockLeft: number | null };
+const liveListeners = new Set<() => void>();
+let liveMap: Map<string, LiveInfo> = new Map();
+
+function subscribeLive(listener: () => void) {
+  liveListeners.add(listener);
+  return () => liveListeners.delete(listener);
+}
+
+async function refreshLive(slugs: string[]) {
+  if (slugs.length === 0) return;
+  try {
+    const res = await fetch(`/api/shop/live?slugs=${encodeURIComponent(slugs.join(","))}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = (await res.json()) as { items: (LiveInfo & { slug: string })[] };
+    const next = new Map(liveMap);
+    for (const it of data.items) next.set(it.slug, it);
+    liveMap = next;
+    for (const l of liveListeners) l();
+  } catch {
+    /* offline: keep catalogue values */
+  }
+}
+
+function withLive(p: Product | undefined, live: Map<string, LiveInfo>): Product | undefined {
+  if (!p) return p;
+  const info = live.get(p.slug);
+  if (!info) return p;
+  return {
+    ...p,
+    price: info.price,
+    stock: info.published ? info.stock : "out",
+    stockLeft: info.stockLeft ?? undefined,
+  };
+}
+
 
 export type CartItem = { slug: string; qty: number };
 
@@ -47,7 +91,7 @@ function normalizeItems(value: unknown): CartItem[] {
         typeof (it as CartItem).slug === "string" &&
         typeof (it as CartItem).qty === "number" &&
         (it as CartItem).qty > 0 &&
-        !!getProduct((it as CartItem).slug),
+        !!getCatalogProduct((it as CartItem).slug),
     )
     .map((it) => ({ slug: it.slug, qty: Math.min(Math.floor(it.qty), 999) }));
 }
@@ -111,9 +155,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     () => true,
     () => false,
   );
+  const live = useSyncExternalStore(subscribeLive, () => liveMap, () => liveMap);
+  const slugKey = items.map((it) => it.slug).sort().join(",");
+  useEffect(() => {
+    void refreshLive(slugKey ? slugKey.split(",") : []);
+  }, [slugKey]);
 
   const add = useCallback((slug: string, qty = 1) => {
-    if (!getProduct(slug)) return;
+    if (!getCatalogProduct(slug)) return;
     const amount = Math.min(Math.max(1, Math.floor(qty)), 999);
     const prev = readStore();
     const found = prev.find((it) => it.slug === slug);
@@ -148,16 +197,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<CartValue>(() => {
     const resolved = items.flatMap((it) => {
-      const product = getProduct(it.slug);
+      const product = withLive(getCatalogProduct(it.slug), live);
       return product ? [{ ...it, product }] : [];
     });
     const count = resolved.reduce((n, it) => n + it.qty, 0);
     const subtotal = resolved.reduce(
-      (sum, it) => sum + (it.product.price ?? 0) * it.qty,
+      (sum, it) =>
+        sum + (it.product.price && it.product.price > 0 && it.product.stock !== "out" ? it.product.price : 0) * it.qty,
       0,
     );
     return { items, ready, count, subtotal, add, setQty, remove, clear };
-  }, [items, ready, add, setQty, remove, clear]);
+  }, [items, ready, live, add, setQty, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
@@ -171,8 +221,9 @@ export function useCart(): CartValue {
 /** Resolved cart lines (item + product), quote-only items included. */
 export function useCartLines(): { item: CartItem; product: Product }[] {
   const { items } = useCart();
+  const live = useSyncExternalStore(subscribeLive, () => liveMap, () => liveMap);
   return items.flatMap((it) => {
-    const product = getProduct(it.slug);
+    const product = withLive(getCatalogProduct(it.slug), live);
     return product ? [{ item: it, product }] : [];
   });
 }

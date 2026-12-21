@@ -283,3 +283,18 @@ export function isSolarOrEvRequest(...values: Array<string | null | undefined>) 
     text,
   );
 }
+
+/**
+ * Link to the Google Business Profile "write a review" page, set by the owner
+ * once the profile is claimed (NEXT_PUBLIC_GOOGLE_REVIEW_URL). Null until then.
+ */
+export function googleReviewUrl(): string | null {
+  const raw = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL?.trim();
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    return u.protocol === "https:" && /(^|\.)(google\.com|g\.page)$/.test(u.hostname) ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}

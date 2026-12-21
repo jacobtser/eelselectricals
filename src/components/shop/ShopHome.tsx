@@ -3,7 +3,7 @@ import { SolarEvContact } from "@/components/SolarEvContact";
 import { site } from "@/lib/site";
 import { ProductCard } from "./ProductCard";
 import { ProductArt } from "./ProductArt";
-import { byCollection, type ProductArt as ArtId, type CollectionId } from "@/lib/products";
+import { byCollection, type Product, type ProductArt as ArtId, type CollectionId } from "@/lib/products";
 import { departments, shopBrands, type DepartmentId } from "@/lib/shop/catalog";
 import { ArrowRightIcon, CheckIcon, ShieldIcon, TagIcon, TruckIcon, WrenchIcon } from "@/components/Icons";
 
@@ -27,7 +27,7 @@ const deptArt: Record<DepartmentId, ArtId> = {
 };
 
 /** Shop front page: hero tiles, trust strip, departments, product rows, brands, installation (blueprint step 2). */
-export function ShopHome({ onlinePayments }: { onlinePayments: boolean }) {
+export function ShopHome({ onlinePayments, live }: { onlinePayments: boolean; live: Map<string, Product> }) {
   const tiles = [...departments].sort((a, b) => b.count - a.count).slice(0, 8);
   return (
     <div className="space-y-12">
@@ -116,8 +116,8 @@ export function ShopHome({ onlinePayments }: { onlinePayments: boolean }) {
         </ul>
       </section>
 
-      <ProductRow title="Best sellers" collection="best-sellers" />
-      <ProductRow title="Lighting deals" collection="deals" />
+      <ProductRow title="Best sellers" collection="best-sellers" live={live} />
+      <ProductRow title="Lighting deals" collection="deals" live={live} />
 
       {/* Brands */}
       <section aria-labelledby="shop-brands">
@@ -138,8 +138,8 @@ export function ShopHome({ onlinePayments }: { onlinePayments: boolean }) {
         </ul>
       </section>
 
-      <ProductRow title="New arrivals" collection="new-arrivals" />
-      <ProductRow title="Emergency essentials" collection="emergency" />
+      <ProductRow title="New arrivals" collection="new-arrivals" live={live} />
+      <ProductRow title="Emergency essentials" collection="emergency" live={live} />
 
       {/* Installation */}
       <section className="card flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
@@ -162,8 +162,8 @@ export function ShopHome({ onlinePayments }: { onlinePayments: boolean }) {
   );
 }
 
-function ProductRow({ title, collection }: { title: string; collection: CollectionId }) {
-  const items = byCollection(collection).slice(0, 8);
+function ProductRow({ title, collection, live }: { title: string; collection: CollectionId; live: Map<string, Product> }) {
+  const items = byCollection(collection).flatMap((p) => live.get(p.slug) ?? []).slice(0, 8);
   if (items.length === 0) return null;
   return (
     <section aria-label={title}>

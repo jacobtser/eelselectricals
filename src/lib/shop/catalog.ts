@@ -637,12 +637,22 @@ export type Listing = {
   brandCounts: { name: string; count: number }[];
 };
 
-export function list(raw: ListingQuery): Listing {
+/**
+ * Lists products for the shop. `live` holds the published products with live
+ * price and stock (see inventory.ts); items missing from it are hidden.
+ */
+export function list(raw: ListingQuery, live?: Map<string, Product>): Listing {
   const c = cleanQuery(raw);
   const found = c.q ? search(c.q) : null;
-  const base: { p: Product; score: number }[] = found
+  const staticBase: { p: Product; score: number }[] = found
     ? found.hits
     : products.map((p) => ({ p, score: 0 }));
+  const base = live
+    ? staticBase.flatMap((h) => {
+        const lp = live.get(h.p.slug);
+        return lp ? [{ p: lp, score: h.score }] : [];
+      })
+    : staticBase;
   const partial = found?.partial ?? false;
 
   const apply = (fs: Filter[]) => base.filter((h) => fs.every((f) => f(h.p)));

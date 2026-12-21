@@ -11,6 +11,7 @@ import {
   ArrowRightIcon,
 } from "./Icons";
 import { byCollection, collections } from "@/lib/products";
+import { liveCatalog } from "@/lib/shop/inventory";
 
 const iconMap = {
   star: StarIcon,
@@ -27,11 +28,12 @@ const TRUST = [
   { icon: ShieldIcon, title: "Warranty shown per item", text: "Each product page lists the manufacturer warranty that applies." },
 ];
 
-export function ShopSection() {
+export async function ShopSection() {
+  const live = await liveCatalog();
   const featured = [
-    ...byCollection("best-sellers").slice(0, 2),
-    ...byCollection("deals").slice(0, 1),
-    ...byCollection("solar").slice(0, 1),
+    ...byCollection("best-sellers").flatMap((p) => live.get(p.slug) ?? []).slice(0, 2),
+    ...byCollection("deals").flatMap((p) => live.get(p.slug) ?? []).slice(0, 1),
+    ...byCollection("solar").flatMap((p) => live.get(p.slug) ?? []).slice(0, 1),
   ];
 
   return (

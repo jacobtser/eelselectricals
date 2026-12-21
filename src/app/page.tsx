@@ -52,6 +52,9 @@ const STEPS = [
   { title: "Payment & follow-up", text: "Pay your preferred way. We check in afterwards." },
 ];
 
+// Shop prices and stock on the home page refresh at most every minute.
+export const revalidate = 60;
+
 export default function HomePage() {
   return (
     <>

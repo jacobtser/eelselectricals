@@ -10,6 +10,7 @@ import { SolarEvContact } from "@/components/SolarEvContact";
 import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
 import { brandList, brandNames, cleanText, getProduct, isPriced, products } from "@/lib/products";
 import { getDepartment, placementOf } from "@/lib/shop/catalog";
+import { liveCatalog } from "@/lib/shop/inventory";
 import { InstallAddOn } from "@/components/shop/InstallAddOn";
 import { StickyBuyBar } from "@/components/shop/StickyBuyBar";
 import { site } from "@/lib/site";
@@ -17,6 +18,9 @@ import { jsonLdString } from "@/lib/security";
 import { paystackConfigured } from "@/lib/paystack";
 
 type Params = { slug: string };
+
+// Live price and stock from the Stock and prices screen, refreshed every minute.
+export const revalidate = 60;
 
 export function generateStaticParams(): Params[] {
   return products.map((p) => ({ slug: p.slug }));
@@ -45,7 +49,8 @@ export async function generateMetadata({
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const live = await liveCatalog();
+  const product = live.get(slug);
   if (!product) notFound();
 
   const name = cleanText(product.name);
@@ -55,7 +60,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const dept = getDepartment(place.dept);
   const sub = dept?.subs.find((s) => s.id === place.sub);
   // Same sub-category first, then the rest of the department.
-  const sameDept = products.filter((p) => p.slug !== product.slug && placementOf(p).dept === place.dept);
+  const sameDept = products
+    .filter((p) => p.slug !== product.slug && placementOf(p).dept === place.dept)
+    .flatMap((p) => live.get(p.slug) ?? []);
   const related = [
     ...sameDept.filter((p) => placementOf(p).sub === place.sub),
     ...sameDept.filter((p) => placementOf(p).sub !== place.sub),
@@ -74,7 +81,11 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       url: `${site.url}/shop/${product.slug}`,
       priceCurrency: "GHS",
       ...(isPriced(product)
-        ? { price: product.price, availability: "https://schema.org/InStock" }
+        ? {
+            price: product.price,
+            availability:
+              product.stock === "out" ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+          }
         : { availability: "https://schema.org/MadeToOrder" }),
     },
   };

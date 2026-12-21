@@ -109,6 +109,22 @@ export function Footer() {
             </li>
             <li>
               <Link
+                href="/reviews"
+                className="text-mist-400 transition-colors hover:text-accent-300"
+              >
+                Customer reviews
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/help"
+                className="text-mist-400 transition-colors hover:text-accent-300"
+              >
+                Help centre
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/payment"
                 className="text-mist-400 transition-colors hover:text-accent-300"
               >

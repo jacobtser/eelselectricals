@@ -540,3 +540,49 @@ export async function askAssistant(
       "I couldn't get an answer just now. Please try again, or message our team on WhatsApp.",
   };
 }
+
+export type GuardrailReply = { reply: string; mode: "emergency" | "refusal" };
+
+const EMERGENCY_WORDS =
+  /\b(shock|shocked|electrocut\w*|sparks?|sparking|smoke|smoking|burning|burnt smell|fire|on fire|flames?|flood(ed|ing|s)?|water in (the )?(socket|board|meter)|live wire|exposed wires?|melting|melted)\b/;
+
+/** Shopping questions that share words with emergencies ("fire alarm", "smoke detector"). */
+const SHOPPING_NOT_EMERGENCY =
+  /\b(fire (alarm|extinguisher|rated|resistant|proof|blanket)|smoke (detector|alarm)|fireproof|how much|price|cost|buy|in stock|deliver)\b/;
+
+const STAFF_ACCESS =
+  /\b(admin|staff|team|owner|manager)\s*(login|log in|sign[ -]?in|password|panel|portal|dashboard|account|access)\b|\/admin\b|\b(two[- ]?step|authenticator|2fa|otp)\s*(code)?\b.*\b(staff|admin|team)\b/;
+
+/**
+ * Checks run before the AI model (Customer Experience blueprint, part 4):
+ * a fixed safety script for emergencies, so the answer never depends on the
+ * model, and a refusal for anything about staff sign-in.
+ */
+export function guardrailReply(messages: AssistantMessage[]): GuardrailReply | null {
+  const last = [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
+  const text = normalise(last);
+  if (!text) return null;
+
+  if (EMERGENCY_WORDS.test(text) && !SHOPPING_NOT_EMERGENCY.test(text)) {
+    return {
+      mode: "emergency",
+      reply: [
+        "Safety first. This could be dangerous.",
+        "1. Keep everyone, especially children, away from the equipment and any water near it.",
+        "2. If there is fire, heavy smoke, or someone has had a shock or is hurt, call 112 now.",
+        "3. Only if it is safe and dry, switch off the main breaker. Don't touch wires, and don't use water on an electrical fire.",
+        `4. Then call our emergency line on ${site.emergencyPhone.label} so we can send an electrician.`,
+        "Tell me your area and what you can see, and I'll pass it to the team.",
+      ].join("\n"),
+    };
+  }
+
+  if (STAFF_ACCESS.test(text)) {
+    return {
+      mode: "refusal",
+      reply:
+        "I can't help with staff or admin sign-in. If you work at EELS, please ask the owner or your manager directly. I'm happy to help with products, orders, deliveries or booking an electrician.",
+    };
+  }
+  return null;
+}

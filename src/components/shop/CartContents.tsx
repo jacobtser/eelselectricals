@@ -86,14 +86,15 @@ export function CartContents({
     );
   }
 
-  const quoteOnlyLines = lines.filter((l) => !isPriced(l.product));
+  const outLines = lines.filter((l) => l.product.stock === "out");
+  const quoteOnlyLines = lines.filter((l) => !isPriced(l.product) && l.product.stock !== "out");
   const detailsComplete = details.name.trim() !== "" && details.phone.trim() !== "";
-  const canPayOnline = paystackEnabled && quoteOnlyLines.length === 0;
+  const canPayOnline = paystackEnabled && quoteOnlyLines.length === 0 && outLines.length === 0;
   const hasSolar = lines.some((l) => l.product.category === "solar");
   const orderWhatsApp = hasSolar ? site.solarEv.whatsapp : site.whatsapp;
 
   const orderMessage = () => {
-    const priced = lines.filter((l) => isPriced(l.product));
+    const priced = lines.filter((l) => isPriced(l.product) && l.product.stock !== "out");
     const parts: string[] = [
       `Hello ${site.shortName}, I'd like to place an order request:`,
       "",
@@ -275,6 +276,13 @@ export function CartContents({
           <p className="mt-2 text-xs text-mist-400">
             {quoteOnlyLines.length} on-request item
             {quoteOnlyLines.length > 1 ? "s" : ""} excluded — priced separately.
+          </p>
+        )}
+        {outLines.length > 0 && (
+          <p className="mt-2 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-xs text-red-200">
+            {outLines.length === 1 ? "One item is" : `${outLines.length} items are`} out of stock now. Remove{" "}
+            {outLines.length === 1 ? "it" : "them"} to pay online, or ask us on WhatsApp when{" "}
+            {outLines.length === 1 ? "it" : "they"} will be back.
           </p>
         )}
         <FreeDeliveryProgress subtotal={subtotal} className="mt-4" />
