@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
-import { LogoutButton } from "@/components/LogoutButton";
-import { requireAdmin } from "@/lib/auth";
+import { AdminBar } from "@/components/admin/AdminBar";
+import { requirePermission } from "@/lib/auth";
 import { listOrders } from "@/lib/db";
 import { formatGHS } from "@/lib/products";
 
@@ -26,44 +25,12 @@ const fulfilmentLabels: Record<string, string> = {
 };
 
 export default async function AdminOrdersPage() {
-  const session = await requireAdmin();
+  const session = await requirePermission("orders", "view");
   const orders = await listOrders({ limit: 200 });
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <Logo />
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <span className="hidden text-sm text-mist-400 sm:inline">
-            Signed in as <span className="text-mist-200">{session.user}</span>
-          </span>
-          <Link
-            href="/admin"
-            className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
-          >
-            Service requests
-          </Link>
-          <Link
-            href="/admin/knowledge"
-            className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
-          >
-            AI learning
-          </Link>
-          <Link
-            href="/admin/photos"
-            className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
-          >
-            Product photos
-          </Link>
-          <Link
-            href="/admin/readiness"
-            className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
-          >
-            Launch readiness
-          </Link>
-          <LogoutButton />
-        </div>
-      </div>
+      <AdminBar session={session} current="/admin/orders" />
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
         <div>

@@ -31,7 +31,7 @@ declare global {
   var __pfProductImagesTableReady: boolean | undefined;
 }
 
-async function getSql(): Promise<Sql | null> {
+export async function getSql(): Promise<Sql | null> {
   const url = process.env.DATABASE_URL;
   if (!url) return null;
   if (globalThis.__pfSql) return globalThis.__pfSql;
@@ -77,6 +77,8 @@ async function ensureTable(sql: Sql) {
       updated_at timestamptz NOT NULL DEFAULT now()
     )
   `;
+  // Team portal: the staff member handling a request (technician "own jobs").
+  await sql`ALTER TABLE submissions ADD COLUMN IF NOT EXISTS assigned_to text`;
   globalThis.__pfTableReady = true;
 }
 
@@ -188,6 +190,7 @@ function rowToRecord(r: Record<string, unknown>): SubmissionRecord {
     referral: (r.referral as string) ?? null,
     status: (r.status as SubmissionStatus) ?? "new",
     source: (r.source as string) ?? null,
+    assignedTo: (r.assigned_to as string) ?? null,
     createdAt: new Date(r.created_at as string).toISOString(),
     updatedAt: new Date(r.updated_at as string).toISOString(),
   };
@@ -473,6 +476,46 @@ export async function updateStatus(
   rows[idx] = { ...rows[idx], status, updatedAt: new Date().toISOString() };
   await writeFileStore(rows);
   return rows[idx];
+}
+
+/** Sets (or clears) the staff member handling a request. */
+export async function assignSubmission(
+  id: string,
+  staffId: string | null,
+): Promise<SubmissionRecord | null> {
+  const sql = await getSql();
+  if (sql) {
+    await ensureTable(sql);
+    const rows = await sql`
+      UPDATE submissions SET assigned_to = ${staffId}, updated_at = now()
+      WHERE id = ${id} RETURNING *
+    `;
+    return rows[0] ? rowToRecord(rows[0] as Record<string, unknown>) : null;
+  }
+  const rows = await readFileStore();
+  const idx = rows.findIndex((r) => r.id === id);
+  if (idx === -1) return null;
+  rows[idx] = { ...rows[idx], assignedTo: staffId, updatedAt: new Date().toISOString() };
+  await writeFileStore(rows);
+  return rows[idx];
+}
+
+/** Open requests handled by one staff member, oldest first (technician home). */
+export async function listAssignedSubmissions(staffId: string): Promise<SubmissionRecord[]> {
+  const sql = await getSql();
+  if (sql) {
+    await ensureTable(sql);
+    const rows = await sql`
+      SELECT * FROM submissions
+      WHERE assigned_to = ${staffId} AND status NOT IN ('completed', 'paid', 'cancelled')
+      ORDER BY created_at ASC LIMIT 100
+    `;
+    return rows.map((r) => rowToRecord(r as Record<string, unknown>));
+  }
+  const rows = await readFileStore();
+  return rows
+    .filter((r) => r.assignedTo === staffId && !["completed", "paid", "cancelled"].includes(r.status))
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
 export async function deleteSubmission(id: string): Promise<boolean> {

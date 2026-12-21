@@ -26,7 +26,18 @@ const typeLabel: Record<string, string> = {
   contact: "Message",
 };
 
-export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }) {
+export function SubmissionsTable({
+  rows: initial,
+  team = [],
+  canEdit = true,
+  canDelete = true,
+}: {
+  rows: SubmissionRecord[];
+  /** Active staff who can be given a request. */
+  team?: { id: string; label: string }[];
+  canEdit?: boolean;
+  canDelete?: boolean;
+}) {
   const router = useRouter();
   const [rows, setRows] = useState(initial);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -59,6 +70,24 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
     } finally {
       setBusyId(null);
       router.refresh();
+    }
+  }
+
+  async function assign(id: string, staffId: string) {
+    setBusyId(id);
+    try {
+      const res = await fetch("/api/admin/submissions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, assignTo: staffId || null }),
+      });
+      const data = (await res.json().catch(() => null)) as { row?: SubmissionRecord } | null;
+      if (res.ok && data?.row) {
+        const updated = data.row;
+        setRows((current) => current.map((row) => (row.id === id ? updated : row)));
+      }
+    } finally {
+      setBusyId(null);
     }
   }
 
@@ -143,7 +172,8 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                 <div>
                   <select
                     value={r.status}
-                    disabled={busyId === r.id}
+                    disabled={busyId === r.id || !canEdit}
+                    aria-label={`Status of ${r.ref}`}
                     onChange={(e) => setStatus(r.id, e.target.value as SubmissionStatus)}
                     className={clsx(
                       "rounded-lg px-2.5 py-1.5 text-xs font-semibold ring-1 focus:outline-none disabled:opacity-60",
@@ -182,6 +212,7 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                   >
                     <WhatsAppIcon className="h-4 w-4" />
                   </a>
+                  {canDelete && (
                   <button
                     type="button"
                     onClick={() => remove(r.id)}
@@ -191,6 +222,7 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                   >
                     <TrashIcon className="h-4 w-4" />
                   </button>
+                  )}
                 </div>
               </div>
 
@@ -216,6 +248,27 @@ export function SubmissionsTable({ rows: initial }: { rows: SubmissionRecord[] }
                       <Row label="Budget" value={r.budget} />
                       <Row label="How they heard" value={r.referral} />
                       <Row label="Received" value={new Date(r.createdAt).toLocaleString()} />
+                      {canEdit && team.length > 0 && (
+                        <div className="flex items-center gap-3 pt-1">
+                          <dt className="w-24 shrink-0 text-mist-500">Handled by</dt>
+                          <dd>
+                            <select
+                              value={r.assignedTo ?? ""}
+                              disabled={busyId === r.id}
+                              onChange={(e) => assign(r.id, e.target.value)}
+                              className="rounded-lg border border-white/10 bg-ink-900 px-2.5 py-1.5 text-xs text-white"
+                              aria-label={`Who handles ${r.ref}`}
+                            >
+                              <option value="">Nobody yet</option>
+                              {team.map((m) => (
+                                <option key={m.id} value={m.id}>
+                                  {m.label}
+                                </option>
+                              ))}
+                            </select>
+                          </dd>
+                        </div>
+                      )}
                     </dl>
                     <div>
                       <div className="text-xs font-semibold uppercase tracking-wide text-mist-400">

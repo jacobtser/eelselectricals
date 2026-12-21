@@ -55,6 +55,8 @@ export type SubmissionRecord = {
   referral: string | null;
   status: SubmissionStatus;
   source: string | null;
+  /** Staff member handling the request (team portal). */
+  assignedTo?: string | null;
   createdAt: string;
   updatedAt: string;
 };

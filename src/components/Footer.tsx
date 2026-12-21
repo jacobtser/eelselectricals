@@ -118,14 +118,6 @@ export function Footer() {
             <li>
               <InstallAppButton className="font-semibold text-accent-300 transition-colors hover:text-accent-200" />
             </li>
-            <li>
-              <Link
-                href="/admin/login"
-                className="text-mist-500 transition-colors hover:text-mist-300"
-              >
-                Team login
-              </Link>
-            </li>
           </ul>
         </nav>
 

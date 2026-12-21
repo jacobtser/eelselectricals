@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { alertOwner, audit, hasRecentAuth, sessionWith } from "@/lib/auth";
 import { listSubmissions } from "@/lib/db";
 
 export const runtime = "nodejs";
@@ -36,13 +36,19 @@ function csvCell(value: unknown): string {
   return `"${s.replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
 }
 
-export async function GET() {
-  const session = await getSession();
+export async function GET(req: Request) {
+  const session = await sessionWith("customers", "full");
   if (!session) {
     return NextResponse.json({ ok: false, message: "Unauthorized" }, { status: 401 });
   }
+  // Exporting the customer list needs the password again (blueprint step 6).
+  if (!(await hasRecentAuth(session.id))) {
+    return NextResponse.redirect(new URL("/admin/confirm?next=/api/admin/export", req.url), 303);
+  }
 
   const rows = await listSubmissions({ limit: 1000 });
+  await audit(session, "Customer list exported", `${rows.length} rows`);
+  await alertOwner(`${session.name} exported the customer list (${rows.length} rows).`);
   const header = HEADERS.join(",");
   const body = rows
     .map((r) => HEADERS.map((h) => csvCell((r as Record<string, unknown>)[h])).join(","))

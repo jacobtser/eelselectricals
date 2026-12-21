@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Logo } from "@/components/Logo";
-import { LogoutButton } from "@/components/LogoutButton";
+import { AdminBar } from "@/components/admin/AdminBar";
 import { TestAlertButton } from "@/components/TestAlertButton";
-import { requireAdmin } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 import { getLaunchReadiness, type ReadinessStatus } from "@/lib/readiness";
 
 export const metadata: Metadata = {
@@ -12,9 +10,6 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
-
-const navClass =
-  "rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50";
 
 const statusStyles: Record<ReadinessStatus, { label: string; className: string }> = {
   ready: {
@@ -55,32 +50,12 @@ const externalDashboards = [
 ];
 
 export default async function AdminReadinessPage() {
-  const session = await requireAdmin();
+  const session = await requirePermission("settings", "view");
   const data = await getLaunchReadiness();
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <Logo />
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <span className="hidden text-sm text-mist-400 sm:inline">
-            Signed in as <span className="text-mist-200">{session.user}</span>
-          </span>
-          <Link href="/admin" className={navClass}>
-            Service requests
-          </Link>
-          <Link href="/admin/orders" className={navClass}>
-            Shop orders
-          </Link>
-          <Link href="/admin/knowledge" className={navClass}>
-            AI learning
-          </Link>
-          <Link href="/admin/photos" className={navClass}>
-            Product photos
-          </Link>
-          <LogoutButton />
-        </div>
-      </div>
+      <AdminBar session={session} current="/admin/readiness" />
 
       <div className="mt-8">
         <h1 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
