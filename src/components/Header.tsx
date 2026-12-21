@@ -36,11 +36,12 @@ export function Header() {
       <div className="hidden border-b border-white/5 bg-ink-950/80 backdrop-blur md:block">
         <div className="shell flex items-center justify-between gap-4 py-1.5 text-xs text-mist-400">
           <a
-            href={`tel:${site.phones[0].tel}`}
+            href={`tel:${site.emergencyPhone.tel}`}
             className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-accent-300"
           >
             <BoltIcon className="h-3.5 w-3.5 text-forge-accent-400" />
             <span className="text-mist-200">{site.emergency}</span>
+            <span className="font-semibold text-mist-100">{site.emergencyPhone.label}</span>
             <span className="hidden text-mist-500 lg:inline">·</span>
             <span className="hidden lg:inline">{site.serviceArea}</span>
           </a>

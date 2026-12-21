@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart, useCartLines } from "@/lib/cart";
-import { formatGHS } from "@/lib/products";
+import { brandNames, cleanText, formatGHS, isPriced, type Product } from "@/lib/products";
+import { FreeDeliveryProgress } from "@/components/shop/FreeDeliveryProgress";
 import { site, waLink } from "@/lib/site";
 import { ProductImage } from "@/components/shop/ProductImages";
 import { QuantityStepper } from "@/components/shop/QuantityStepper";
@@ -85,20 +86,20 @@ export function CartContents({
     );
   }
 
-  const quoteOnlyLines = lines.filter((l) => l.product.price === null);
+  const quoteOnlyLines = lines.filter((l) => !isPriced(l.product));
   const detailsComplete = details.name.trim() !== "" && details.phone.trim() !== "";
   const canPayOnline = paystackEnabled && quoteOnlyLines.length === 0;
   const hasSolar = lines.some((l) => l.product.category === "solar");
   const orderWhatsApp = hasSolar ? site.solarEv.whatsapp : site.whatsapp;
 
   const orderMessage = () => {
-    const priced = lines.filter((l) => l.product.price !== null);
+    const priced = lines.filter((l) => isPriced(l.product));
     const parts: string[] = [
       `Hello ${site.shortName}, I'd like to place an order request:`,
       "",
       ...priced.map((l) => {
         const total = (l.product.price ?? 0) * l.item.qty;
-        return `• ${l.product.name} (${l.product.brand})\n  ${l.item.qty} × ${l.product.unit} @ ${formatGHS(l.product.price ?? 0)} = ${formatGHS(total)}\n  SKU: ${l.product.sku}`;
+        return `• ${cleanText(l.product.name)}${brandNote(l.product)}\n  ${l.item.qty} × ${l.product.unit} @ ${formatGHS(l.product.price ?? 0)} = ${formatGHS(total)}\n  SKU: ${l.product.sku}`;
       }),
       "",
       `Items total: ${formatGHS(priced.reduce((s, l) => s + (l.product.price ?? 0) * l.item.qty, 0))}`,
@@ -107,7 +108,7 @@ export function CartContents({
       parts.push(
         "",
         "Also requesting availability/price for:",
-        ...quoteOnlyLines.map((l) => `• ${l.product.name} (${l.product.brand}) — SKU: ${l.product.sku}`),
+        ...quoteOnlyLines.map((l) => `• ${cleanText(l.product.name)}${brandNote(l.product)} — SKU: ${l.product.sku}`),
       );
     }
     const fulfil = FULFILMENT_OPTIONS.find((f) => f.id === fulfilment);
@@ -171,7 +172,7 @@ export function CartContents({
       {/* Line items */}
       <div className="space-y-4">
         {lines.map(({ item, product }) => {
-          const lineTotal = product.price !== null ? product.price * item.qty : null;
+          const lineTotal = isPriced(product) ? product.price * item.qty : null;
           return (
             <article
               key={item.slug}
@@ -190,24 +191,26 @@ export function CartContents({
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="text-sm font-bold text-white">
                     <Link href={`/shop/${product.slug}`} className="hover:text-accent-300">
-                      {product.name}
+                      {cleanText(product.name)}
                     </Link>
                   </h2>
                   <button
                     type="button"
                     onClick={() => remove(item.slug)}
-                    aria-label={`Remove ${product.name} from cart`}
+                    aria-label={`Remove ${cleanText(product.name)} from cart`}
                     className="rounded-lg p-1.5 text-mist-400 transition-colors hover:bg-white/5 hover:text-red-300"
                   >
                     <TrashIcon className="h-4 w-4" />
                   </button>
                 </div>
                 <p className="mt-0.5 text-xs text-mist-400">
-                  {product.brand} · {product.keySpec} · {product.sku}
+                  {[brandNames(product).slice(0, 3).join(" / "), product.keySpec, product.sku]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <StockBadge status={product.stock} stockLeft={product.stockLeft} />
-                  {product.price !== null && (
+                  {isPriced(product) && (
                     <span className="text-xs text-mist-400">
                       {formatGHS(product.price)} / {product.unit}
                     </span>
@@ -274,6 +277,7 @@ export function CartContents({
             {quoteOnlyLines.length > 1 ? "s" : ""} excluded — priced separately.
           </p>
         )}
+        <FreeDeliveryProgress subtotal={subtotal} className="mt-4" />
 
         {/* Fulfilment */}
         <fieldset className="mt-6">
@@ -465,4 +469,10 @@ export function CartContents({
       </aside>
     </div>
   );
+}
+
+/** " (Schneider / ABB)" for order messages, or nothing when no brand is named. */
+function brandNote(p: Product): string {
+  const list = brandNames(p);
+  return list.length ? ` (${list.slice(0, 3).join(" / ")})` : "";
 }

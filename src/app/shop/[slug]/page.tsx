@@ -8,7 +8,10 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { PaymentDetails } from "@/components/PaymentDetails";
 import { SolarEvContact } from "@/components/SolarEvContact";
 import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
-import { categories, getProduct, products } from "@/lib/products";
+import { brandList, brandNames, cleanText, getProduct, isPriced, products } from "@/lib/products";
+import { getDepartment, placementOf } from "@/lib/shop/catalog";
+import { InstallAddOn } from "@/components/shop/InstallAddOn";
+import { StickyBuyBar } from "@/components/shop/StickyBuyBar";
 import { site } from "@/lib/site";
 import { jsonLdString } from "@/lib/security";
 import { paystackConfigured } from "@/lib/paystack";
@@ -27,12 +30,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
+  const name = cleanText(product.name);
+  const brands = brandNames(product);
   return {
-    title: product.name,
-    description: `${product.name} by ${product.brand} — ${product.keySpec}. ${product.description.slice(0, 120)}`,
+    title: name,
+    description: `${name}${brands.length ? ` by ${brands.slice(0, 3).join(" / ")}` : ""} — ${product.keySpec}. ${cleanText(product.description).slice(0, 120)}`,
     alternates: { canonical: `/shop/${product.slug}` },
     openGraph: {
-      title: `${product.name} · ${site.shortName} Shop`,
+      title: `${name} · ${site.shortName} Shop`,
       description: product.keySpec,
     },
   };
@@ -43,24 +48,32 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const product = getProduct(slug);
   if (!product) notFound();
 
-  const category = categories.find((c) => c.id === product.category);
-  const related = products
-    .filter((p) => p.category === product.category && p.slug !== product.slug)
-    .slice(0, 4);
+  const name = cleanText(product.name);
+  const brands = brandNames(product);
+  const brandFilter = brandList(product)[0];
+  const place = placementOf(product);
+  const dept = getDepartment(place.dept);
+  const sub = dept?.subs.find((s) => s.id === place.sub);
+  // Same sub-category first, then the rest of the department.
+  const sameDept = products.filter((p) => p.slug !== product.slug && placementOf(p).dept === place.dept);
+  const related = [
+    ...sameDept.filter((p) => placementOf(p).sub === place.sub),
+    ...sameDept.filter((p) => placementOf(p).sub !== place.sub),
+  ].slice(0, 4);
   const onlinePayments = paystackConfigured();
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
+    name,
     sku: product.sku,
-    brand: { "@type": "Brand", name: product.brand },
-    description: product.description,
+    ...(brands.length ? { brand: { "@type": "Brand", name: brands[0] } } : {}),
+    description: cleanText(product.description),
     offers: {
       "@type": "Offer",
       url: `${site.url}/shop/${product.slug}`,
       priceCurrency: "GHS",
-      ...(product.price !== null
+      ...(isPriced(product)
         ? { price: product.price, availability: "https://schema.org/InStock" }
         : { availability: "https://schema.org/MadeToOrder" }),
     },
@@ -76,19 +89,29 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               Shop
             </Link>
           </li>
-          <li aria-hidden>·</li>
-          {category && (
+          {dept && (
             <>
+              <li aria-hidden>›</li>
               <li>
-                <Link href={`/shop?category=${category.id}`} className="hover:text-accent-300">
-                  {category.label}
+                <Link href={`/shop?dept=${dept.id}`} className="hover:text-accent-300">
+                  {dept.label}
                 </Link>
               </li>
-              <li aria-hidden>·</li>
             </>
           )}
+          {dept && sub && (
+            <>
+              <li aria-hidden>›</li>
+              <li>
+                <Link href={`/shop?dept=${dept.id}&sub=${sub.id}`} className="hover:text-accent-300">
+                  {sub.label}
+                </Link>
+              </li>
+            </>
+          )}
+          <li aria-hidden>›</li>
           <li className="text-mist-200" aria-current="page">
-            {product.name}
+            {name}
           </li>
         </ol>
       </nav>
@@ -99,7 +122,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         <div>
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-ink-900/60">
             <div className="aspect-[4/3] bg-ink-950">
-              <ProductImage product={product} alt={product.name} eager artClassName="p-8" />
+              <ProductImage product={product} alt={name} eager artClassName="p-8" />
             </div>
           </div>
 
@@ -108,7 +131,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <h2 className="font-display text-lg font-bold text-white">Specifications</h2>
             <dl className="mt-4 divide-y divide-white/5">
               <Row label="SKU" value={product.sku} />
-              <Row label="Brand" value={product.brand} />
+              <Row label="Brand" value={brands.length ? brands.join(" / ") : "Confirmed when you order"} />
               <Row label="Unit of sale" value={`1 ${product.unit}`} />
               {product.specs.map((s) => (
                 <Row key={s.label} label={s.label} value={s.value} />
@@ -119,7 +142,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           {/* Description + notes */}
           <div className="mt-6 rounded-2xl border border-white/10 bg-ink-900/60 p-6">
             <h2 className="font-display text-lg font-bold text-white">Description</h2>
-            <p className="mt-3 leading-relaxed text-mist-300">{product.description}</p>
+            <p className="mt-3 leading-relaxed text-mist-300">{cleanText(product.description)}</p>
             {product.notes && (
               <div className="mt-4 rounded-xl border border-volt-400/20 bg-volt-500/5 p-4">
                 <h3 className="text-sm font-bold text-accent-300">Compatibility &amp; safety notes</h3>
@@ -132,20 +155,27 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         {/* Buy column */}
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-lg bg-white/5 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-mist-200 ring-1 ring-white/10">
-              {product.brand}
-            </span>
+            {brands.length > 0 && brandFilter && (
+              <Link
+                href={`/shop?brand=${encodeURIComponent(brandFilter)}`}
+                className="rounded-lg bg-white/5 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-mist-200 ring-1 ring-white/10 hover:text-accent-300"
+              >
+                {brands.length > 3 ? `${brands.slice(0, 3).join(" / ")} +${brands.length - 3}` : brands.join(" / ")}
+              </Link>
+            )}
             <StockBadge status={product.stock} stockLeft={product.stockLeft} />
           </div>
 
           <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight text-white">
-            {product.name}
+            {name}
           </h1>
           <p className="mt-2 text-lg font-semibold text-accent-300">{product.keySpec}</p>
 
           <div className="mt-6">
             <PurchasePanel product={product} onlinePayments={onlinePayments} />
           </div>
+
+          <InstallAddOn productName={name} solar={product.category === "solar"} className="mt-6" />
 
           {product.category === "solar" && (
             <SolarEvContact compact className="mt-6" />
@@ -190,12 +220,12 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-extrabold text-white">
-                More in {category?.label ?? "this category"}
+                More in {sub?.label ?? dept?.label ?? "this department"}
               </h2>
-              <p className="mt-1 text-sm text-mist-400">Items frequently bought together.</p>
+              <p className="mt-1 text-sm text-mist-400">Similar items from the same department.</p>
             </div>
             <Link
-              href={`/shop?category=${product.category}`}
+              href={dept ? `/shop?dept=${dept.id}${sub ? `&sub=${sub.id}` : ""}` : "/shop"}
               className="hidden items-center gap-1.5 text-sm font-semibold text-accent-300 hover:underline sm:inline-flex"
             >
               View all <ArrowRightIcon className="h-4 w-4" />
@@ -208,6 +238,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           </div>
         </section>
       )}
+
+      <StickyBuyBar product={product} />
 
       <script
         type="application/ld+json"

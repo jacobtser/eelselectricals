@@ -1,56 +1,60 @@
 import type { Metadata } from "next";
-import { ShopCatalog } from "@/components/shop/ShopCatalog";
-import { SolarEvContact } from "@/components/SolarEvContact";
-import { site } from "@/lib/site";
+import { ShopChrome } from "@/components/shop/ShopChrome";
+import { ShopHome } from "@/components/shop/ShopHome";
+import { ShopListing } from "@/components/shop/ShopListing";
+import { getDepartment, hasFilters, list, type ListingQuery } from "@/lib/shop/catalog";
+import { paystackConfigured } from "@/lib/paystack";
 
-export const metadata: Metadata = {
-  title: "Shop Electrical Materials",
-  description:
-    "Genuine electrical materials in Ghana — MCBs, RCCBs, cable, LED lighting, solar panels, inverters and batteries from Schneider, ABB, Legrand, MK and Chint. Prices in GHS, delivery across Greater Accra and nationwide.",
-  alternates: { canonical: "/shop" },
-};
+type Search = Record<string, string | string[] | undefined>;
 
-export default async function ShopPage({
+const one = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value);
+
+function toQuery(params: Search): ListingQuery {
+  const keys: (keyof ListingQuery)[] = [
+    "q", "dept", "sub", "brand", "category", "collection", "stock", "priced", "min", "max", "sort", "page",
+  ];
+  return Object.fromEntries(keys.map((k) => [k, one(params[k])])) as ListingQuery;
+}
+
+export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: Promise<{
-    collection?: string | string[];
-    category?: string | string[];
-    brand?: string | string[];
-    q?: string | string[];
-  }>;
-}) {
+  searchParams: Promise<Search>;
+}): Promise<Metadata> {
   const params = await searchParams;
-  const one = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value);
-  const collection = one(params.collection);
-  const category = one(params.category);
-  const brand = one(params.brand);
-  const q = one(params.q);
+  const dept = getDepartment(one(params.dept));
+  const filtered = Object.keys(params).length > 0;
+  return {
+    title: dept ? `${dept.label} · Shop` : "Shop Electrical Materials",
+    description: dept
+      ? `${dept.label} in Ghana: ${dept.blurb}. Prices in GHS, delivery across Greater Accra and nationwide.`
+      : "Genuine electrical materials in Ghana — MCBs, RCCBs, cable, LED lighting, solar panels, inverters and batteries from Schneider, ABB, Legrand, MK and Chint. Prices in GHS, delivery across Greater Accra and nationwide.",
+    alternates: { canonical: dept && !one(params.sub) ? `/shop?dept=${dept.id}` : "/shop" },
+    // Search and filter combinations are for shoppers, not for search engines.
+    robots: filtered && !(dept && Object.keys(params).length === 1) ? { index: false, follow: true } : undefined,
+  };
+}
+
+export default async function ShopPage({ searchParams }: { searchParams: Promise<Search> }) {
+  const params = await searchParams;
+  const listing = list(toQuery(params));
+  const front = !hasFilters(listing.query) && listing.query.page === 1;
 
   return (
     <>
-      <section className="section-alt">
-        <div className="shell py-12 sm:py-16">
-          <p className="eyebrow">Electrical materials shop</p>
-          <h1 className="page-title mt-3">Genuine parts, trade-trusted brands</h1>
-          <p className="lead mt-4 max-w-2xl">
-            Breakers, cable, lighting, solar and tools from Schneider, ABB, Legrand, MK and Chint.
-            All prices in GHS. Order online or on WhatsApp — delivery across Greater Accra and
-            nationwide, or pickup from our {site.location} workshop.
-          </p>
-          <SolarEvContact compact className="mt-7 max-w-4xl" />
-        </div>
-      </section>
-
-      <section className="shell py-10">
-        <ShopCatalog
-          key={`${collection ?? ""}|${category ?? ""}|${brand ?? ""}|${q ?? ""}`}
-          initialCollection={collection}
-          initialCategory={category}
-          initialBrand={brand}
-          initialQuery={q}
-        />
-      </section>
+      <ShopChrome q={listing.query.q} dept={listing.query.dept} />
+      <div className="shell py-8 sm:py-10">
+        {front ? (
+          <>
+            <ShopHome onlinePayments={paystackConfigured()} />
+            <div className="mt-14">
+              <ShopListing listing={listing} anchor="all-products" embedded />
+            </div>
+          </>
+        ) : (
+          <ShopListing listing={listing} anchor="all-products" />
+        )}
+      </div>
     </>
   );
 }

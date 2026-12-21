@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { sessionWith } from "@/lib/auth";
 import { isSameOrigin } from "@/lib/security";
 import { sendOwnerSms } from "@/lib/sms";
 import { sendOwnerWhatsApp } from "@/lib/whatsapp";
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
   if (!isSameOrigin(req)) {
     return NextResponse.json({ ok: false, message: "Forbidden" }, { status: 403 });
   }
-  const session = await getSession();
+  const session = await sessionWith("settings", "view");
   if (!session) {
     return NextResponse.json({ ok: false, message: "Unauthorized" }, { status: 401 });
   }

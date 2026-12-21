@@ -4,6 +4,9 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { MobileContactBar } from "@/components/MobileContactBar";
+import { MiniCart } from "@/components/shop/MiniCart";
+import { PublicOnly } from "@/components/PublicOnly";
 import { SupportChat } from "@/components/SupportChat";
 import { AppInstall } from "@/components/AppInstall";
 import { CartProvider } from "@/lib/cart";
@@ -86,10 +89,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      translate="no"
       suppressHydrationWarning
       className={`${inter.variable} ${sora.variable}`}
     >
       <head>
+        {/* The site is written in English for Ghana. Stop Google Translate from
+            auto-translating it, which changed product names, sizes and words. */}
+        <meta name="google" content="notranslate" />
         {/* Apply the saved/system colour theme before the first paint. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
         {/* Catch the browser's install prompt before React loads, so the
@@ -110,13 +117,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <CartProvider>
           <ProductImagesProvider>
-          <Header />
+          <PublicOnly>
+            <Header />
+          </PublicOnly>
           <main id="main">{children}</main>
-          <Footer />
+          <PublicOnly>
+            <Footer />
+          </PublicOnly>
+          <MobileContactBar />
+          <PublicOnly>
+            <MiniCart />
+          </PublicOnly>
           </ProductImagesProvider>
         </CartProvider>
-        <WhatsAppFloat />
-        <SupportChat />
+        <PublicOnly>
+          <WhatsAppFloat />
+          <SupportChat />
+        </PublicOnly>
         <AppInstall />
         <script
           type="application/ld+json"

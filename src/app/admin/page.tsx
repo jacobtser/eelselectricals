@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireAdmin } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 import { getStats, isPersistent, listSubmissions } from "@/lib/db";
-import { Logo } from "@/components/Logo";
-import { LogoutButton } from "@/components/LogoutButton";
+import { AdminBar } from "@/components/admin/AdminBar";
 import { SubmissionsTable } from "@/components/SubmissionsTable";
-import { submissionStatuses } from "@/lib/types";
+import { AddCallButton } from "@/components/AddCallButton";
+import { WelcomeTour } from "@/components/admin/WelcomeTour";
+import { listStaff } from "@/lib/staff/store";
+import { can, roleLabels } from "@/lib/staff/roles";
+import { submissionStatusLabels, submissionStatuses } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -14,75 +17,35 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const statusLabels: Record<string, string> = {
-  all: "All",
-  new: "New",
-  contacted: "Contacted",
-  scheduled: "Scheduled",
-  in_progress: "In progress",
-  completed: "Completed",
-  cancelled: "Cancelled",
-};
+const statusLabels: Record<string, string> = { all: "All", ...submissionStatusLabels };
 
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; q?: string }>;
+  searchParams: Promise<{ status?: string; q?: string; welcome?: string }>;
 }) {
-  const session = await requireAdmin();
+  const session = await requirePermission("quotes", "view");
   const sp = await searchParams;
   const status = sp.status && statusLabels[sp.status] ? sp.status : "all";
   const q = (sp.q ?? "").trim();
 
-  const [rows, stats, persistent] = await Promise.all([
+  const [rows, stats, persistent, staff] = await Promise.all([
     listSubmissions({ status, q }),
     getStats(),
     isPersistent(),
+    listStaff(),
   ]);
+  const editable = can(session.role, "quotes", "edit");
+  const team = staff
+    .filter((u) => u.status === "active")
+    .map((u) => ({ id: u.id, label: `${u.name} (${roleLabels[u.role]})` }));
 
   const tabs = ["all", ...submissionStatuses];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <Logo />
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <span className="hidden text-sm text-mist-400 sm:inline">
-            Signed in as <span className="text-mist-200">{session.user}</span>
-          </span>
-          <a
-            href="/api/admin/export"
-            className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
-          >
-            Export CSV
-          </a>
-          <Link
-            href="/admin/orders"
-            className="rounded-lg border border-volt-400/30 bg-volt-500/10 px-3.5 py-2 text-sm font-semibold text-accent-200 transition-colors hover:border-volt-400/60"
-          >
-            Shop orders
-          </Link>
-          <Link
-            href="/admin/knowledge"
-            className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
-          >
-            AI learning
-          </Link>
-          <Link
-            href="/admin/photos"
-            className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
-          >
-            Product photos
-          </Link>
-          <Link
-            href="/admin/readiness"
-            className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
-          >
-            Launch readiness
-          </Link>
-          <LogoutButton />
-        </div>
-      </div>
+      <AdminBar session={session} current="/admin" />
+      {sp.welcome && <WelcomeTour role={session.role} name={session.name} />}
 
       {!persistent && (
         <p className="mt-6 rounded-xl border border-forge-500/25 bg-forge-500/10 px-4 py-3 text-sm text-forge-accent-200">
@@ -92,12 +55,26 @@ export default async function AdminPage({
         </p>
       )}
 
-      <h1 className="mt-8 font-display text-2xl font-extrabold text-white sm:text-3xl">
-        Service requests
-      </h1>
+      <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
+        <h1 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+          Service requests
+        </h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-sm text-mist-400">Reply promise: 30 minutes in opening hours.</p>
+          {can(session.role, "customers", "full") && (
+            <a
+              href="/api/admin/export"
+              className="rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
+            >
+              Export CSV
+            </a>
+          )}
+        </div>
+      </div>
+      {can(session.role, "quotes", "edit") && <AddCallButton />}
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {["all", "new", "contacted", "scheduled", "completed", "cancelled"].map((s) => (
+      <div className="mt-5 grid gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        {["all", "new", "contacted", "quoted", "scheduled", "completed", "cancelled"].map((s) => (
           <div key={s} className="rounded-xl border border-white/10 bg-ink-900/60 px-4 py-3">
             <div className="font-display text-2xl font-extrabold text-white">{stats[s] ?? 0}</div>
             <div className="text-xs uppercase tracking-wide text-mist-400">{statusLabels[s]}</div>
@@ -141,7 +118,13 @@ export default async function AdminPage({
       </div>
 
       <div className="mt-5">
-        <SubmissionsTable key={`${status}:${q}`} rows={rows} />
+        <SubmissionsTable
+          key={`${status}:${q}`}
+          rows={rows}
+          team={team}
+          canEdit={editable}
+          canDelete={can(session.role, "quotes", "full")}
+        />
       </div>
     </div>
   );

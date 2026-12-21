@@ -10,9 +10,7 @@ import {
   BoltIcon,
   CheckIcon,
   ClipboardIcon,
-  ClockIcon,
   GaugeIcon,
-  MailIcon,
   MapPinIcon,
   PhoneIcon,
   TagIcon,
@@ -178,90 +176,37 @@ export default function HomePage() {
       {/* Product spotlight */}
       <ShopSection />
 
-      {/* Contact strip */}
+      {/* Contact strip — full details live on the Contact Hub (/contact). */}
       <section className="shell section">
         <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950">
-          <div className="grid gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:p-12">
+          <div className="flex flex-col gap-6 p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
             <div>
-              <p className="eyebrow">Get in touch</p>
+              <p className="eyebrow">Contact us</p>
               <h2 className="section-title mt-3">Tell us what you need</h2>
-              <p className="lead mt-4 text-base">
-                Send a request with a short description and photos if you have them. We reply during
-                working hours with next steps.
+              <p className="lead mt-3 text-base">
+                Call, WhatsApp or book a visit. Every request gets a reference number and a reply
+                within 30 minutes during opening hours.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/book" className="btn btn-primary">
-                  Book a visit <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-                <a
-                  href={waLink("Hello EELS, I'd like help with some electrical work.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-wa"
-                >
-                  <WhatsAppIcon className="h-5 w-5" /> WhatsApp
-                </a>
-              </div>
+              <Link href="/contact" className="link-accent mt-4 text-sm">
+                All contact options, hours and emergency line <ArrowRightIcon className="h-4 w-4" />
+              </Link>
             </div>
-
-            <dl className="grid gap-6 text-sm sm:grid-cols-2">
-              <div className="flex gap-3">
-                <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
-                <div>
-                  <dt className="font-bold text-white">Call</dt>
-                  {site.phones.map((p) => (
-                    <dd key={p.tel}>
-                      <a href={`tel:${p.tel}`} className="text-mist-300 hover:text-accent-300">
-                        {p.label}
-                      </a>
-                    </dd>
-                  ))}
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <BoltIcon className="mt-0.5 h-5 w-5 shrink-0 text-forge-accent-400" />
-                <div>
-                  <dt className="font-bold text-white">Emergency line</dt>
-                  <dd>
-                    <a href={`tel:${site.emergencyPhone.tel}`} className="text-mist-300 hover:text-accent-300">
-                      {site.emergencyPhone.label}
-                    </a>
-                  </dd>
-                  <dd className="text-mist-500">Call to check availability</dd>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
-                <div>
-                  <dt className="font-bold text-white">Hours</dt>
-                  {site.hours.map((h) => (
-                    <dd key={h.day} className="text-mist-300">
-                      <span className="text-mist-500">{h.day}:</span> {h.time}
-                    </dd>
-                  ))}
-                </div>
-              </div>
-              {site.email && (
-                <div className="flex gap-3">
-                  <MailIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
-                  <div>
-                    <dt className="font-bold text-white">Email</dt>
-                    <dd>
-                      <a href={`mailto:${site.email}`} className="break-all text-mist-300 hover:text-accent-300">
-                        {site.email}
-                      </a>
-                    </dd>
-                  </div>
-                </div>
-              )}
-              <div className="flex gap-3 sm:col-span-2">
-                <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent-400" />
-                <div>
-                  <dt className="font-bold text-white">Service area</dt>
-                  <dd className="text-mist-300">{site.serviceArea}</dd>
-                </div>
-              </div>
-            </dl>
+            <div className="flex flex-wrap gap-3 lg:shrink-0">
+              <a href={`tel:${site.phones[0].tel}`} className="btn btn-secondary">
+                <PhoneIcon className="h-4 w-4 text-accent-400" /> Call
+              </a>
+              <a
+                href={waLink("Hello EELS, I'd like help with some electrical work.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-wa"
+              >
+                <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+              </a>
+              <Link href="/book" className="btn btn-primary">
+                Book a visit <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

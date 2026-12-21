@@ -1,49 +1,28 @@
 import { NextResponse } from "next/server";
-import { createSession, isAuthConfigured, verifyCredentials } from "@/lib/auth";
-import { clientIp, createRateLimiter, isSameOrigin } from "@/lib/security";
+import { isAuthConfigured } from "@/lib/auth";
+import { signInWithPassword } from "@/lib/staff/flow";
+import { fail, readJson, str } from "@/lib/staff/http";
+import { clientIp, createRateLimiter } from "@/lib/security";
 
 export const runtime = "nodejs";
 
-/* Brute-force guard: 10 login attempts per 15 minutes per IP. */
-const rateLimited = createRateLimiter(15 * 60_000, 10);
+/* Guessing guard per internet address, on top of the per-account lockout. */
+const rateLimited = createRateLimiter(15 * 60_000, 20);
 
 export async function POST(req: Request) {
-  if (!isSameOrigin(req)) {
-    return NextResponse.json({ ok: false, message: "Forbidden." }, { status: 403 });
-  }
-
+  const parsed = await readJson(req);
+  if (!parsed.ok) return parsed.res;
   if (rateLimited(clientIp(req))) {
-    return NextResponse.json(
-      { ok: false, message: "Too many login attempts. Please wait 15 minutes and try again." },
-      { status: 429 },
-    );
+    return fail("Too many sign-in attempts from this connection. Please wait 15 minutes.", 429);
   }
-
-  let body: { username?: unknown; password?: unknown };
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ ok: false, message: "Invalid request." }, { status: 400 });
+  if (!isAuthConfigured()) {
+    return fail("The team portal is not set up yet. AUTH_SECRET is missing.", 503);
   }
+  const email = str(parsed.body.email, 254) || str(parsed.body.username, 254);
+  const password = str(parsed.body.password, 200);
+  if (!email || !password) return fail("Enter your work email and password.", 422);
 
-  const username = typeof body.username === "string" ? body.username.trim().slice(0, 100) : "";
-  const password = typeof body.password === "string" ? body.password.slice(0, 200) : "";
-
-  if (!process.env.ADMIN_PASSWORD || !isAuthConfigured()) {
-    return NextResponse.json(
-      {
-        ok: false,
-        message:
-          "Admin login is not configured yet. Set ADMIN_PASSWORD and AUTH_SECRET in your environment.",
-      },
-      { status: 503 },
-    );
-  }
-
-  if (!username || !password || !verifyCredentials(username, password)) {
-    return NextResponse.json({ ok: false, message: "Incorrect username or password." }, { status: 401 });
-  }
-
-  await createSession(username);
-  return NextResponse.json({ ok: true });
+  const result = await signInWithPassword({ email, password, trust: parsed.body.trust === true });
+  if (!result.ok) return fail(result.message, result.status);
+  return NextResponse.json({ ok: true, next: result.next });
 }

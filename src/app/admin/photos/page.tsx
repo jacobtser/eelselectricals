@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Logo } from "@/components/Logo";
-import { LogoutButton } from "@/components/LogoutButton";
+import { AdminBar } from "@/components/admin/AdminBar";
 import { ProductPhotoManager, type PhotoRow } from "@/components/ProductPhotoManager";
-import { requireAdmin } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 import { isPersistent, listProductImages } from "@/lib/db";
 import { categories, products } from "@/lib/products";
 import { cloudinaryConfig } from "@/lib/uploads";
@@ -17,7 +15,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function AdminPhotosPage() {
-  const session = await requireAdmin();
+  const session = await requirePermission("products", "edit");
   const [images, persistent] = await Promise.all([listProductImages(), isPersistent()]);
   const bySlug = new Map(images.map((img) => [img.slug, img]));
   const aiEnabled = imageGenerationConfigured();
@@ -50,23 +48,9 @@ export default async function AdminPhotosPage() {
     warnings.push("GEMINI_API_KEY is not set, so AI photo generation is turned off. Uploads still work.");
   }
 
-  const nav = "rounded-lg border border-white/10 px-3.5 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50";
-
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <Logo />
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="hidden text-sm text-mist-400 sm:inline">
-            Signed in as <span className="text-mist-200">{session.user}</span>
-          </span>
-          <Link href="/admin" className={nav}>Service requests</Link>
-          <Link href="/admin/orders" className={nav}>Shop orders</Link>
-          <Link href="/admin/knowledge" className={nav}>Assistant knowledge</Link>
-          <Link href="/admin/readiness" className={nav}>Launch readiness</Link>
-          <LogoutButton />
-        </div>
-      </div>
+      <AdminBar session={session} current="/admin/photos" />
 
       <div className="mt-8">
         <h1 className="font-display text-2xl font-extrabold text-white sm:text-3xl">Product photos</h1>

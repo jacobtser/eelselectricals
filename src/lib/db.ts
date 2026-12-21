@@ -13,7 +13,7 @@ import type {
   SubmissionRecord,
   SubmissionStatus,
 } from "./types";
-import { makeRef } from "./types";
+import { contactRefPrefix, makeRef } from "./types";
 import type postgres from "postgres";
 
 /* -------------------------------------------------------------------------- */
@@ -31,7 +31,7 @@ declare global {
   var __pfProductImagesTableReady: boolean | undefined;
 }
 
-async function getSql(): Promise<Sql | null> {
+export async function getSql(): Promise<Sql | null> {
   const url = process.env.DATABASE_URL;
   if (!url) return null;
   if (globalThis.__pfSql) return globalThis.__pfSql;
@@ -77,6 +77,8 @@ async function ensureTable(sql: Sql) {
       updated_at timestamptz NOT NULL DEFAULT now()
     )
   `;
+  // Team portal: the staff member handling a request (technician "own jobs").
+  await sql`ALTER TABLE submissions ADD COLUMN IF NOT EXISTS assigned_to text`;
   globalThis.__pfTableReady = true;
 }
 
@@ -188,6 +190,7 @@ function rowToRecord(r: Record<string, unknown>): SubmissionRecord {
     referral: (r.referral as string) ?? null,
     status: (r.status as SubmissionStatus) ?? "new",
     source: (r.source as string) ?? null,
+    assignedTo: (r.assigned_to as string) ?? null,
     createdAt: new Date(r.created_at as string).toISOString(),
     updatedAt: new Date(r.updated_at as string).toISOString(),
   };
@@ -302,6 +305,7 @@ export async function isPersistent(): Promise<boolean> {
 
 export async function createSubmission(
   data: NewSubmission,
+  opts?: { contactRef?: boolean },
 ): Promise<SubmissionRecord> {
   const id = crypto.randomUUID();
   const ref = makeRef();
@@ -316,22 +320,42 @@ export async function createSubmission(
   };
 
   const sql = await getSql();
+
+  // Contact Hub requests get a readable daily reference: EELS-YYMMDD-001.
+  if (opts?.contactRef) {
+    const prefix = contactRefPrefix();
+    if (sql) {
+      await ensureTable(sql);
+      // Two requests in the same instant can pick the same number; the UNIQUE
+      // constraint on ref rejects the second, which then retries.
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const countRows = await sql`
+          SELECT count(*)::int AS n FROM submissions WHERE ref LIKE ${prefix + "%"}
+        `;
+        const n = Number((countRows[0] as { n?: number } | undefined)?.n ?? 0) + 1 + attempt;
+        record.ref = `${prefix}${String(n).padStart(3, "0")}`;
+        try {
+          await insertSubmission(sql, record);
+          return record;
+        } catch (err) {
+          if ((err as { code?: string }).code !== "23505") throw err;
+        }
+      }
+      record.ref = makeRef();
+      await insertSubmission(sql, record);
+      return record;
+    }
+    const rows = await readFileStore();
+    const n = rows.filter((r) => r.ref.startsWith(prefix)).length + 1;
+    record.ref = `${prefix}${String(n).padStart(3, "0")}`;
+    rows.unshift(record);
+    await writeFileStore(rows);
+    return record;
+  }
+
   if (sql) {
     await ensureTable(sql);
-    await sql`
-      INSERT INTO submissions (
-        id, ref, type, name, email, phone, service_category, service,
-        property_type, address, city, latitude, longitude, preferred_date, preferred_time,
-        urgency, budget, details, photos, referral, status, source, created_at, updated_at
-      ) VALUES (
-        ${record.id}, ${record.ref}, ${record.type}, ${record.name},
-        ${record.email}, ${record.phone}, ${record.serviceCategory},
-        ${record.service}, ${record.propertyType}, ${record.address},
-        ${record.city}, ${record.latitude}, ${record.longitude}, ${record.preferredDate}, ${record.preferredTime},
-        ${record.urgency}, ${record.budget}, ${record.details}, ${record.photos ? JSON.stringify(record.photos) : null}, ${record.referral},
-        ${record.status}, ${record.source}, ${record.createdAt}, ${record.updatedAt}
-      )
-    `;
+    await insertSubmission(sql, record);
     return record;
   }
 
@@ -339,6 +363,37 @@ export async function createSubmission(
   rows.unshift(record);
   await writeFileStore(rows);
   return record;
+}
+
+async function insertSubmission(sql: Sql, record: SubmissionRecord) {
+  await sql`
+    INSERT INTO submissions (
+      id, ref, type, name, email, phone, service_category, service,
+      property_type, address, city, latitude, longitude, preferred_date, preferred_time,
+      urgency, budget, details, photos, referral, status, source, created_at, updated_at
+    ) VALUES (
+      ${record.id}, ${record.ref}, ${record.type}, ${record.name},
+      ${record.email}, ${record.phone}, ${record.serviceCategory},
+      ${record.service}, ${record.propertyType}, ${record.address},
+      ${record.city}, ${record.latitude}, ${record.longitude}, ${record.preferredDate}, ${record.preferredTime},
+      ${record.urgency}, ${record.budget}, ${record.details}, ${record.photos ? JSON.stringify(record.photos) : null}, ${record.referral},
+      ${record.status}, ${record.source}, ${record.createdAt}, ${record.updatedAt}
+    )
+  `;
+}
+
+/** Looks up one request by its reference (case-insensitive). */
+export async function getSubmissionByRef(ref: string): Promise<SubmissionRecord | null> {
+  const clean = ref.trim().toUpperCase();
+  if (!clean) return null;
+  const sql = await getSql();
+  if (sql) {
+    await ensureTable(sql);
+    const rows = await sql`SELECT * FROM submissions WHERE upper(ref) = ${clean} LIMIT 1`;
+    return rows[0] ? rowToRecord(rows[0] as Record<string, unknown>) : null;
+  }
+  const rows = await readFileStore();
+  return rows.find((r) => r.ref.toUpperCase() === clean) ?? null;
 }
 
 export async function listSubmissions(opts?: {
@@ -421,6 +476,46 @@ export async function updateStatus(
   rows[idx] = { ...rows[idx], status, updatedAt: new Date().toISOString() };
   await writeFileStore(rows);
   return rows[idx];
+}
+
+/** Sets (or clears) the staff member handling a request. */
+export async function assignSubmission(
+  id: string,
+  staffId: string | null,
+): Promise<SubmissionRecord | null> {
+  const sql = await getSql();
+  if (sql) {
+    await ensureTable(sql);
+    const rows = await sql`
+      UPDATE submissions SET assigned_to = ${staffId}, updated_at = now()
+      WHERE id = ${id} RETURNING *
+    `;
+    return rows[0] ? rowToRecord(rows[0] as Record<string, unknown>) : null;
+  }
+  const rows = await readFileStore();
+  const idx = rows.findIndex((r) => r.id === id);
+  if (idx === -1) return null;
+  rows[idx] = { ...rows[idx], assignedTo: staffId, updatedAt: new Date().toISOString() };
+  await writeFileStore(rows);
+  return rows[idx];
+}
+
+/** Open requests handled by one staff member, oldest first (technician home). */
+export async function listAssignedSubmissions(staffId: string): Promise<SubmissionRecord[]> {
+  const sql = await getSql();
+  if (sql) {
+    await ensureTable(sql);
+    const rows = await sql`
+      SELECT * FROM submissions
+      WHERE assigned_to = ${staffId} AND status NOT IN ('completed', 'paid', 'cancelled')
+      ORDER BY created_at ASC LIMIT 100
+    `;
+    return rows.map((r) => rowToRecord(r as Record<string, unknown>));
+  }
+  const rows = await readFileStore();
+  return rows
+    .filter((r) => r.assignedTo === staffId && !["completed", "paid", "cancelled"].includes(r.status))
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
 export async function deleteSubmission(id: string): Promise<boolean> {

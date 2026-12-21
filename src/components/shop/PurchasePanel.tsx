@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CheckIcon, TruckIcon, WhatsAppIcon, ShieldIcon } from "@/components/Icons";
 import { QuantityStepper } from "./QuantityStepper";
 import { AddToCartButton, BuyNowButton } from "./CartButtons";
-import { formatGHS, productOrderMessage, type Product } from "@/lib/products";
+import { formatGHS, isPriced, productOrderMessage, type Product } from "@/lib/products";
 import { site, waLink } from "@/lib/site";
 
 export function PurchasePanel({
@@ -15,17 +15,18 @@ export function PurchasePanel({
   onlinePayments?: boolean;
 }) {
   const [qty, setQty] = useState(1);
-  const total = product.price !== null ? product.price * qty : null;
+  const priced = isPriced(product);
+  const total = priced ? (product.price ?? 0) * qty : null;
   const isSolar = product.category === "solar";
   const whatsappNumber = isSolar ? site.solarEv.whatsapp : site.whatsapp;
 
   return (
     <div className="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
       {/* Price */}
-      {product.price !== null ? (
+      {priced ? (
         <div className="flex items-baseline gap-3">
           <span className="font-display text-3xl font-extrabold text-white">
-            {formatGHS(product.price)}
+            {formatGHS(product.price ?? 0)}
           </span>
           <span className="text-sm text-mist-400">per {product.unit}</span>
         </div>
@@ -35,7 +36,7 @@ export function PurchasePanel({
             Request a quote / availability
           </p>
           <p className="mt-1 text-sm text-mist-300">
-            High-value equipment — price and supplier stock confirmed on request.
+            We confirm the price and supplier stock with you before you pay.
           </p>
         </div>
       )}
@@ -53,7 +54,7 @@ export function PurchasePanel({
         <span className="text-xs text-mist-500">Max 999 per order</span>
       </div>
 
-      {product.price !== null ? (
+      {priced ? (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <AddToCartButton product={product} qty={qty} />
           <BuyNowButton product={product} qty={qty} />

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { sessionWith } from "@/lib/auth";
 import { isSameOrigin } from "@/lib/security";
 import { deleteProductImage, setProductImage } from "@/lib/db";
 import { getProduct } from "@/lib/products";
@@ -14,7 +14,7 @@ async function guard(req: Request) {
   if (!isSameOrigin(req)) {
     return NextResponse.json({ ok: false, message: "Forbidden" }, { status: 403 });
   }
-  const session = await getSession();
+  const session = await sessionWith("products", "edit");
   if (!session) {
     return NextResponse.json({ ok: false, message: "Unauthorized" }, { status: 401 });
   }
