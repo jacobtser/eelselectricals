@@ -1,0 +1,87 @@
+import { NextResponse } from "next/server";
+import { alertOwner, audit, sessionWith } from "@/lib/auth";
+import { products } from "@/lib/products";
+import { listInventory, saveInventory, type InventoryPatch } from "@/lib/shop/inventory";
+import { fail, readJson, str } from "@/lib/staff/http";
+
+export const runtime = "nodejs";
+
+const bySku = new Map(products.map((p) => [p.sku, p]));
+
+function intOrNull(v: unknown, max = 1_000_000): number | null | undefined {
+  if (v === undefined) return undefined;
+  if (v === null || v === "") return null;
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 0 && n <= max ? n : undefined;
+}
+
+function priceOrNull(v: unknown): number | null | undefined {
+  if (v === undefined) return undefined;
+  if (v === null || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 && n < 10_000_000 ? Math.round(n * 100) / 100 : undefined;
+}
+
+/**
+ * Save stock, price or shop visibility for items (Shop Link, flow A and B).
+ * Body: { rows: [{ sku, onHand?, buffer?, lowLevel?, price?, published? }] }.
+ * Stock counts need stock edit rights; price and visibility need product edit rights.
+ */
+export async function POST(req: Request) {
+  const parsed = await readJson(req);
+  if (!parsed.ok) return parsed.res;
+  const stockSession = await sessionWith("stock", "edit");
+  const productSession = await sessionWith("products", "edit");
+  const session = stockSession ?? productSession;
+  if (!session) return fail("You don't have access to stock and prices.", 403);
+
+  const rows = Array.isArray(parsed.body.rows) ? parsed.body.rows.slice(0, 600) : [];
+  if (rows.length === 0) return fail("Nothing to save.", 400);
+  const current = await listInventory();
+  const errors: string[] = [];
+  let saved = 0;
+  const priceChanges: string[] = [];
+
+  for (const raw of rows as Record<string, unknown>[]) {
+    const sku = str(raw.sku, 80).trim();
+    const product = bySku.get(sku);
+    if (!product) {
+      errors.push(`${sku || "(blank)"}: no product with this SKU`);
+      continue;
+    }
+    const patch: InventoryPatch = {};
+    const onHand = intOrNull(raw.onHand);
+    const buffer = intOrNull(raw.buffer, 10_000);
+    const lowLevel = intOrNull(raw.lowLevel, 10_000);
+    const price = priceOrNull(raw.price);
+    if (raw.onHand !== undefined && onHand === undefined) errors.push(`${sku}: stock must be a whole number`);
+    if (raw.price !== undefined && price === undefined) errors.push(`${sku}: price must be more than 0`);
+    if (stockSession) {
+      if (onHand !== undefined) patch.onHand = onHand;
+      if (buffer !== undefined && buffer !== null) patch.buffer = buffer;
+      if (lowLevel !== undefined && lowLevel !== null) patch.lowLevel = lowLevel;
+    }
+    if (productSession) {
+      if (price !== undefined) patch.price = price;
+      if (typeof raw.published === "boolean") patch.published = raw.published;
+    }
+    if (Object.keys(patch).length === 0) continue;
+    const before = current.get(sku);
+    if (patch.price !== undefined && (before?.price ?? null) !== patch.price) {
+      priceChanges.push(`${sku}: ${before?.price ?? product.price ?? "on request"} → ${patch.price ?? "catalogue"}`);
+    }
+    await saveInventory(sku, patch, session.name);
+    saved++;
+  }
+
+  if (saved > 0) {
+    await audit({ id: session.id, name: session.name }, "Stock and prices changed", `${saved} item(s)`);
+  }
+  if (priceChanges.length > 0) {
+    // Blueprint: the owner hears about price changes straight away.
+    await alertOwner(
+      `EELS: ${session.name} changed ${priceChanges.length} price(s). ${priceChanges.slice(0, 5).join("; ")}${priceChanges.length > 5 ? " …" : ""}`,
+    ).catch(() => {});
+  }
+  return NextResponse.json({ ok: true, saved, errors });
+}

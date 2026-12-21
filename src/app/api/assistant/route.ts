@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { askAssistant, localFallbackReply } from "@/lib/assistant";
+import { askAssistant, guardrailReply, localFallbackReply } from "@/lib/assistant";
+import { alertOwner } from "@/lib/auth";
 import { recordKnowledgeGap } from "@/lib/db";
 import { loadKnowledge } from "@/lib/knowledge";
 import { assistantRequestSchema, firstError } from "@/lib/validation";
@@ -18,6 +19,17 @@ function rateLimited(ip: string): boolean {
   hits.set(ip, recent);
   if (hits.size > 5000) hits.clear();
   return recent.length > MAX_PER_WINDOW;
+}
+
+/* One owner alert per visitor per 15 minutes for emergency chats. */
+const alerted = new Map<string, number>();
+function emergencyAlerted(ip: string): boolean {
+  const now = Date.now();
+  const last = alerted.get(ip);
+  if (last && now - last < 15 * 60_000) return true;
+  alerted.set(ip, now);
+  if (alerted.size > 2000) alerted.clear();
+  return false;
 }
 
 export async function POST(req: Request) {
@@ -50,6 +62,16 @@ export async function POST(req: Request) {
       { ok: false, message: firstError(parsed.error.issues) },
       { status: 422 },
     );
+  }
+
+  // Emergencies and staff-access questions never reach the AI model.
+  const guard = guardrailReply(parsed.data.messages);
+  if (guard) {
+    if (guard.mode === "emergency" && !emergencyAlerted(ip)) {
+      const said = [...parsed.data.messages].reverse().find((m) => m.role === "user")?.content ?? "";
+      await alertOwner(`EELS website chat: possible electrical emergency. Customer wrote: "${said.slice(0, 300)}" (page ${parsed.data.page ?? "unknown"}). They were told to call 112 if needed and the emergency line.`).catch(() => {});
+    }
+    return NextResponse.json({ ok: true, reply: guard.reply, mode: guard.mode });
   }
 
   const knowledge = await loadKnowledge();

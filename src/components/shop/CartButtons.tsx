@@ -22,6 +22,22 @@ export function AddToCartButton({
   const { add } = useCart();
   const [added, setAdded] = useState(false);
 
+  if (product.stock === "out") {
+    return (
+      <button
+        type="button"
+        disabled
+        className={clsx(
+          "inline-flex cursor-not-allowed items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/10 bg-white/5 font-semibold text-mist-400",
+          compact ? "h-11 px-4 text-sm" : "px-5 py-3.5",
+          className,
+        )}
+      >
+        Out of stock
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"
@@ -63,6 +79,7 @@ export function BuyNowButton({
 }) {
   const { add } = useCart();
   const router = useRouter();
+  if (product.stock === "out") return null;
 
   return (
     <button

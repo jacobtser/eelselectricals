@@ -68,7 +68,28 @@ export type NewSubmission = Omit<
 
 /* --------------------------------- Orders --------------------------------- */
 
-export type OrderStatus = "pending" | "paid" | "failed";
+export type OrderStatus =
+  | "pending"
+  | "paid"
+  | "failed"
+  | "packing"
+  | "out_for_delivery"
+  | "ready_for_pickup"
+  | "delivered"
+  | "cancelled"
+  | "refunded";
+
+export const orderStatusLabels: Record<OrderStatus, string> = {
+  pending: "Awaiting payment",
+  paid: "Paid",
+  failed: "Payment failed",
+  packing: "Packing",
+  out_for_delivery: "Out for delivery",
+  ready_for_pickup: "Ready for pickup",
+  delivered: "Delivered",
+  cancelled: "Cancelled",
+  refunded: "Refunded",
+};
 
 export type OrderItem = {
   slug: string;

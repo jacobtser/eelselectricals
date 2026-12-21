@@ -63,6 +63,8 @@ type FormState = {
   propertyType: string;
   address: string;
   city: string;
+  gpsAddress: string;
+  landmark: string;
   latitude: number | null;
   longitude: number | null;
   preferredDate: string;
@@ -86,6 +88,22 @@ type Result = {
 const inputBase =
   "w-full rounded-xl border border-white/10 bg-ink-900/70 px-3.5 py-2.5 text-sm text-white placeholder:text-mist-500 transition-colors focus:border-volt-400/70 focus:bg-ink-900 focus:outline-none [&>option]:bg-ink-900 [&>option]:text-white";
 const labelBase = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-mist-400";
+
+/**
+ * Rough service-area check: more than about 70 km from central Accra, or a
+ * GhanaPost GPS code outside Greater Accra (codes there start with G).
+ */
+function outsideArea(form: { latitude: number | null; longitude: number | null; gpsAddress: string }): boolean {
+  if (form.latitude != null && form.longitude != null) {
+    const toRad = (d: number) => (d * Math.PI) / 180;
+    const dLat = toRad(form.latitude - 5.6037);
+    const dLng = toRad(form.longitude + 0.187);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(5.6037)) * Math.cos(toRad(form.latitude)) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.asin(Math.sqrt(a)) > 70;
+  }
+  const code = form.gpsAddress.trim().toUpperCase();
+  return /^[A-Z]{2}-?\d/.test(code) && !code.startsWith("G");
+}
 
 function todayISO() {
   const d = new Date();
@@ -120,6 +138,8 @@ export function BookingForm({
     propertyType: "",
     address: "",
     city: "",
+    gpsAddress: "",
+    landmark: "",
     latitude: null,
     longitude: null,
     preferredDate: "",
@@ -437,6 +457,31 @@ export function BookingForm({
           />
         </Field>
         
+        <Field label="GhanaPost GPS address (optional)" error={errors.gpsAddress} htmlFor="bf-ghpost">
+          <input
+            id="bf-ghpost"
+            className={inputBase}
+            placeholder="e.g. GA-123-4567"
+            autoCapitalize="characters"
+            value={form.gpsAddress}
+            onChange={(e) => set("gpsAddress", e.target.value)}
+          />
+        </Field>
+        <Field label="Nearest landmark (optional)" error={errors.landmark} htmlFor="bf-landmark">
+          <input
+            id="bf-landmark"
+            className={inputBase}
+            placeholder="e.g. opposite the Total filling station"
+            value={form.landmark}
+            onChange={(e) => set("landmark", e.target.value)}
+          />
+        </Field>
+        {outsideArea(form) && (
+          <p className="text-xs text-amber-300 sm:col-span-2">
+            This looks outside our usual area ({site.serviceArea}). You can still send it; we&apos;ll confirm whether we can come and any travel cost.
+          </p>
+        )}
+
         <Field label="Location (Accra/Tema GPS)" error={errors.latitude || errors.longitude} htmlFor="bf-gps" className="sm:col-span-2">
           <div className="flex gap-2 flex-wrap items-center">
             <button

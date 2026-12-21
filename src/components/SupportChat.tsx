@@ -7,11 +7,12 @@ import {
   ArrowRightIcon,
   CloseIcon,
   SparkIcon,
+  PhoneIcon,
   WhatsAppIcon,
 } from "@/components/Icons";
 import { site, waLink } from "@/lib/site";
 
-type Message = { role: "user" | "assistant"; content: string };
+type Message = { role: "user" | "assistant"; content: string; mode?: "emergency" | "refusal" };
 
 const INITIAL_MESSAGE: Message = {
   role: "assistant",
@@ -100,6 +101,7 @@ export function SupportChat() {
         ok?: boolean;
         reply?: string;
         message?: string;
+        mode?: "emergency" | "refusal";
       } | null;
 
       if (!res.ok || !data?.ok || typeof data.reply !== "string") {
@@ -112,7 +114,7 @@ export function SupportChat() {
 
       setMessages((current) => [
         ...current,
-        { role: "assistant", content: cleanReply(data.reply as string) },
+        { role: "assistant", content: cleanReply(data.reply as string), mode: data.mode },
       ]);
     } catch {
       setError("Network error. Please try again or message us on WhatsApp.");
@@ -209,6 +211,17 @@ export function SupportChat() {
                 >
                   {message.content}
                 </div>
+
+                {message.mode === "emergency" && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <a href="tel:112" className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-3 py-1.5 text-[12px] font-bold text-white">
+                      <PhoneIcon className="h-3.5 w-3.5" /> Call 112
+                    </a>
+                    <a href={`tel:${site.emergencyPhone.tel}`} className="inline-flex items-center gap-1.5 rounded-full bg-volt-400 px-3 py-1.5 text-[12px] font-bold text-ink-950">
+                      <PhoneIcon className="h-3.5 w-3.5" /> Call EELS emergency
+                    </a>
+                  </div>
+                )}
 
                 {message.role === "assistant" && index > 0 && (
                   <div className="mt-1 flex min-h-[18px] flex-wrap items-center gap-2 pl-1 text-[10px] text-mist-500">

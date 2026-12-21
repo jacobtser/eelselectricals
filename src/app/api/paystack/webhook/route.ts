@@ -1,3 +1,4 @@
+import { alertOwner } from "@/lib/auth";
 import { after, NextResponse } from "next/server";
 import { getOrderByReference, markOrderFailed, markOrderPaid } from "@/lib/db";
 import { notifyOrderPaid } from "@/lib/notify";
@@ -72,6 +73,10 @@ export async function POST(req: Request) {
 
     if (Number(tx.amount) !== order.amount || String(tx.currency).toUpperCase() !== order.currency) {
       console.warn(`[paystack webhook] amount/currency mismatch for ${reference}`);
+      // Shop Link flow D: a payment that doesn't match the order is held for a person to check.
+      await alertOwner(
+        `EELS: payment for order ${reference} doesn't match. Paid ${tx.amount} ${tx.currency}, order is ${order.amount} ${order.currency} (in pesewas). The order was NOT marked paid. Check it in Paystack.`,
+      ).catch(() => {});
       return NextResponse.json({ received: true });
     }
 

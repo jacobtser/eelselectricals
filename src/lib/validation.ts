@@ -43,6 +43,14 @@ export const submissionSchema = z
     propertyType: z.string().trim().max(60).optional().or(z.literal("")),
     address: z.string().trim().max(160).optional().or(z.literal("")),
     city: z.string().trim().max(80).optional().or(z.literal("")),
+    /** GhanaPost GPS digital address, e.g. GA-123-4567 */
+    gpsAddress: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^([A-Z]{2}-?\d{3,4}-?\d{3,4})?$/, "Enter a GhanaPost GPS address like GA-123-4567.")
+      .optional(),
+    landmark: z.string().trim().max(100).optional().or(z.literal("")),
     latitude: z.number().min(-90).max(90).nullable().optional(),
     longitude: z.number().min(-180).max(180).nullable().optional(),
     preferredDate: z.string().trim().max(30).optional().or(z.literal("")),

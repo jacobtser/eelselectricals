@@ -608,10 +608,11 @@ export async function markOrderPaid(
           paystack_reference = ${paystackReference},
           paid_at = now(),
           updated_at = now()
-      WHERE reference = ${reference} AND status <> 'paid'
+      WHERE reference = ${reference} AND status IN ('pending', 'failed')
       RETURNING *
     `;
     if (updated[0]) {
+      await afterPaid(reference);
       return {
         order: rowToOrder(updated[0] as Record<string, unknown>),
         changed: true,
@@ -631,7 +632,7 @@ export async function markOrderPaid(
   const rows = await readOrderStore();
   const idx = rows.findIndex((r) => r.reference === reference);
   if (idx === -1) return { order: null, changed: false };
-  if (rows[idx].status === "paid") {
+  if (rows[idx].status !== "pending" && rows[idx].status !== "failed") {
     return { order: rows[idx], changed: false };
   }
   rows[idx] = {
@@ -642,7 +643,27 @@ export async function markOrderPaid(
     updatedAt: new Date().toISOString(),
   };
   await writeOrderStore(rows);
+  await afterPaid(reference);
   return { order: rows[idx], changed: true };
+}
+
+/** Shop Link: once paid, held stock leaves the shelf for good. */
+async function afterPaid(reference: string) {
+  try {
+    const { commitOrderStock } = await import("./shop/inventory");
+    await commitOrderStock(reference);
+  } catch (err) {
+    console.error("[orders] could not update stock for paid order", reference, err);
+  }
+}
+
+async function afterFailed(reference: string) {
+  try {
+    const { releaseOrderStock } = await import("./shop/inventory");
+    await releaseOrderStock(reference);
+  } catch (err) {
+    console.error("[orders] could not release stock for order", reference, err);
+  }
 }
 
 export async function markOrderFailed(reference: string): Promise<void> {
@@ -654,6 +675,7 @@ export async function markOrderFailed(reference: string): Promise<void> {
       SET status = 'failed', updated_at = now()
       WHERE reference = ${reference} AND status = 'pending'
     `;
+    await afterFailed(reference);
     return;
   }
   const rows = await readOrderStore();
@@ -665,6 +687,35 @@ export async function markOrderFailed(reference: string): Promise<void> {
     updatedAt: new Date().toISOString(),
   };
   await writeOrderStore(rows);
+  await afterFailed(reference);
+}
+
+/**
+ * Order steps after payment (Shop Link, flows C and F). Staff move a paid order
+ * through packing and delivery; "cancelled" is allowed before payment or before
+ * it leaves the shop. Refunds themselves are made in the Paystack dashboard.
+ */
+export const orderSteps = ["packing", "out_for_delivery", "ready_for_pickup", "delivered", "cancelled", "refunded"] as const;
+export type OrderStep = (typeof orderSteps)[number];
+
+export async function setOrderStep(reference: string, step: OrderStep): Promise<OrderRecord | null> {
+  const sql = await getSql();
+  if (sql) {
+    await ensureOrdersTable(sql);
+    const rows = await sql`
+      UPDATE orders SET status = ${step}, updated_at = now()
+      WHERE reference = ${reference} RETURNING *
+    `;
+    if (step === "cancelled") await afterFailed(reference);
+    return rows[0] ? rowToOrder(rows[0] as Record<string, unknown>) : null;
+  }
+  const rows = await readOrderStore();
+  const idx = rows.findIndex((r) => r.reference === reference);
+  if (idx === -1) return null;
+  rows[idx] = { ...rows[idx], status: step, updatedAt: new Date().toISOString() } as OrderRecord;
+  await writeOrderStore(rows);
+  if (step === "cancelled") await afterFailed(reference);
+  return rows[idx];
 }
 
 export async function listOrders(opts?: { limit?: number }): Promise<OrderRecord[]> {
