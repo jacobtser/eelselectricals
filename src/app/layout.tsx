@@ -89,10 +89,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      translate="no"
       suppressHydrationWarning
       className={`${inter.variable} ${sora.variable}`}
     >
       <head>
+        {/* The site is written in English for Ghana. Stop Google Translate from
+            auto-translating it, which changed product names, sizes and words. */}
+        <meta name="google" content="notranslate" />
         {/* Apply the saved/system colour theme before the first paint. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
         {/* Catch the browser's install prompt before React loads, so the

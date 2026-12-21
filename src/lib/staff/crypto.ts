@@ -91,7 +91,12 @@ export function sha256(value: string): string {
 /* ---------------------- Secret encryption (TOTP keys) --------------------- */
 
 function encKey(): Buffer {
-  const secret = process.env.AUTH_SECRET?.trim() || "eels-dev-secret-change-me-in-production-0123456789";
+  const raw = process.env.AUTH_SECRET?.trim();
+  if (!raw && process.env.NODE_ENV === "production") {
+    // Never encrypt authenticator keys with a known default on the live site.
+    throw new Error("AUTH_SECRET is not set");
+  }
+  const secret = raw || "eels-dev-secret-change-me-in-production-0123456789";
   return crypto.createHash("sha256").update(`eels-staff-enc:${secret}`).digest();
 }
 
