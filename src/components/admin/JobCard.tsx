@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import clsx from "clsx";
 import type { SubmissionRecord } from "@/lib/types";
 import { MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
@@ -54,6 +55,9 @@ export function JobCard({ job, next }: { job: SubmissionRecord; next: boolean })
         </span>
       </div>
       <p className="mt-3 line-clamp-3 text-sm text-mist-300">{job.details}</p>
+      <Link href={`/admin/jobs/${job.id}`} className="link-accent mt-2 inline-flex text-sm">
+        Open job file: photos, tests, handover
+      </Link>
       <div className="mt-4 grid grid-cols-3 gap-2">
         {mapHref ? (
           <a href={mapHref} target="_blank" rel="noopener noreferrer" className={clsx(big, "border border-white/15 text-white")}>

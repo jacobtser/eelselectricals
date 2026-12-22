@@ -60,7 +60,7 @@ export function Footer() {
             Services
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {serviceGroups.map((g) => (
+            {serviceGroups.filter((g) => g.tier === "core").map((g) => (
               <li key={g.id}>
                 <Link
                   href={`/services/${g.id}`}
@@ -70,6 +70,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/services/care-plans" className="text-mist-400 transition-colors hover:text-accent-300">
+                Care plans
+              </Link>
+            </li>
           </ul>
         </nav>
 

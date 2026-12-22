@@ -79,6 +79,8 @@ async function ensureTable(sql: Sql) {
   `;
   // Team portal: the staff member handling a request (technician "own jobs").
   await sql`ALTER TABLE submissions ADD COLUMN IF NOT EXISTS assigned_to text`;
+  // Services blueprint: voice note from the three-step booking flow.
+  await sql`ALTER TABLE submissions ADD COLUMN IF NOT EXISTS voice_note text`;
   globalThis.__pfTableReady = true;
 }
 
@@ -191,6 +193,7 @@ function rowToRecord(r: Record<string, unknown>): SubmissionRecord {
     status: (r.status as SubmissionStatus) ?? "new",
     source: (r.source as string) ?? null,
     assignedTo: (r.assigned_to as string) ?? null,
+    voiceNote: (r.voice_note as string) ?? (r.voiceNote as string) ?? null,
     createdAt: new Date(r.created_at as string).toISOString(),
     updatedAt: new Date(r.updated_at as string).toISOString(),
   };
@@ -370,14 +373,14 @@ async function insertSubmission(sql: Sql, record: SubmissionRecord) {
     INSERT INTO submissions (
       id, ref, type, name, email, phone, service_category, service,
       property_type, address, city, latitude, longitude, preferred_date, preferred_time,
-      urgency, budget, details, photos, referral, status, source, created_at, updated_at
+      urgency, budget, details, photos, referral, status, source, created_at, updated_at, voice_note
     ) VALUES (
       ${record.id}, ${record.ref}, ${record.type}, ${record.name},
       ${record.email}, ${record.phone}, ${record.serviceCategory},
       ${record.service}, ${record.propertyType}, ${record.address},
       ${record.city}, ${record.latitude}, ${record.longitude}, ${record.preferredDate}, ${record.preferredTime},
       ${record.urgency}, ${record.budget}, ${record.details}, ${record.photos ? JSON.stringify(record.photos) : null}, ${record.referral},
-      ${record.status}, ${record.source}, ${record.createdAt}, ${record.updatedAt}
+      ${record.status}, ${record.source}, ${record.createdAt}, ${record.updatedAt}, ${record.voiceNote ?? null}
     )
   `;
 }

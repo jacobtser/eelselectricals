@@ -15,6 +15,8 @@ type Result = {
   solar: boolean;
   /** shop orders show their own steps */
   steps?: string[];
+  /** Private link to the live job tracker (service requests only). */
+  jobUrl?: string | null;
 };
 
 const inputBase =
@@ -136,6 +138,11 @@ export function TrackForm({ initialRef = "", compact }: { initialRef?: string; c
               })}
             </ol>
           )}
+          {result.jobUrl && (
+            <a href={result.jobUrl} className="btn btn-primary btn-sm mt-4">
+              Open live job tracker: photos, quote, test results
+            </a>
+          )}
           <a
             href={waLink(
               `Hello ${site.shortName}, I'm asking about ${result.ref}.`,
@@ -143,7 +150,7 @@ export function TrackForm({ initialRef = "", compact }: { initialRef?: string; c
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-accent mt-4 text-sm"
+            className="link-accent mt-4 flex text-sm"
           >
             <WhatsAppIcon className="h-4 w-4" /> Ask about this request on WhatsApp
           </a>

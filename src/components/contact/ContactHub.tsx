@@ -165,7 +165,7 @@ function BookPanel() {
       </p>
       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
         {serviceGroups
-          .filter((g) => g.id !== "emergency")
+          .filter((g) => g.tier === "core" && g.id !== "emergency")
           .map((g) => (
             <li key={g.id}>
               <Link

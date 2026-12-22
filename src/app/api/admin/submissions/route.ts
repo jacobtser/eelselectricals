@@ -14,6 +14,7 @@ import { submissionStatuses, type SubmissionStatus } from "@/lib/types";
 import { normalizeGhanaPhone } from "@/lib/contact";
 import { getStaff } from "@/lib/staff/store";
 import { can, type Level } from "@/lib/staff/roles";
+import { syncFromStatus, updateJob } from "@/lib/jobs";
 
 export const runtime = "nodejs";
 
@@ -83,6 +84,9 @@ export async function PATCH(req: Request) {
   if (!updated) {
     return NextResponse.json({ ok: false, message: "Not found" }, { status: 404 });
   }
+  await updateJob(current, (job) => syncFromStatus(job, current.status, updated.status)).catch((err) =>
+    console.error("[submissions] job file sync failed", err),
+  );
   await audit(session, "Request status changed", `${current.ref}: ${current.status} → ${updated.status}`);
   return NextResponse.json({ ok: true, row: updated });
 }

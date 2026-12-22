@@ -135,7 +135,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* Services — six image-led cards */}
+      {/* Services: the ten core service lines */}
       <section className="shell section">
         <SectionHeading
           align="center"
@@ -144,8 +144,8 @@ export default function HomePage() {
           lede="From a single faulty socket to a full solar backup system — choose a service to see what's included and what we need to quote."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {serviceGroups.map((g, i) => (
-            <Reveal key={g.id} delay={i * 60} className="h-full">
+          {serviceGroups.filter((g) => g.tier === "core").map((g, i) => (
+            <Reveal key={g.id} delay={(i % 3) * 60} className="h-full">
               <ServiceCard group={g} />
             </Reveal>
           ))}

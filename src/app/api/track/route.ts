@@ -4,6 +4,7 @@ import { getOrderByReference, getSubmissionByRef } from "@/lib/db";
 import { orderStatusLabels } from "@/lib/types";
 import { phoneKey, stageForStatus } from "@/lib/contact";
 import { clientIp, createRateLimiter, isSameOrigin } from "@/lib/security";
+import { jobTrackerPath } from "@/lib/jobs";
 
 export const runtime = "nodejs";
 
@@ -87,6 +88,8 @@ export async function POST(req: Request) {
         note: stage.note ?? null,
         updatedAt: record.updatedAt,
         solar: record.serviceCategory === "solar-backup",
+        // Service requests (not plain questions) open the live job tracker.
+        jobUrl: record.type === "contact" ? null : jobTrackerPath(record.ref),
       },
     },
     { headers: { "Cache-Control": "no-store" } },

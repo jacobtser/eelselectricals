@@ -240,6 +240,69 @@ export const TruckIcon = (p: IconProps) => (
   </Base>
 );
 
+export const CpuIcon = (p: IconProps) => (
+  <Base {...p}>
+    <rect x="6" y="6" width="12" height="12" rx="1.5" />
+    <path d="M9.5 9.5h5v5h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5" />
+  </Base>
+);
+
+export const PlugIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5" />
+  </Base>
+);
+
+export const RulerIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="m3 16.5 13.5-13.5 4.5 4.5L7.5 21 3 16.5Z" />
+    <path d="m7 12.5 2 2M10 9.5l2 2M13 6.5l2 2" />
+  </Base>
+);
+
+export const HardHatIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M3 18h18M4.5 18v-2a7.5 7.5 0 0 1 15 0v2" />
+    <path d="M10 8.7V5h4v3.7" />
+  </Base>
+);
+
+export const ChartIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M3 3v18h18" />
+    <path d="m7 15 4-4 3 3 6-7" />
+  </Base>
+);
+
+export const CloudBoltIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M7 16a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a3.5 3.5 0 0 1 0 7" />
+    <path d="m13 12-3 5h4l-3 5" />
+  </Base>
+);
+
+export const CarIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z" />
+    <circle cx="7.5" cy="13" r=".8" />
+    <circle cx="16.5" cy="13" r=".8" />
+  </Base>
+);
+
+export const CameraIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M3 8h3l2-3h8l2 3h3v12H3z" />
+    <circle cx="12" cy="13.5" r="3.5" />
+  </Base>
+);
+
+export const MicIcon = (p: IconProps) => (
+  <Base {...p}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+  </Base>
+);
+
 export const iconByName = {
   home: HomeIcon,
   building: BuildingIcon,
@@ -247,4 +310,12 @@ export const iconByName = {
   gauge: GaugeIcon,
   bolt: BoltIcon,
   briefcase: BriefcaseIcon,
+  cpu: CpuIcon,
+  plug: PlugIcon,
+  ruler: RulerIcon,
+  hardhat: HardHatIcon,
+  chart: ChartIcon,
+  cloudbolt: CloudBoltIcon,
+  car: CarIcon,
+  camera: CameraIcon,
 } as const;

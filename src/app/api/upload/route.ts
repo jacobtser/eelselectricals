@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isUploadSuccess, savePhoto, type UploadOutcome } from "@/lib/uploads";
+import { isUploadSuccess, savePhoto, saveVoiceNote, type UploadOutcome } from "@/lib/uploads";
 import { MAX_PHOTOS } from "@/lib/upload-limits";
 
 export const runtime = "nodejs";
@@ -40,6 +40,15 @@ export async function POST(req: Request) {
   }
 
   const files = form.getAll("file").filter((v): v is File => v instanceof File);
+
+  // One voice note from the booking flow.
+  if (form.get("kind") === "voice") {
+    const file = files[0];
+    if (!file) return NextResponse.json({ ok: false, message: "No recording was received." }, { status: 400 });
+    const outcome = await saveVoiceNote(file);
+    if (!outcome.ok) return NextResponse.json({ ok: false, message: outcome.message }, { status: 422 });
+    return NextResponse.json({ ok: true, files: [{ url: outcome.url, name: outcome.name }], failures: [] });
+  }
   if (files.length === 0) {
     return NextResponse.json({ ok: false, message: "No photos were received." }, { status: 400 });
   }

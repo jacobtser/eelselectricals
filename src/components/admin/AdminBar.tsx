@@ -13,6 +13,7 @@ const has = (module: Module, level: Level) => (role: Role) => can(role, module, 
 /** Every staff screen, shown only to the roles that can use it. */
 const items: Item[] = [
   { href: "/admin", label: "Requests", show: has("quotes", "view") },
+  { href: "/admin/dispatch", label: "Dispatch", show: has("quotes", "edit") },
   { href: "/admin/jobs", label: "My jobs", show: (r) => r === "technician" },
   { href: "/admin/deliveries", label: "Deliveries", show: (r) => r === "rider" },
   { href: "/admin/stock", label: "Stock and prices", show: (r) => can(r, "stock", "edit") || can(r, "products", "edit") },

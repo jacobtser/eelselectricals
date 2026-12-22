@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/services",
     ...serviceGroups.map((g) => `/services/${g.id}`),
+    "/services/care-plans",
     "/shop",
     "/about",
     "/contact",

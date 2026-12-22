@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import clsx from "clsx";
 import type { SubmissionRecord, SubmissionStatus } from "@/lib/types";
 import { submissionStatusLabels, submissionStatuses } from "@/lib/types";
@@ -158,6 +159,11 @@ export function SubmissionsTable({
                 <div>
                   <div className="font-mono text-sm text-mist-200">{r.ref}</div>
                   {r.status === "new" && <ResponseTimer createdAt={r.createdAt} />}
+                  {r.type !== "contact" && (
+                    <Link href={`/admin/jobs/${r.id}`} className="text-xs text-accent-300 hover:underline">
+                      Job file
+                    </Link>
+                  )}
                 </div>
 
                 <div className="min-w-0 text-sm text-mist-300">
@@ -294,6 +300,12 @@ export function SubmissionsTable({
                               </a>
                             ))}
                           </div>
+                        </div>
+                      )}
+                      {r.voiceNote && (
+                        <div className="mt-3">
+                          <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-mist-400">Voice note</div>
+                          <audio controls src={r.voiceNote} className="w-full max-w-sm" />
                         </div>
                       )}
                     </div>

@@ -37,15 +37,15 @@ export function Header() {
         <div className="shell flex items-center justify-between gap-4 py-1.5 text-xs text-mist-400">
           <a
             href={`tel:${site.emergencyPhone.tel}`}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-accent-300"
+            className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-accent-300"
           >
-            <BoltIcon className="h-3.5 w-3.5 text-forge-accent-400" />
+            <BoltIcon className="h-3.5 w-3.5 shrink-0 text-forge-accent-400" />
             <span className="text-mist-200">{site.emergency}</span>
             <span className="font-semibold text-mist-100">{site.emergencyPhone.label}</span>
-            <span className="hidden text-mist-500 lg:inline">·</span>
-            <span className="hidden lg:inline">{site.serviceArea}</span>
+            <span className="hidden text-mist-500 xl:inline">·</span>
+            <span className="hidden min-w-0 truncate xl:inline">{site.serviceArea}</span>
           </a>
-          <span className="flex items-center gap-4 whitespace-nowrap">
+          <span className="flex shrink-0 items-center gap-4 whitespace-nowrap">
             {site.phones.map((p) => (
               <a
                 key={p.tel}

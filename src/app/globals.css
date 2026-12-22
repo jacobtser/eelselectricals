@@ -602,3 +602,21 @@ html[data-theme="light"] {
     transform: none;
   }
 }
+
+/* Handover pack: print only the document (Services blueprint step 5). */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 0 auto 0;
+    margin: 0;
+    box-shadow: none;
+    border: 0;
+  }
+}
