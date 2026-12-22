@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
+import { InstallAppButton } from "@/components/AppInstall";
 import { CheckIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
 
@@ -57,6 +58,10 @@ export function AuthScreen({
           {subtitle && <p className="mt-2 text-mist-400">{subtitle}</p>}
           <div className="mt-8">{children}</div>
           <div className="mt-10 space-y-2 border-t border-white/10 pt-6 text-sm text-mist-500">
+            <InstallAppButton
+              className="inline-flex items-center font-semibold text-accent-300 hover:underline"
+              label="Install the EELS Team app"
+            />
             {footer}
             <p>
               Activity on this portal is logged. Help:{" "}

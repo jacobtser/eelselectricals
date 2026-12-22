@@ -64,6 +64,12 @@ export default function manifest(): MetadataRoute.Manifest {
         url: "/cart?source=app",
         icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }],
       },
+      {
+        name: "Team portal",
+        short_name: "Team",
+        url: "/admin/login?source=app",
+        icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }],
+      },
     ],
   };
 }

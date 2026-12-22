@@ -12,7 +12,7 @@
  *
  * Bump VERSION when this file's caching logic changes.
  */
-const VERSION = "v2";
+const VERSION = "v3";
 const PAGES = `pf-pages-${VERSION}`;
 const STATIC = `pf-static-${VERSION}`;
 const ASSETS = `pf-assets-${VERSION}`;
@@ -107,7 +107,27 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return;
+  if (url.pathname.startsWith("/api/")) return;
+
+  // The staff portal is always live and never cached (privacy), but its app
+  // should still show the friendly offline page instead of a browser error.
+  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
+    if (request.mode === "navigate") {
+      event.respondWith(
+        fetch(request).catch(async () => {
+          const cached = await caches.match(OFFLINE_URL);
+          return (
+            cached ||
+            new Response("You are offline.", {
+              status: 503,
+              headers: { "Content-Type": "text/plain" },
+            })
+          );
+        }),
+      );
+    }
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(handleNavigation(event));

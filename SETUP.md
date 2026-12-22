@@ -109,6 +109,11 @@ default `admin`, and `ADMIN_PASSWORD`) sign in directly as the Owner at
 first use the portal creates the Owner account for it (using
 `<username>@admin.local` internally when the username is not an email).
 
+**Staff app.** Open `/admin/login` and tap **Install the EELS Team app** (Chrome,
+Edge, Samsung or Safari) to install the staff portal as its own app. It opens
+straight on the team login, and admin and staff can sign in from there. Staff
+who are already signed in also see a **Get the app** button in the portal bar.
+
 **Staff accounts.** Everyone else can still have their own account, role and
 second step (an authenticator app such as Google Authenticator), and every
 action is recorded in `/admin/activity`. Invite team members from

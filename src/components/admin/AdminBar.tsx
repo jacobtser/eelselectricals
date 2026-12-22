@@ -1,6 +1,7 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { Logo } from "@/components/Logo";
+import { InstallAppButton } from "@/components/AppInstall";
 import { LogoutButton } from "@/components/LogoutButton";
 import type { AdminSession } from "@/lib/auth";
 import { can, roleLabels, type Level, type Module, type Role } from "@/lib/staff/roles";
@@ -39,6 +40,10 @@ export function AdminBar({ session, current }: { session: AdminSession; current:
             <span className="block text-mist-200">{session.name}</span>
             <span className="text-xs">{roleLabels[session.role]}</span>
           </span>
+          <InstallAppButton
+            className="rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-mist-100 transition-colors hover:border-volt-400/50"
+            label="Get the app"
+          />
           <LogoutButton />
         </div>
       </div>

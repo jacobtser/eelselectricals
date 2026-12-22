@@ -208,7 +208,9 @@ export function AppInstall() {
 
   const installed = state === "installed";
   const platform: Platform | null = state === "installed" ? null : state;
-  const quiet = QUIET_PATHS.some((p) => pathname?.startsWith(p));
+  const staffApp = pathname === "/admin" || Boolean(pathname?.startsWith("/admin/"));
+  // No popup over working screens, but the staff login page may offer the app.
+  const quiet = QUIET_PATHS.some((p) => pathname?.startsWith(p)) && pathname !== "/admin/login";
 
   // Footer "Install the app" button.
   useEffect(() => {
@@ -292,15 +294,18 @@ export function AppInstall() {
           <img src="/icons/icon-192.png" alt="" width={48} height={48} className="h-12 w-12 rounded-xl" />
           <div>
             <h2 id="pf-install-title" className="text-base font-bold text-white">
-              Get the EELS app
+              {staffApp ? "Get the EELS Team app" : "Get the EELS app"}
             </h2>
-            <p className="text-xs text-mist-400">Free · no app store · always up to date</p>
+            <p className="text-xs text-mist-400">
+              {staffApp ? "Staff portal · free · no app store · always up to date" : "Free · no app store · always up to date"}
+            </p>
           </div>
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-mist-300">
-          Shop materials, book a visit and reach us on WhatsApp in one tap, straight from your home
-          screen or desktop.
+          {staffApp
+            ? "Open the team portal straight from your home screen or desktop. Sign in with your own staff account, or the admin username and password."
+            : "Shop materials, book a visit and reach us on WhatsApp in one tap, straight from your home screen or desktop."}
         </p>
 
         <InstallSteps platform={platform} onInstall={install} onClose={dismiss} />
@@ -359,7 +364,7 @@ function InstallSteps({
           Scroll and tap <strong>Add to Home Screen</strong>.
         </li>
         <li>
-          Tap <strong>Add</strong>. The EELS icon appears on your home screen.
+          Tap <strong>Add</strong>. The app icon appears on your home screen.
         </li>
       </Steps>
     );
@@ -414,12 +419,18 @@ function InstallSteps({
 }
 
 /** Footer link that opens the install popup; hidden inside the installed app. */
-export function InstallAppButton({ className }: { className?: string }) {
+export function InstallAppButton({
+  className,
+  label = "Install the app",
+}: {
+  className?: string;
+  label?: string;
+}) {
   const state = useInstallState();
   if (state === null || state === "installed") return null;
   return (
     <button type="button" onClick={openInstallPopup} className={className}>
-      Install the app
+      {label}
     </button>
   );
 }
