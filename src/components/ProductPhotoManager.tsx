@@ -329,7 +329,7 @@ function PhotoCard({
             onClick={() => fileRef.current?.click()}
             className="btn btn-sm btn-secondary flex-1 disabled:opacity-50"
           >
-            {busy === "upload" ? "Uploading…" : "Upload photo"}
+            {busy === "upload" ? "Uploading…" : row.url ? "Replace photo" : "Upload photo"}
           </button>
           {aiEnabled && (
             <button
