@@ -12,6 +12,7 @@ import {
 import {
   addDevice,
   countStaff,
+  createStaff,
   findDevice,
   getStaff,
   getStaffByEmail,
@@ -21,6 +22,7 @@ import {
 import {
   decrypt,
   encrypt,
+  hashPassword,
   newBackupCodes,
   newTotpSecret,
   normalizeBackupCode,
@@ -71,6 +73,50 @@ async function recordFailure(user: StaffUser, what: string): Promise<boolean> {
 
 /* ------------------------------ Step 1: password -------------------------- */
 
+function adminEnv() {
+  const username = (process.env.ADMIN_USERNAME || "admin").trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  return { username, password };
+}
+
+/**
+ * The ADMIN_USERNAME / ADMIN_PASSWORD from the hosting settings form a permanent
+ * Owner login. A matching staff row is created on first use so the rest of the
+ * portal has a real account id, role and activity log entry. No email or
+ * authenticator setup is needed for this admin login.
+ */
+async function ensureEnvOwner(username: string, password: string): Promise<StaffUser> {
+  const email = username.includes("@") ? username : `${username}@admin.local`;
+  let user = await getStaffByEmail(email);
+  if (!user) {
+    user = await createStaff({
+      name: username,
+      email,
+      phone: "",
+      role: "owner",
+      status: "active",
+      passwordHash: await hashPassword(password),
+      createdBy: null,
+    });
+    await updateStaff(user.id, {
+      rulesAcceptedAt: new Date().toISOString(),
+      lastActiveAt: new Date().toISOString(),
+    });
+    await audit({ id: user.id, name: user.name }, "Owner account created", "Admin username and password");
+    return (await getStaff(user.id))!;
+  }
+  if (user.role !== "owner" || user.status !== "active") {
+    const updated = await updateStaff(user.id, {
+      role: "owner",
+      status: "active",
+      failedCount: 0,
+      lockedUntil: null,
+    });
+    return updated ?? user;
+  }
+  return user;
+}
+
 export async function signInWithPassword(input: {
   email: string;
   password: string;
@@ -78,6 +124,20 @@ export async function signInWithPassword(input: {
 }): Promise<SignInResult> {
   const email = input.email.trim().toLowerCase();
   const info = await requestInfo();
+
+  // Admin username and password from the hosting settings sign in directly as
+  // the Owner, without asking for an email or setting up a new account.
+  const admin = adminEnv();
+  if (admin.password && email === admin.username) {
+    const a = crypto.createHash("sha256").update(`${email}:${input.password}`).digest();
+    const b = crypto.createHash("sha256").update(`${admin.username}:${admin.password}`).digest();
+    if (crypto.timingSafeEqual(a, b)) {
+      const owner = await ensureEnvOwner(admin.username, admin.password);
+      await startSession(owner, info.mobile);
+      await audit({ id: owner.id, name: owner.name }, "Signed in", "Admin username and password");
+      return { ok: true, next: homeFor(owner.role) };
+    }
+  }
 
   // First run: no staff accounts yet. The username and password already set
   // in the hosting settings (ADMIN_USERNAME / ADMIN_PASSWORD) open a one-time

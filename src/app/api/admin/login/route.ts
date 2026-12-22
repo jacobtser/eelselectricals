@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   }
   const email = str(parsed.body.email, 254) || str(parsed.body.username, 254);
   const password = str(parsed.body.password, 200);
-  if (!email || !password) return fail("Enter your work email and password.", 422);
+  if (!email || !password) return fail("Enter your username or work email and password.", 422);
 
   const result = await signInWithPassword({ email, password, trust: parsed.body.trust === true });
   if (!result.ok) return fail(result.message, result.status);

@@ -103,22 +103,22 @@ Neon Postgres is already configured in Vercel. The team portal is at
 step (an authenticator app such as Google Authenticator), and every action is
 recorded in `/admin/activity`.
 
-First sign-in after this update (one time only):
+**Admin login.** The shared details in the hosting settings (`ADMIN_USERNAME`,
+default `admin`, and `ADMIN_PASSWORD`) sign in directly as the Owner at
+`/admin/login`. No email or authenticator setup is needed for this login: on
+first use the portal creates the Owner account for it (using
+`<username>@admin.local` internally when the username is not an email).
 
-1. Open `/admin/login` and sign in with the old shared details
-   (`ADMIN_USERNAME`, default `admin`, and `ADMIN_PASSWORD`).
-2. Create the Owner account with your own name, work email, phone and a new
-   password of 12+ characters.
-3. Add the site to your authenticator app, type the 6-digit code and save the
-   10 backup codes somewhere safe.
-4. Invite each team member from `/admin/team` (Invite staff). The invite link
-   works once for 48 hours; it is emailed if Resend is set up, and you can
-   always send it on WhatsApp from the same screen.
+**Staff accounts.** Everyone else can still have their own account, role and
+second step (an authenticator app such as Google Authenticator), and every
+action is recorded in `/admin/activity`. Invite team members from
+`/admin/team` (Invite staff). The invite link works once for 48 hours; it is
+emailed if Resend is set up, and you can always send it on WhatsApp from the
+same screen.
 
-After the Owner exists, the shared `admin` login stops working. `AUTH_SECRET`
-must stay set: changing it signs everyone out and resets authenticator keys
-(they are encrypted with it), so everyone would need to set up the second
-step again.
+`AUTH_SECRET` must stay set: changing it signs everyone out and resets
+authenticator keys (they are encrypted with it), so everyone would need to set
+up the second step again.
 
 Roles: Owner, Manager, Sales, Technician, Stock keeper, Rider, Accountant (see
 the table on `/admin/team`). Owner, Manager and Accountant enter a code on every

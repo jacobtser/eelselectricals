@@ -138,9 +138,9 @@ export function LoginForm() {
     <form onSubmit={onSubmit} className="space-y-5">
       <div>
         <label htmlFor="email" className={labelCls}>
-          Work email
+          Username or work email
         </label>
-        {/* Plain text, not type="email": the very first sign-in uses the
+        {/* Plain text, not type="email": the admin signs in with the
             ADMIN_USERNAME from the hosting settings, which may not be an email. */}
         <input
           id="email"
@@ -149,7 +149,7 @@ export function LoginForm() {
           autoCapitalize="none"
           spellCheck={false}
           className={field}
-          placeholder="name@company.com"
+          placeholder="username or name@company.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           autoComplete="username"
