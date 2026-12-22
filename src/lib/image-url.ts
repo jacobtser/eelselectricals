@@ -2,7 +2,7 @@
  * Accepts full http(s) links and site-relative paths (e.g. /logo.jpg or
  * /api/uploads/...). Uploading a file remains a separate option everywhere. */
 
-export const MAX_IMAGE_URL_LENGTH = 2048;
+export const MAX_IMAGE_URL_LENGTH = 8000;
 
 export type ImageUrlResult =
   | { ok: true; url: string }
@@ -17,7 +17,7 @@ export function normalizeImageUrl(value: unknown): ImageUrlResult {
     return { ok: false, message: "Paste an image link first." };
   }
   if (raw.length > MAX_IMAGE_URL_LENGTH) {
-    return { ok: false, message: "That image link is too long." };
+    return { ok: false, message: "That image link is too long. Try a shorter direct image link." };
   }
   if (/[\s<>"']/.test(raw)) {
     return { ok: false, message: "That image link contains characters that are not allowed." };
