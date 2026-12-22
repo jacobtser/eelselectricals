@@ -17,7 +17,14 @@ import { getProduct as getCatalogProduct, type Product, type StockStatus } from 
 /* the server.                                                                 */
 /* -------------------------------------------------------------------------- */
 
-type LiveInfo = { published: boolean; price: number | null; stock: StockStatus; stockLeft: number | null };
+type LiveInfo = {
+  published: boolean;
+  price: number | null;
+  stock: StockStatus;
+  stockLeft: number | null;
+  /** Admin-added goods arrive with their full product details. */
+  product?: Product;
+};
 const liveListeners = new Set<() => void>();
 let liveMap: Map<string, LiveInfo> = new Map();
 
@@ -41,9 +48,10 @@ async function refreshLive(slugs: string[]) {
   }
 }
 
-function withLive(p: Product | undefined, live: Map<string, LiveInfo>): Product | undefined {
+function withLive(slug: string, live: Map<string, LiveInfo>): Product | undefined {
+  const info = live.get(slug);
+  const p = getCatalogProduct(slug) ?? info?.product;
   if (!p) return p;
-  const info = live.get(p.slug);
   if (!info) return p;
   return {
     ...p,
@@ -81,6 +89,8 @@ const CartContext = createContext<CartValue | null>(null);
 const listeners = new Set<() => void>();
 let cachedCart: CartItem[] | null = null;
 
+const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,119}$/i;
+
 function normalizeItems(value: unknown): CartItem[] {
   if (!Array.isArray(value)) return EMPTY_CART;
   return value
@@ -89,9 +99,9 @@ function normalizeItems(value: unknown): CartItem[] {
         !!it &&
         typeof it === "object" &&
         typeof (it as CartItem).slug === "string" &&
+        SLUG_PATTERN.test((it as CartItem).slug) &&
         typeof (it as CartItem).qty === "number" &&
-        (it as CartItem).qty > 0 &&
-        !!getCatalogProduct((it as CartItem).slug),
+        (it as CartItem).qty > 0,
     )
     .map((it) => ({ slug: it.slug, qty: Math.min(Math.floor(it.qty), 999) }));
 }
@@ -162,7 +172,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [slugKey]);
 
   const add = useCallback((slug: string, qty = 1) => {
-    if (!getCatalogProduct(slug)) return;
+    if (!SLUG_PATTERN.test(slug)) return;
     const amount = Math.min(Math.max(1, Math.floor(qty)), 999);
     const prev = readStore();
     const found = prev.find((it) => it.slug === slug);
@@ -197,7 +207,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<CartValue>(() => {
     const resolved = items.flatMap((it) => {
-      const product = withLive(getCatalogProduct(it.slug), live);
+      const product = withLive(it.slug, live);
       return product ? [{ ...it, product }] : [];
     });
     const count = resolved.reduce((n, it) => n + it.qty, 0);
@@ -223,7 +233,7 @@ export function useCartLines(): { item: CartItem; product: Product }[] {
   const { items } = useCart();
   const live = useSyncExternalStore(subscribeLive, () => liveMap, () => liveMap);
   return items.flatMap((it) => {
-    const product = withLive(getCatalogProduct(it.slug), live);
+    const product = withLive(it.slug, live);
     return product ? [{ item: it, product }] : [];
   });
 }

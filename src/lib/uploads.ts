@@ -1,20 +1,39 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { getSql } from "./db";
 import { ACCEPTED_IMAGE_TYPES, MAX_UPLOAD_BYTES } from "./upload-limits";
 
 /* -------------------------------------------------------------------------- */
 /* Photo uploads                                                              */
 /*                                                                            */
-/* Two backends, chosen automatically:                                        */
+/* Three backends, chosen automatically:                                      */
 /*   1. Cloudinary (when CLOUDINARY_CLOUD_NAME + CLOUDINARY_UPLOAD_PRESET)     */
-/*   2. Local disk  (zero-config fallback, served via /api/uploads/<file>)     */
+/*   2. Postgres   (when DATABASE_URL is set, e.g. on Vercel)                  */
+/*   3. Local disk (zero-config fallback, served via /api/uploads/<file>)      */
 /*                                                                            */
 /* This replaces the old client code that POSTed straight to a hardcoded      */
 /* "demo" Cloudinary cloud and silently swallowed every error.                 */
 /* -------------------------------------------------------------------------- */
 
 const UPLOAD_DIR = path.join(process.cwd(), ".data", "uploads");
+
+declare global {
+  var __eelsUploadsTableReady: boolean | undefined;
+}
+
+async function ensureUploadsTable(sql: NonNullable<Awaited<ReturnType<typeof getSql>>>) {
+  if (globalThis.__eelsUploadsTableReady) return;
+  await sql`
+    CREATE TABLE IF NOT EXISTS uploads (
+      name text PRIMARY KEY,
+      data bytea NOT NULL,
+      mime text NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
+  globalThis.__eelsUploadsTableReady = true;
+}
 
 const EXT_MIME: Record<string, string> = {
   jpg: "image/jpeg",
@@ -87,6 +106,68 @@ function sniffImageExt(b: Buffer): string | null {
   return null;
 }
 
+async function storeUpload(buffer: Buffer, ext: string): Promise<string | null> {
+  const filename = `${crypto.randomUUID()}.${ext}`;
+
+  try {
+    const sql = await getSql();
+    if (sql) {
+      await ensureUploadsTable(sql);
+      await sql`
+        INSERT INTO uploads (name, data, mime)
+        VALUES (${filename}, ${buffer}, ${EXT_MIME[ext] ?? "application/octet-stream"})
+      `;
+      return `/api/uploads/${filename}`;
+    }
+  } catch (err) {
+    console.error("[uploads] database storage failed", err);
+  }
+
+  try {
+    await fs.mkdir(UPLOAD_DIR, { recursive: true });
+    await fs.writeFile(path.join(UPLOAD_DIR, filename), buffer);
+    return `/api/uploads/${filename}`;
+  } catch {
+    return null;
+  }
+}
+
+/** Reads a stored upload, checking Postgres first and then local disk. */
+export async function loadStoredUpload(name: string): Promise<{ data: Buffer; mime: string } | null> {
+  if (!SAFE_NAME.test(name)) return null;
+
+  try {
+    const sql = await getSql();
+    if (sql) {
+      await ensureUploadsTable(sql);
+      const rows = await sql`SELECT data, mime FROM uploads WHERE name = ${name} LIMIT 1`;
+      const row = rows[0] as { data?: unknown; mime?: unknown } | undefined;
+      if (row?.data) {
+        const raw = row.data;
+        const data = Buffer.isBuffer(raw)
+          ? raw
+          : raw instanceof Uint8Array
+            ? Buffer.from(raw)
+            : raw instanceof ArrayBuffer
+              ? Buffer.from(new Uint8Array(raw))
+              : null;
+        if (data) return { data, mime: String(row.mime ?? mimeForUpload(name)) };
+      }
+    }
+  } catch (err) {
+    console.error("[uploads] database read failed", err);
+  }
+
+  const filePath = resolveUploadPath(name);
+  if (!filePath) return null;
+  try {
+    const data = await fs.readFile(filePath);
+    return { data, mime: mimeForUpload(name) };
+  } catch {
+    return null;
+  }
+}
+
 /** Validates and stores a single uploaded photo. */
 export async function savePhoto(file: File): Promise<UploadOutcome> {
   const label = file.name || "photo";
@@ -122,19 +203,15 @@ export async function savePhoto(file: File): Promise<UploadOutcome> {
     }
   }
 
-  const filename = `${crypto.randomUUID()}.${ext}`;
-
-  try {
-    await fs.mkdir(UPLOAD_DIR, { recursive: true });
-    await fs.writeFile(path.join(UPLOAD_DIR, filename), buffer);
-  } catch {
+  const stored = await storeUpload(buffer, ext);
+  if (!stored) {
     return fail(
       label,
-      "Photo storage isn't writable on this host. Set CLOUDINARY_CLOUD_NAME + CLOUDINARY_UPLOAD_PRESET, or send photos over WhatsApp.",
+      "Photo storage isn't available right now. Please try again, or send photos over WhatsApp.",
     );
   }
 
-  return { ok: true, name: label, url: `/api/uploads/${filename}` };
+  return { ok: true, name: label, url: stored };
 }
 
 /** Voice notes up to about two minutes (booking flow, blueprint step 3). */
@@ -171,14 +248,9 @@ export async function saveVoiceNote(file: File): Promise<UploadOutcome> {
       return fail(label, "Couldn't reach the file store. Type the details instead.");
     }
   }
-  const filename = `${crypto.randomUUID()}.${ext}`;
-  try {
-    await fs.mkdir(UPLOAD_DIR, { recursive: true });
-    await fs.writeFile(path.join(UPLOAD_DIR, filename), buffer);
-  } catch {
-    return fail(label, "Voice notes can't be stored on this host yet. Type the details instead.");
-  }
-  return { ok: true, name: label, url: `/api/uploads/${filename}` };
+  const stored = await storeUpload(buffer, ext);
+  if (!stored) return fail(label, "Voice notes can't be stored on this host yet. Type the details instead.");
+  return { ok: true, name: label, url: stored };
 }
 
 /** Resolves a stored filename to an absolute path, or null if it's unsafe. */

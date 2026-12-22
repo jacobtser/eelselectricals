@@ -9,8 +9,13 @@
  */
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { getSql } from "@/lib/db";
+import { getSql, listProductImages } from "@/lib/db";
 import { products, type Product, type StockStatus } from "@/lib/products";
+import {
+  customProductToProduct,
+  listCustomProducts,
+  type CustomProductRecord,
+} from "./custom-products";
 
 export type InventoryRow = {
   sku: string;
@@ -186,26 +191,51 @@ function overlay(p: Product, row: InventoryRow | undefined, held: number): Produ
 
 type Live = { bySlug: Map<string, Product>; at: number };
 let cache: Live | null = null;
-const CACHE_MS = 10_000;
+// While building the static shop pages, reuse one database read for the whole
+// worker. At request time the catalogue is always read fresh: admin edits must
+// show straight away, including on a page that is being re-rendered.
+const BUILDING = process.env.NEXT_PHASE === "phase-production-build";
+const CACHE_MS = BUILDING ? 30_000 : 0;
 
-/** Published products with live price and stock. Cached for a few seconds. */
+/** Published products with live price and stock. */
 export async function liveCatalog(): Promise<Map<string, Product>> {
-  if (cache && Date.now() - cache.at < CACHE_MS) return cache.bySlug;
+  if (CACHE_MS > 0 && cache && Date.now() - cache.at < CACHE_MS) return cache.bySlug;
   let inv = new Map<string, InventoryRow>();
   let held = new Map<string, number>();
-  try {
-    [inv, held] = await Promise.all([listInventory(), heldUnits()]);
-  } catch (err) {
-    // If the database is unreachable the shop keeps working on catalogue values.
-    console.error("[inventory] falling back to catalogue values", err);
+  let custom: CustomProductRecord[] = [];
+  let photos = new Map<string, string>();
+
+  const [invRes, heldRes, customRes, photoRes] = await Promise.allSettled([
+    listInventory(),
+    heldUnits(),
+    listCustomProducts(),
+    listProductImages(),
+  ]);
+  if (invRes.status === "fulfilled") inv = invRes.value;
+  else console.error("[inventory] falling back to catalogue values", invRes.reason);
+  if (heldRes.status === "fulfilled") held = heldRes.value;
+  else console.error("[inventory] could not load held units", heldRes.reason);
+  if (customRes.status === "fulfilled") custom = customRes.value;
+  else console.error("[inventory] could not load custom items", customRes.reason);
+  if (photoRes.status === "fulfilled") {
+    photos = new Map(photoRes.value.map((img) => [img.slug, img.url]));
+  } else {
+    console.error("[inventory] could not load product photos", photoRes.reason);
   }
+
   const bySlug = new Map<string, Product>();
   for (const p of products) {
     const row = inv.get(p.sku);
     if (row && !row.published) continue;
     bySlug.set(p.slug, overlay(p, row, held.get(p.sku) ?? 0));
   }
-  cache = { bySlug, at: Date.now() };
+  for (const record of custom) {
+    const row = inv.get(record.sku);
+    if (row && !row.published) continue;
+    const base = customProductToProduct(record, photos.get(record.slug) ?? null);
+    bySlug.set(record.slug, overlay(base, row, held.get(record.sku) ?? 0));
+  }
+  if (CACHE_MS > 0) cache = { bySlug, at: Date.now() };
   return bySlug;
 }
 
@@ -213,7 +243,8 @@ export async function liveProduct(slug: string): Promise<Product | undefined> {
   return (await liveCatalog()).get(slug);
 }
 
-function invalidate() {
+/** Clear the cached catalogue so admin edits show up straight away. */
+export function invalidateCatalog() {
   cache = null;
 }
 
@@ -261,8 +292,22 @@ export async function saveInventory(
     if (counted) store.movements.push({ sku, change, reason, ref: null, by, at: next.updatedAt });
     await writeFile(store);
   }
-  invalidate();
+  invalidateCatalog();
   return next;
+}
+
+/** Removes an inventory row (used when a custom item is deleted). */
+export async function deleteInventory(sku: string): Promise<void> {
+  const sql = await getSql();
+  if (sql) {
+    await ensureTables(sql);
+    await sql`DELETE FROM inventory WHERE sku = ${sku}`;
+  } else {
+    const store = await readFile();
+    store.inventory = store.inventory.filter((r) => r.sku !== sku);
+    await writeFile(store);
+  }
+  invalidateCatalog();
 }
 
 export async function recentMovements(limit = 100): Promise<Movement[]> {
@@ -323,7 +368,7 @@ export async function holdForOrder(orderRef: string, lines: { sku: string; qty: 
       if (err && typeof err === "object" && "found" in err) return (err as { found: Shortfall[] }).found;
       throw err;
     });
-    invalidate();
+    invalidateCatalog();
     return short;
   }
 
@@ -348,7 +393,7 @@ export async function holdForOrder(orderRef: string, lines: { sku: string; qty: 
     }
     await writeFile(store);
   }
-  invalidate();
+  invalidateCatalog();
   return found;
 }
 
@@ -372,7 +417,7 @@ export async function commitOrderStock(orderRef: string): Promise<void> {
         await tx`INSERT INTO stock_movements (sku, change, reason, ref, by) VALUES (${String(r.sku)}, ${-Number(r.qty)}, 'Online order paid', ${orderRef}, 'Shop')`;
       }
     });
-    invalidate();
+    invalidateCatalog();
     return;
   }
   const store = await readFile();
@@ -384,7 +429,7 @@ export async function commitOrderStock(orderRef: string): Promise<void> {
     store.movements.push({ sku: r.sku, change: -r.qty, reason: "Online order paid", ref: orderRef, by: "Shop", at: new Date().toISOString() });
   }
   await writeFile(store);
-  invalidate();
+  invalidateCatalog();
 }
 
 /** Payment failed or the order was cancelled before payment: let the units go. */
@@ -393,13 +438,13 @@ export async function releaseOrderStock(orderRef: string): Promise<void> {
   if (sql) {
     await ensureTables(sql);
     await sql`UPDATE stock_reservations SET state = 'released' WHERE order_ref = ${orderRef} AND state = 'held'`;
-    invalidate();
+    invalidateCatalog();
     return;
   }
   const store = await readFile();
   for (const r of store.reservations) if (r.orderRef === orderRef && r.state === "held") r.state = "released";
   await writeFile(store);
-  invalidate();
+  invalidateCatalog();
 }
 
 /** Returned or cancelled after payment: put the units back on the shelf. */

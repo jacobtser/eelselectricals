@@ -3,7 +3,7 @@ import { SolarEvContact } from "@/components/SolarEvContact";
 import { site } from "@/lib/site";
 import { ProductCard } from "./ProductCard";
 import { ProductArt } from "./ProductArt";
-import { byCollection, type Product, type ProductArt as ArtId, type CollectionId } from "@/lib/products";
+import { byCollection, products, type Product, type ProductArt as ArtId, type CollectionId } from "@/lib/products";
 import { departments, shopBrands, type DepartmentId } from "@/lib/shop/catalog";
 import { ArrowRightIcon, CheckIcon, ShieldIcon, TagIcon, TruckIcon, WrenchIcon } from "@/components/Icons";
 
@@ -162,8 +162,20 @@ export function ShopHome({ onlinePayments, live }: { onlinePayments: boolean; li
   );
 }
 
+const staticSlugs = new Set(products.map((p) => p.slug));
+
 function ProductRow({ title, collection, live }: { title: string; collection: CollectionId; live: Map<string, Product> }) {
-  const items = byCollection(collection).flatMap((p) => live.get(p.slug) ?? []).slice(0, 8);
+  const seen = new Set<string>();
+  const items = [
+    ...[...live.values()].filter((p) => !staticSlugs.has(p.slug) && p.collections.includes(collection)),
+    ...byCollection(collection).flatMap((p) => live.get(p.slug) ?? []),
+  ]
+    .filter((p) => {
+      if (seen.has(p.slug)) return false;
+      seen.add(p.slug);
+      return true;
+    })
+    .slice(0, 8);
   if (items.length === 0) return null;
   return (
     <section aria-label={title}>

@@ -5,8 +5,8 @@ import Link from "next/link";
 import clsx from "clsx";
 import { reasons, emergencyWaLink, solarWaLink, type ReasonId } from "@/lib/contact";
 import { serviceGroups, site, waLink } from "@/lib/site";
-import { useCart } from "@/lib/cart";
-import { formatGHS, getProduct } from "@/lib/products";
+import { useCart, useCartLines } from "@/lib/cart";
+import { formatGHS } from "@/lib/products";
 import {
   ArrowRightIcon,
   BoltIcon,
@@ -185,13 +185,9 @@ function BookPanel() {
 }
 
 function MaterialsPanel() {
-  const { items, subtotal } = useCart();
-  const lines = items
-    .map((it) => {
-      const p = getProduct(it.slug);
-      return p ? `• ${p.name} (${p.sku}) × ${it.qty}` : null;
-    })
-    .filter(Boolean);
+  const { subtotal } = useCart();
+  const cartLines = useCartLines();
+  const lines = cartLines.map(({ item, product }) => `• ${product.name} (${product.sku}) × ${item.qty}`);
   const message = lines.length
     ? `Hello ${site.shortName}, I'd like to order:\n\n${lines.join("\n")}\n\nCart total: ${formatGHS(subtotal)}\n\nDelivery/Pickup: \nLocation: \nMy name: `
     : `Hello ${site.shortName}, I'd like to order some materials:\n\n`;

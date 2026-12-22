@@ -4,6 +4,7 @@ import { ProductPhotoManager, type PhotoRow } from "@/components/ProductPhotoMan
 import { requirePermission } from "@/lib/auth";
 import { isPersistent, listProductImages } from "@/lib/db";
 import { categories, products } from "@/lib/products";
+import { customProductToProduct, listCustomProducts } from "@/lib/shop/custom-products";
 import { cloudinaryConfig } from "@/lib/uploads";
 import { imageGenerationConfigured } from "@/lib/product-image-ai";
 
@@ -16,32 +17,51 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPhotosPage() {
   const session = await requirePermission("products", "edit");
-  const [images, persistent] = await Promise.all([listProductImages(), isPersistent()]);
+  const [images, persistent, custom] = await Promise.all([
+    listProductImages(),
+    isPersistent(),
+    listCustomProducts(),
+  ]);
   const bySlug = new Map(images.map((img) => [img.slug, img]));
   const aiEnabled = imageGenerationConfigured();
 
-  const rows: PhotoRow[] = products.map((p) => {
-    const img = bySlug.get(p.slug);
-    return {
-      slug: p.slug,
-      name: p.name,
-      brand: p.brand,
-      category: p.category,
-      art: p.art,
-      url: img?.url ?? p.image ?? null,
-      source: img?.source ?? null,
-    };
-  });
+  const rows: PhotoRow[] = [
+    ...products.map((p) => {
+      const img = bySlug.get(p.slug);
+      return {
+        slug: p.slug,
+        name: p.name,
+        brand: p.brand,
+        category: p.category,
+        art: p.art,
+        url: img?.url ?? p.image ?? null,
+        source: img?.source ?? null,
+      };
+    }),
+    ...custom.map((record) => {
+      const p = customProductToProduct(record);
+      const img = bySlug.get(record.slug);
+      return {
+        slug: p.slug,
+        name: p.name,
+        brand: p.brand,
+        category: p.category,
+        art: p.art,
+        url: img?.url ?? null,
+        source: img?.source ?? null,
+      };
+    }),
+  ];
 
   const warnings: string[] = [];
   if (!persistent) {
     warnings.push(
-      "DATABASE_URL is not set, so photo assignments are saved to a local file. On Vercel they will be lost on the next deploy.",
+      "DATABASE_URL is not set, so changes are saved to local files. On Vercel they would be lost on the next deploy.",
     );
   }
-  if (!cloudinaryConfig() && process.env.VERCEL) {
+  if (!cloudinaryConfig() && !persistent && process.env.VERCEL) {
     warnings.push(
-      "Cloudinary is not configured. On Vercel, photos saved to local disk disappear. Set CLOUDINARY_CLOUD_NAME and CLOUDINARY_UPLOAD_PRESET before adding photos.",
+      "Cloudinary and DATABASE_URL are both missing, so uploaded files would not be stored on Vercel.",
     );
   }
   if (!aiEnabled) {

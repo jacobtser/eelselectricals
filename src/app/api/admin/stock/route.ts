@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { alertOwner, audit, sessionWith } from "@/lib/auth";
 import { products } from "@/lib/products";
+import { listCustomProducts } from "@/lib/shop/custom-products";
 import { listInventory, saveInventory, type InventoryPatch } from "@/lib/shop/inventory";
+import { revalidateShop } from "@/lib/shop/revalidate";
 import { fail, readJson, str } from "@/lib/staff/http";
 
 export const runtime = "nodejs";
 
-const bySku = new Map(products.map((p) => [p.sku, p]));
+const staticBySku = new Map(products.map((p) => [p.sku, p]));
 
 function intOrNull(v: unknown, max = 1_000_000): number | null | undefined {
   if (v === undefined) return undefined;
@@ -37,15 +39,18 @@ export async function POST(req: Request) {
 
   const rows = Array.isArray(parsed.body.rows) ? parsed.body.rows.slice(0, 600) : [];
   if (rows.length === 0) return fail("Nothing to save.", 400);
-  const current = await listInventory();
+  const [current, custom] = await Promise.all([listInventory(), listCustomProducts()]);
+  const customBySku = new Map(custom.map((p) => [p.sku, p]));
   const errors: string[] = [];
   let saved = 0;
   const priceChanges: string[] = [];
+  const touchedSlugs = new Set<string>();
 
   for (const raw of rows as Record<string, unknown>[]) {
     const sku = str(raw.sku, 80).trim();
-    const product = bySku.get(sku);
-    if (!product) {
+    const product = staticBySku.get(sku);
+    const customProduct = product ? undefined : customBySku.get(sku);
+    if (!product && !customProduct) {
       errors.push(`${sku || "(blank)"}: no product with this SKU`);
       continue;
     }
@@ -68,12 +73,20 @@ export async function POST(req: Request) {
     if (Object.keys(patch).length === 0) continue;
     const before = current.get(sku);
     if (patch.price !== undefined && (before?.price ?? null) !== patch.price) {
-      priceChanges.push(`${sku}: ${before?.price ?? product.price ?? "on request"} → ${patch.price ?? "catalogue"}`);
+      const fallbackPrice = product?.price ?? null;
+      priceChanges.push(`${sku}: ${before?.price ?? fallbackPrice ?? "on request"} → ${patch.price ?? "on request"}`);
     }
     await saveInventory(sku, patch, session.name);
+    touchedSlugs.add(product?.slug ?? customProduct?.slug ?? "");
     saved++;
   }
 
+  if (saved > 0) {
+    for (const slug of touchedSlugs) {
+      if (slug) revalidateShop(slug);
+    }
+    if (touchedSlugs.size === 0) revalidateShop();
+  }
   if (saved > 0) {
     await audit({ id: session.id, name: session.name }, "Stock and prices changed", `${saved} item(s)`);
   }

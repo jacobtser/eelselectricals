@@ -12,7 +12,7 @@ export async function GET() {
     for (const row of rows) images[row.slug] = row.url;
     return NextResponse.json(
       { images },
-      { headers: { "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=300" } },
+      { headers: { "Cache-Control": "no-store" } },
     );
   } catch (err) {
     console.error("[product-images] list failed", err);

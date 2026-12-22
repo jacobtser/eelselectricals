@@ -11,6 +11,8 @@ import { SupportChat } from "@/components/SupportChat";
 import { AppInstall } from "@/components/AppInstall";
 import { CartProvider } from "@/lib/cart";
 import { ProductImagesProvider } from "@/components/shop/ProductImages";
+import { SiteImagesProvider } from "@/components/SiteImages";
+import { DEFAULT_SITE_IMAGES, getSiteImages } from "@/lib/site-images";
 import { site } from "@/lib/site";
 import { jsonLdString } from "@/lib/security";
 import { themeInitScript } from "@/lib/theme";
@@ -44,12 +46,13 @@ export const metadata: Metadata = {
     title: `${site.name} — Electrical Services in Greater Accra`,
     description: site.description,
     locale: "en_GH",
-    images: [{ url: "/logo.jpg", width: 1024, height: 1024, alt: site.name }],
+    images: [{ url: "/api/site-images/share", alt: site.name }],
   },
   twitter: {
     card: "summary",
     title: `${site.name} — Electrical Services in Greater Accra`,
     description: site.description,
+    images: ["/api/site-images/share"],
   },
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
@@ -71,7 +74,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  let siteImages = DEFAULT_SITE_IMAGES;
+  try {
+    siteImages = await getSiteImages();
+  } catch {
+    /* keep built-in logo and share picture */
+  }
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Electrician",
@@ -116,6 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <SiteImagesProvider initial={siteImages}>
         <CartProvider>
           <ProductImagesProvider>
           <PublicOnly>
@@ -131,6 +141,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </PublicOnly>
           </ProductImagesProvider>
         </CartProvider>
+        </SiteImagesProvider>
         <PublicOnly>
           <WhatsAppFloat />
           <SupportChat />

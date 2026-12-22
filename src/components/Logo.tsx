@@ -1,21 +1,25 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
 import clsx from "clsx";
+import { useSiteImages } from "@/components/SiteImages";
 
 /**
  * The EELS emblem: the blue eel curl and amber lightning bolt extracted from
- * the approved logo (public/logo.jpg) so it stays sharp on the dark header.
+ * the approved logo (public/logo.jpg), or the business logo uploaded under
+ * Team portal → Site pictures.
  */
 export function LogoMark({ className }: { className?: string }) {
+  const { logo } = useSiteImages();
   return (
-    <Image
-      src="/eels-mark.png"
+    // eslint-disable-next-line @next/next/no-img-element -- logo can come from /api/uploads or Cloudinary
+    <img
+      src={logo ?? "/eels-mark.png"}
       alt=""
       width={338}
       height={421}
-      sizes="48px"
       loading="eager"
-      className={clsx("object-contain", className)}
+      className={clsx("max-w-[240px] object-contain", className)}
     />
   );
 }

@@ -306,7 +306,7 @@ function place(p: Product): Placement {
 const placements = new Map<string, Placement>(products.map((p) => [p.slug, place(p)]));
 
 export function placementOf(p: Product): Placement {
-  return placements.get(p.slug) ?? { dept: FALLBACK[p.category], sub: null };
+  return placements.get(p.slug) ?? place(p);
 }
 
 export type DepartmentInfo = {
@@ -336,7 +336,18 @@ export const departments: DepartmentInfo[] = departmentDefs
   .filter((d) => d.count > 0);
 
 export function getDepartment(id?: string | null): DepartmentInfo | undefined {
-  return departments.find((d) => d.id === id);
+  const known = departments.find((d) => d.id === id);
+  if (known) return known;
+  const def = departmentDefs.find((d) => d.id === id);
+  if (!def) return undefined;
+  return {
+    id: def.id,
+    label: def.label,
+    short: def.short,
+    blurb: def.blurb,
+    count: 0,
+    subs: def.subs.map((s) => ({ id: s.id, label: s.label, count: 0 })),
+  };
 }
 
 export function departmentLabel(id: DepartmentId): string {
@@ -348,6 +359,10 @@ export function departmentLabel(id: DepartmentId): string {
 /* -------------------------------------------------------------------------- */
 
 const brandsBySlug = new Map(products.map((p) => [p.slug, brandList(p)]));
+
+function brandsOf(p: Product): string[] {
+  return brandsBySlug.get(p.slug) ?? brandList(p);
+}
 
 export const shopBrands: { name: string; count: number }[] = (() => {
   const counts = new Map<string, number>();
@@ -485,6 +500,38 @@ function scoreWord(q: string, item: Indexed, loose: boolean): number {
 
 export type SearchHit = { p: Product; score: number };
 
+/** True when every word of the query appears in the product's text (used for admin-added goods). */
+export function matchesText(p: Product, query: string): boolean {
+  const words = [...new Set(tokens(query))].slice(0, 8);
+  if (words.length === 0) return true;
+  const hayTokens = tokens(`${p.name} ${p.brand} ${p.sku} ${p.keySpec} ${p.description} ${p.category}`);
+  return words.every((w) =>
+    hayTokens.some((t) => {
+      if (t === w || (w.length >= 2 && t.startsWith(w))) return true;
+      if (w.length >= 4 && !/\d/.test(t)) {
+        const max = w.length >= 8 ? 2 : 1;
+        return editDistance(w, t, max) <= max;
+      }
+      return false;
+    }),
+  );
+}
+
+/** Rough relevance score for admin-added goods, similar in scale to the static search index. */
+function customScore(p: Product, query: string): number {
+  const words = [...new Set(tokens(query))].slice(0, 8);
+  const name = tokens(p.name);
+  const brand = tokens(p.brand);
+  const rest = tokens(`${p.sku} ${p.keySpec} ${p.description} ${p.category}`);
+  let total = 0;
+  for (const w of words) {
+    const m = (list: string[]) =>
+      list.some((t) => t === w) ? 1 : list.some((t) => w.length >= 2 && t.startsWith(w)) ? 0.8 : 0;
+    total += Math.max(m(name) * 4, m(brand) * 3, m(rest) * 1.5, 0.5);
+  }
+  return total;
+}
+
 /** Products matching a query, best first. `partial` means no item had every word. */
 const searchCache = new Map<string, { hits: SearchHit[]; partial: boolean; words: string[] }>();
 
@@ -577,7 +624,9 @@ function matchBrand(raw?: string): string {
   const exact = shopBrands.find((b) => b.name === raw);
   if (exact) return exact.name;
   const lower = raw.toLowerCase();
-  return shopBrands.find((b) => lower.startsWith(b.name.toLowerCase()))?.name ?? "";
+  const partial = shopBrands.find((b) => lower.startsWith(b.name.toLowerCase()));
+  if (partial) return partial.name;
+  return raw.trim().slice(0, 80);
 }
 
 export function cleanQuery(raw: ListingQuery): CleanQuery {
@@ -616,7 +665,7 @@ function filtersFor(c: CleanQuery, skip?: "dept" | "brand"): Filter[] {
     f.push((p) => placementOf(p).dept === c.dept);
     if (c.sub) f.push((p) => (placementOf(p).sub ?? "other") === c.sub);
   }
-  if (c.brand && skip !== "brand") f.push((p) => (brandsBySlug.get(p.slug) ?? []).includes(c.brand));
+  if (c.brand && skip !== "brand") f.push((p) => brandsOf(p).includes(c.brand));
   if (c.category) f.push((p) => p.category === c.category);
   if (c.collection) f.push((p) => p.collections.includes(c.collection as CollectionId));
   if (c.stock) f.push((p) => p.stock === "in" || p.stock === "low");
@@ -647,19 +696,32 @@ export function list(raw: ListingQuery, live?: Map<string, Product>): Listing {
   const staticBase: { p: Product; score: number }[] = found
     ? found.hits
     : products.map((p) => ({ p, score: 0 }));
+  // Admin-added goods (custom products) are merged in from the live catalogue.
+  const customBase: { p: Product; score: number }[] = live
+    ? [...live.values()]
+        .filter((p) => !brandsBySlug.has(p.slug))
+        .filter((p) => (c.q ? matchesText(p, c.q) : true))
+        .map((p) => ({ p, score: c.q ? customScore(p, c.q) : 0 }))
+    : [];
+  // Newest admin-added goods come first so they are easy to find; with a
+  // search query the results are sorted by score below anyway.
+  const rawBase = [...customBase, ...staticBase];
   const base = live
-    ? staticBase.flatMap((h) => {
+    ? rawBase.flatMap((h) => {
         const lp = live.get(h.p.slug);
         return lp ? [{ p: lp, score: h.score }] : [];
       })
-    : staticBase;
+    : rawBase;
   const partial = found?.partial ?? false;
 
   const apply = (fs: Filter[]) => base.filter((h) => fs.every((f) => f(h.p)));
   const matched = apply(filtersFor(c));
 
   const sorted = [...matched];
-  if (c.sort === "price-asc" || c.sort === "price-desc") {
+  if (c.q && c.sort === "best") {
+    // Keep the most relevant results on the first page, including admin-added goods.
+    sorted.sort((a, b) => b.score - a.score);
+  } else if (c.sort === "price-asc" || c.sort === "price-desc") {
     const dir = c.sort === "price-asc" ? 1 : -1;
     sorted.sort((a, b) => {
       const pa = isPriced(a.p) ? a.p.price : null;
@@ -679,18 +741,19 @@ export function list(raw: ListingQuery, live?: Map<string, Product>): Listing {
   const items = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((h) => h.p);
 
   const forDept = apply(filtersFor(c, "dept"));
-  const deptCounts = departments
+  const deptCounts = departmentDefs
     .map((d) => ({ id: d.id, label: d.label, count: forDept.filter((h) => placementOf(h.p).dept === d.id).length }))
     .filter((d) => d.count > 0 || d.id === c.dept);
 
   const inDept = c.dept ? forDept.filter((h) => placementOf(h.p).dept === c.dept) : [];
-  const subCounts = (getDepartment(c.dept)?.subs ?? [])
+  const deptDef = departmentDefs.find((d) => d.id === c.dept);
+  const subCounts = (deptDef?.subs ?? [])
     .map((s) => ({ id: s.id, label: s.label, count: inDept.filter((h) => (placementOf(h.p).sub ?? "other") === s.id).length }))
     .filter((s) => s.count > 0 || s.id === c.sub);
 
   const forBrand = apply(filtersFor(c, "brand"));
   const brandMap = new Map<string, number>();
-  for (const h of forBrand) for (const b of brandsBySlug.get(h.p.slug) ?? []) brandMap.set(b, (brandMap.get(b) ?? 0) + 1);
+  for (const h of forBrand) for (const b of brandsOf(h.p)) brandMap.set(b, (brandMap.get(b) ?? 0) + 1);
   const brandCounts = [...brandMap.entries()]
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
@@ -725,7 +788,7 @@ export type Suggestion =
   | { kind: "department"; label: string; href: string; detail: string }
   | { kind: "brand"; label: string; href: string; detail: string };
 
-export function suggest(query: string): Suggestion[] {
+export function suggest(query: string, extras: Product[] = []): Suggestion[] {
   const q = normalize(query);
   if (q.length < 2) return [];
   const out: Suggestion[] = [];
@@ -742,8 +805,21 @@ export function suggest(query: string): Suggestion[] {
       if (out.filter((s) => s.kind === "brand").length >= 2) break;
     }
   }
-  for (const hit of search(query).hits.slice(0, 6)) {
-    const p = hit.p;
+  const seen = new Set<string>();
+  const hits: Product[] = [];
+  for (const p of extras) {
+    if (matchesText(p, query) && !seen.has(p.slug)) {
+      seen.add(p.slug);
+      hits.push(p);
+    }
+  }
+  for (const hit of search(query).hits) {
+    if (!seen.has(hit.p.slug)) {
+      seen.add(hit.p.slug);
+      hits.push(hit.p);
+    }
+  }
+  for (const p of hits.slice(0, 6)) {
     out.push({
       kind: "product",
       label: cleanText(p.name),

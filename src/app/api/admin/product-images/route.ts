@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { sessionWith } from "@/lib/auth";
 import { isSameOrigin } from "@/lib/security";
 import { deleteProductImage, setProductImage } from "@/lib/db";
-import { getProduct } from "@/lib/products";
+import { getProduct, type Product } from "@/lib/products";
+import { customProductToProduct, getCustomProduct } from "@/lib/shop/custom-products";
+import { invalidateCatalog } from "@/lib/shop/inventory";
+import { revalidateShop } from "@/lib/shop/revalidate";
 import { savePhoto } from "@/lib/uploads";
 import { generateProductImage } from "@/lib/product-image-ai";
 
@@ -25,6 +28,13 @@ function bad(message: string, status = 422) {
   return NextResponse.json({ ok: false, message }, { status });
 }
 
+async function resolveProduct(slug: string): Promise<Product | undefined> {
+  const builtIn = getProduct(slug);
+  if (builtIn) return builtIn;
+  const custom = await getCustomProduct(slug);
+  return custom ? customProductToProduct(custom) : undefined;
+}
+
 /**
  * Attach a photo to a product.
  *  - multipart/form-data with `slug` + `file`  → owner upload
@@ -40,11 +50,13 @@ export async function POST(req: Request) {
     const form = await req.formData().catch(() => null);
     const slug = String(form?.get("slug") ?? "");
     const file = form?.get("file");
-    if (!getProduct(slug)) return bad("Product not found.", 404);
+    if (!(await resolveProduct(slug))) return bad("Product not found.", 404);
     if (!(file instanceof File)) return bad("Choose a photo to upload.");
     const saved = await savePhoto(file);
     if (!saved.ok) return bad(saved.message);
     const record = await setProductImage(slug, saved.url, "upload");
+    invalidateCatalog();
+    revalidateShop(slug);
     return NextResponse.json({ ok: true, image: record });
   }
 
@@ -52,7 +64,7 @@ export async function POST(req: Request) {
     | { slug?: unknown; generate?: unknown; extra?: unknown }
     | null;
   const slug = typeof body?.slug === "string" ? body.slug : "";
-  const product = getProduct(slug);
+  const product = await resolveProduct(slug);
   if (!product) return bad("Product not found.", 404);
   if (body?.generate !== true) return bad("Nothing to do.");
   const extra = typeof body.extra === "string" ? body.extra.trim().slice(0, 300) : undefined;
@@ -67,6 +79,8 @@ export async function POST(req: Request) {
   const saved = await savePhoto(file);
   if (!saved.ok) return bad(saved.message, 500);
   const record = await setProductImage(slug, saved.url, "ai");
+  invalidateCatalog();
+  revalidateShop(slug);
   return NextResponse.json({ ok: true, image: record, model: result.image.model });
 }
 
@@ -75,7 +89,9 @@ export async function DELETE(req: Request) {
   const denied = await guard(req);
   if (denied) return denied;
   const slug = new URL(req.url).searchParams.get("slug") ?? "";
-  if (!getProduct(slug)) return bad("Product not found.", 404);
+  if (!(await resolveProduct(slug))) return bad("Product not found.", 404);
   const done = await deleteProductImage(slug);
+  invalidateCatalog();
+  revalidateShop(slug);
   return NextResponse.json({ ok: done });
 }

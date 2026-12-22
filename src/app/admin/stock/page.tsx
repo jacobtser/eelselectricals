@@ -4,6 +4,7 @@ import { AdminBar } from "@/components/admin/AdminBar";
 import { WelcomeTour } from "@/components/admin/WelcomeTour";
 import { StockTable, type StockRow } from "@/components/admin/StockTable";
 import { products } from "@/lib/products";
+import { listCustomProducts } from "@/lib/shop/custom-products";
 import { availableFrom, heldUnits, HOLD_MINUTES, listInventory, recentMovements } from "@/lib/shop/inventory";
 import { can } from "@/lib/staff/roles";
 
@@ -13,28 +14,57 @@ export const dynamic = "force-dynamic";
 export default async function Page({ searchParams }: { searchParams: Promise<{ welcome?: string }> }) {
   const session = await requirePermission("stock", "view");
   const sp = await searchParams;
-  const [inventory, held, movements] = await Promise.all([listInventory(), heldUnits(), recentMovements(60)]);
-  const names = new Map(products.map((p) => [p.sku, p.name]));
+  const [inventory, held, movements, custom] = await Promise.all([
+    listInventory(),
+    heldUnits(),
+    recentMovements(60),
+    listCustomProducts(),
+  ]);
+  const names = new Map<string, string>([
+    ...products.map((p) => [p.sku, p.name] as const),
+    ...custom.map((c) => [c.sku, c.name] as const),
+  ]);
 
-  const rows: StockRow[] = products.map((p) => {
-    const inv = inventory.get(p.sku);
-    const h = held.get(p.sku) ?? 0;
-    return {
-      sku: p.sku,
-      slug: p.slug,
-      name: p.name,
-      category: p.category,
-      cataloguePrice: p.price,
-      onHand: inv?.onHand ?? null,
-      held: h,
-      available: availableFrom(inv, h),
-      buffer: inv?.buffer ?? 0,
-      lowLevel: inv?.lowLevel ?? 5,
-      price: inv?.price ?? null,
-      published: inv?.published ?? true,
-      updatedAt: inv?.updatedAt ?? null,
-    };
-  });
+  const rows: StockRow[] = [
+    ...products.map((p) => {
+      const inv = inventory.get(p.sku);
+      const h = held.get(p.sku) ?? 0;
+      return {
+        sku: p.sku,
+        slug: p.slug,
+        name: p.name,
+        category: p.category,
+        cataloguePrice: p.price,
+        onHand: inv?.onHand ?? null,
+        held: h,
+        available: availableFrom(inv, h),
+        buffer: inv?.buffer ?? 0,
+        lowLevel: inv?.lowLevel ?? 5,
+        price: inv?.price ?? null,
+        published: inv?.published ?? true,
+        updatedAt: inv?.updatedAt ?? null,
+      };
+    }),
+    ...custom.map((p) => {
+      const inv = inventory.get(p.sku);
+      const h = held.get(p.sku) ?? 0;
+      return {
+        sku: p.sku,
+        slug: p.slug,
+        name: p.name,
+        category: p.category,
+        cataloguePrice: null,
+        onHand: inv?.onHand ?? null,
+        held: h,
+        available: availableFrom(inv, h),
+        buffer: inv?.buffer ?? 0,
+        lowLevel: inv?.lowLevel ?? 5,
+        price: inv?.price ?? null,
+        published: inv?.published ?? true,
+        updatedAt: inv?.updatedAt ?? null,
+      };
+    }),
+  ];
   const counted = rows.filter((r) => r.onHand !== null).length;
 
   return (

@@ -8,9 +8,9 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { PaymentDetails } from "@/components/PaymentDetails";
 import { SolarEvContact } from "@/components/SolarEvContact";
 import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
-import { brandList, brandNames, cleanText, getProduct, isPriced, products } from "@/lib/products";
+import { brandList, brandNames, cleanText, isPriced, products } from "@/lib/products";
 import { getDepartment, placementOf } from "@/lib/shop/catalog";
-import { liveCatalog } from "@/lib/shop/inventory";
+import { liveCatalog, liveProduct } from "@/lib/shop/inventory";
 import { InstallAddOn } from "@/components/shop/InstallAddOn";
 import { StickyBuyBar } from "@/components/shop/StickyBuyBar";
 import { site } from "@/lib/site";
@@ -32,7 +32,7 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await liveProduct(slug);
   if (!product) return {};
   const name = cleanText(product.name);
   const brands = brandNames(product);
@@ -60,9 +60,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const dept = getDepartment(place.dept);
   const sub = dept?.subs.find((s) => s.id === place.sub);
   // Same sub-category first, then the rest of the department.
-  const sameDept = products
-    .filter((p) => p.slug !== product.slug && placementOf(p).dept === place.dept)
-    .flatMap((p) => live.get(p.slug) ?? []);
+  const sameDept = [...live.values()].filter(
+    (p) => p.slug !== product.slug && placementOf(p).dept === place.dept,
+  );
   const related = [
     ...sameDept.filter((p) => placementOf(p).sub === place.sub),
     ...sameDept.filter((p) => placementOf(p).sub !== place.sub),
