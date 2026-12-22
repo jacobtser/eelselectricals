@@ -19,7 +19,7 @@ import {
 
 export type InventoryRow = {
   sku: string;
-  /** units on hand; null = not counted yet (shop keeps the catalogue stock label) */
+  /** units on hand; null = not counted yet (shop keeps the manual/catalogue stock label) */
   onHand: number | null;
   /** units held back to cover counting mistakes */
   buffer: number;
@@ -28,6 +28,8 @@ export type InventoryRow = {
   /** GHS; null = keep the catalogue price */
   price: number | null;
   published: boolean;
+  /** Manual stock label used when there is no live count. */
+  stockStatus: StockStatus | null;
   updatedAt: string;
   updatedBy: string | null;
 };
@@ -66,6 +68,7 @@ async function ensureTables(sql: Sql) {
       updated_by text
     )
   `;
+  await sql`ALTER TABLE inventory ADD COLUMN IF NOT EXISTS stock_status text`;
   await sql`
     CREATE TABLE IF NOT EXISTS stock_reservations (
       id bigserial PRIMARY KEY,
@@ -120,6 +123,11 @@ async function writeFile(store: FileStore) {
 /* --------------------------------- reads ---------------------------------- */
 
 function rowFromSql(r: Record<string, unknown>): InventoryRow {
+  const stockStatusRaw = r.stock_status;
+  const stockStatus =
+    stockStatusRaw === "in" || stockStatusRaw === "low" || stockStatusRaw === "request" || stockStatusRaw === "out"
+      ? stockStatusRaw
+      : null;
   return {
     sku: String(r.sku),
     onHand: r.on_hand === null || r.on_hand === undefined ? null : Number(r.on_hand),
@@ -127,6 +135,7 @@ function rowFromSql(r: Record<string, unknown>): InventoryRow {
     lowLevel: Number(r.low_level ?? 5),
     price: r.price === null || r.price === undefined ? null : Number(r.price),
     published: r.published !== false,
+    stockStatus,
     updatedAt: new Date(String(r.updated_at)).toISOString(),
     updatedBy: (r.updated_by as string) ?? null,
   };
@@ -172,7 +181,7 @@ export function availableFrom(row: InventoryRow | undefined, held: number): numb
 function overlay(p: Product, row: InventoryRow | undefined, held: number): Product {
   if (!row) return p;
   const available = availableFrom(row, held);
-  let stock: StockStatus = p.stock;
+  let stock: StockStatus = row.stockStatus ?? p.stock;
   let stockLeft = p.stockLeft;
   if (available !== null) {
     if (available <= 0) {
@@ -185,6 +194,9 @@ function overlay(p: Product, row: InventoryRow | undefined, held: number): Produ
       stock = "in";
       stockLeft = undefined;
     }
+  } else if (row.stockStatus) {
+    // Manual status with no live count: keep the label clear.
+    stockLeft = row.stockStatus === "low" ? p.stockLeft : undefined;
   }
   return { ...p, price: row.price ?? p.price, stock, stockLeft };
 }
@@ -250,7 +262,9 @@ export function invalidateCatalog() {
 
 /* --------------------------------- writes --------------------------------- */
 
-export type InventoryPatch = Partial<Pick<InventoryRow, "onHand" | "buffer" | "lowLevel" | "price" | "published">>;
+export type InventoryPatch = Partial<
+  Pick<InventoryRow, "onHand" | "buffer" | "lowLevel" | "price" | "published" | "stockStatus">
+>;
 
 export async function saveInventory(
   sku: string,
@@ -266,6 +280,7 @@ export async function saveInventory(
     lowLevel: current?.lowLevel ?? DEFAULTS.lowLevel,
     price: current?.price ?? null,
     published: current?.published ?? DEFAULTS.published,
+    stockStatus: current?.stockStatus ?? null,
     ...patch,
     updatedAt: new Date().toISOString(),
     updatedBy: by,
@@ -277,11 +292,12 @@ export async function saveInventory(
   if (sql) {
     await ensureTables(sql);
     await sql`
-      INSERT INTO inventory (sku, on_hand, buffer, low_level, price, published, updated_at, updated_by)
-      VALUES (${sku}, ${next.onHand}, ${next.buffer}, ${next.lowLevel}, ${next.price}, ${next.published}, now(), ${by})
+      INSERT INTO inventory (sku, on_hand, buffer, low_level, price, published, stock_status, updated_at, updated_by)
+      VALUES (${sku}, ${next.onHand}, ${next.buffer}, ${next.lowLevel}, ${next.price}, ${next.published}, ${next.stockStatus}, now(), ${by})
       ON CONFLICT (sku) DO UPDATE SET
         on_hand = EXCLUDED.on_hand, buffer = EXCLUDED.buffer, low_level = EXCLUDED.low_level,
-        price = EXCLUDED.price, published = EXCLUDED.published, updated_at = now(), updated_by = EXCLUDED.updated_by
+        price = EXCLUDED.price, published = EXCLUDED.published, stock_status = EXCLUDED.stock_status,
+        updated_at = now(), updated_by = EXCLUDED.updated_by
     `;
     if (counted) {
       await sql`INSERT INTO stock_movements (sku, change, reason, ref, by) VALUES (${sku}, ${change}, ${reason}, ${null}, ${by})`;

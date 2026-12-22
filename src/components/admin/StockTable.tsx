@@ -17,10 +17,14 @@ export type StockRow = {
   lowLevel: number;
   price: number | null;
   published: boolean;
+  stockStatus: "in" | "low" | "request" | "out" | null;
   updatedAt: string | null;
 };
 
-type Edit = Partial<Record<"onHand" | "buffer" | "lowLevel" | "price", string>> & { published?: boolean };
+type Edit = Partial<Record<"onHand" | "buffer" | "lowLevel" | "price", string>> & {
+  published?: boolean;
+  stockStatus?: "in" | "low" | "request" | "out" | null;
+};
 type Filter = "all" | "uncounted" | "low" | "out" | "hidden";
 
 const PAGE = 50;
@@ -69,6 +73,9 @@ const headerAliases: Record<string, keyof Edit | "sku"> = {
   price: "price",
   published: "published",
   "in shop": "published",
+  status: "stockStatus",
+  stock_status: "stockStatus",
+  "stock status": "stockStatus",
 };
 
 export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; canStock: boolean; canPrice: boolean }) {
@@ -86,13 +93,14 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return rows.filter((r) => {
       if (words.length && !words.every((w) => `${r.name} ${r.sku} ${r.category}`.toLowerCase().includes(w))) return false;
+      const status = r.stockStatus;
       switch (filter) {
         case "uncounted":
           return r.onHand === null;
         case "low":
-          return r.available !== null && r.available > 0 && r.available <= r.lowLevel;
+          return (r.available !== null && r.available > 0 && r.available <= r.lowLevel) || (r.available === null && status === "low");
         case "out":
-          return r.available !== null && r.available <= 0;
+          return (r.available !== null && r.available <= 0) || (r.available === null && status === "out");
         case "hidden":
           return !r.published;
         default:
@@ -152,6 +160,7 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
       const row: Record<string, unknown> = { sku };
       for (const k of ["onHand", "buffer", "lowLevel", "price"] as const) if (e[k] !== undefined) row[k] = e[k];
       if (e.published !== undefined) row.published = e.published;
+      if (e.stockStatus !== undefined) row.stockStatus = e.stockStatus;
       return row;
     });
     if (await save(payload)) setEdits({});
@@ -178,6 +187,10 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
           const v = cols[i].toLowerCase();
           if (["yes", "true", "1", "y"].includes(v)) row.published = true;
           else if (["no", "false", "0", "n"].includes(v)) row.published = false;
+        } else if (key === "stockStatus") {
+          const v = cols[i].toLowerCase().replace(/\s+/g, "_");
+          const map: Record<string, string> = { in_stock: "in", in: "in", low: "low", low_stock: "low", out: "out", out_of_stock: "out", on_request: "request", request: "request" };
+          if (map[v]) row.stockStatus = map[v];
         } else if (key === "sku") row.sku = cols[i];
         else if (cols[i] !== "") row[key] = cols[i];
       });
@@ -190,9 +203,9 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
   }
 
   function exportCsv() {
-    const head = ["sku", "name", "on_hand", "held", "available", "buffer", "low_level", "price", "catalogue_price", "published"];
+    const head = ["sku", "name", "on_hand", "held", "available", "buffer", "low_level", "stock_status", "price", "catalogue_price", "published"];
     const body = rows.map((r) =>
-      [r.sku, r.name, r.onHand, r.held, r.available, r.buffer, r.lowLevel, r.price, r.cataloguePrice, r.published ? "yes" : "no"]
+      [r.sku, r.name, r.onHand, r.held, r.available, r.buffer, r.lowLevel, r.stockStatus, r.price, r.cataloguePrice, r.published ? "yes" : "no"]
         .map(toCsvValue)
         .join(","),
     );
@@ -212,6 +225,14 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
     { id: "out", label: "Out of stock" },
     { id: "hidden", label: "Hidden from shop" },
   ];
+
+  const statusOptions = [
+    { value: "", label: "Auto / not set" },
+    { value: "in", label: "In stock" },
+    { value: "low", label: "Low stock" },
+    { value: "request", label: "On request" },
+    { value: "out", label: "Out of stock" },
+  ] as const;
 
   return (
     <div className="mt-6">
@@ -260,7 +281,7 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
         <div className="mt-4 rounded-2xl border border-white/10 bg-ink-900/60 p-4">
           <p className="text-sm text-mist-300">
             Paste rows from a spreadsheet saved as CSV. The first column must be <b>sku</b>. Other columns you can use:
-            on_hand, buffer, low_level, price, published (yes or no). Blank cells are left as they are.
+            on_hand, buffer, low_level, stock_status (in, low, request, out), price, published (yes or no). Blank cells are left as they are.
           </p>
           <textarea
             value={csv}
@@ -304,6 +325,7 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
               <th className="px-3 py-2 text-right">Available</th>
               <th className="px-3 py-2 text-right">Buffer</th>
               <th className="px-3 py-2 text-right">Low at</th>
+              <th className="px-3 py-2">Status</th>
               <th className="px-3 py-2 text-right">Price (GH₵)</th>
               <th className="px-3 py-2 text-center">In shop</th>
             </tr>
@@ -312,6 +334,7 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
             {visible.map((r) => {
               const dirty = Boolean(edits[r.sku]);
               const published = edits[r.sku]?.published ?? r.published;
+              const stockStatus = edits[r.sku]?.stockStatus ?? r.stockStatus ?? "";
               return (
                 <tr key={r.sku} className={clsx(dirty && "bg-volt-400/5")}>
                   <td className="max-w-xs px-3 py-2">
@@ -339,6 +362,21 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
                       <input inputMode="numeric" aria-label={`${k === "buffer" ? "Buffer" : "Low level"} for ${r.name}`} disabled={!canStock} value={valueOf(r, k)} onChange={(e) => edit(r.sku, { [k]: e.target.value })} className={clsx(cell, "w-16")} />
                     </td>
                   ))}
+                  <td className="px-3 py-2">
+                    <select
+                      aria-label={`Stock status for ${r.name}`}
+                      disabled={!canStock}
+                      value={stockStatus}
+                      onChange={(e) => edit(r.sku, { stockStatus: (e.target.value || null) as Edit["stockStatus"] })}
+                      className="w-36 rounded-md border border-white/10 bg-ink-900/70 px-2 py-1.5 text-sm text-white focus:border-volt-400/70 focus:outline-none disabled:opacity-50"
+                    >
+                      {statusOptions.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  </td>
                   <td className="px-3 py-2 text-right">
                     <input
                       inputMode="decimal"
@@ -365,7 +403,7 @@ export function StockTable({ rows, canStock, canPrice }: { rows: StockRow[]; can
             })}
             {visible.length === 0 && (
               <tr>
-                <td colSpan={8} className="px-3 py-8 text-center text-mist-400">
+                <td colSpan={9} className="px-3 py-8 text-center text-mist-400">
                   Nothing matches.
                 </td>
               </tr>

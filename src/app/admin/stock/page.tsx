@@ -42,6 +42,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
         lowLevel: inv?.lowLevel ?? 5,
         price: inv?.price ?? null,
         published: inv?.published ?? true,
+        stockStatus: inv?.stockStatus ?? (p.stock === "in" || p.stock === "low" || p.stock === "request" || p.stock === "out" ? p.stock : null),
         updatedAt: inv?.updatedAt ?? null,
       };
     }),
@@ -61,6 +62,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
         lowLevel: inv?.lowLevel ?? 5,
         price: inv?.price ?? null,
         published: inv?.published ?? true,
+        stockStatus: inv?.stockStatus ?? p.stock ?? null,
         updatedAt: inv?.updatedAt ?? null,
       };
     }),
@@ -73,8 +75,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
       {sp.welcome && <WelcomeTour role={session.role} name={session.name} />}
       <h1 className="mt-6 font-display text-2xl font-extrabold text-white sm:text-3xl">Stock and prices</h1>
       <p className="mt-2 max-w-3xl text-sm text-mist-400">
-        One list for the shop and the workshop, matched by SKU. Counted {counted} of {rows.length} items. An item
-        with no count keeps its usual shop label. Once you enter a count, the shop shows live stock (on hand, minus
+        One list for the shop and the workshop, matched by SKU. Set each item as <span className="text-mist-200">In stock, Low stock, On request or Out of stock</span>,
+        or enter an exact count. Counted {counted} of {rows.length} items. An item
+        with no count uses the status you choose here. Once you enter a count, the shop shows live stock (on hand, minus
         items held for customers who are paying, minus the buffer). Items are held for {HOLD_MINUTES} minutes while a
         customer pays, and taken off the count when the payment is confirmed.
       </p>
