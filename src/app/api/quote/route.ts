@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { submissionSchema, firstError, fieldErrors } from "@/lib/validation";
 import { createSubmission } from "@/lib/db";
 import { dispatchNotifications } from "@/lib/notify";
+import { getFixedJob } from "@/lib/services";
+import { jobTrackerPath } from "@/lib/jobs";
 
 export const runtime = "nodejs";
 
@@ -55,7 +57,8 @@ export async function POST(req: Request) {
       email: d.email,
       phone: d.phone,
       serviceCategory: d.serviceCategory,
-      service: d.service || null,
+      // A fixed-price job from the booking flow names the service for staff.
+      service: getFixedJob(d.jobId)?.title || d.service || null,
       propertyType: d.propertyType || null,
       // GhanaPost GPS and landmark travel with the address, so staff see them everywhere the address shows.
       address:
@@ -73,6 +76,7 @@ export async function POST(req: Request) {
       details: d.details,
       photos: d.photos ?? null,
       referral: d.referral || null,
+      voiceNote: d.voiceNote || null,
       source: req.headers.get("referer") || "website",
     });
 
@@ -82,6 +86,7 @@ export async function POST(req: Request) {
       ok: true,
       result: {
         ref: record.ref,
+        tracker: jobTrackerPath(record.ref),
         whatsapp: {
           delivered: notifyResult.whatsapp.ok,
           channel: notifyResult.whatsapp.channel,

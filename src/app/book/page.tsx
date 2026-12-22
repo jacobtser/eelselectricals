@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { serviceGroups, site } from "@/lib/site";
-import { BookingForm } from "@/components/BookingForm";
+import { site } from "@/lib/site";
+import { QuickBook } from "@/components/services/QuickBook";
 import { CheckIcon, ClockIcon, PhoneIcon, ShieldIcon, WhatsAppIcon } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const REASSURANCE = [
-  { icon: CheckIcon, title: "Clear quotes", text: "You approve the price before any work starts." },
-  { icon: ClockIcon, title: "Prompt replies", text: "We respond during working hours with next steps." },
-  { icon: ShieldIcon, title: "Safety first", text: "Work carried out to recognised electrical practice." },
+  { icon: CheckIcon, title: "Price approved first", text: "You approve the price before any work starts." },
+  { icon: ClockIcon, title: "Live job tracker", text: "Follow every stage, with photos and test results." },
+  { icon: ShieldIcon, title: "Tested and handed over", text: "Every job ends with a written handover pack." },
 ];
 
 function nextSteps(): string[] {
@@ -31,28 +31,36 @@ function nextSteps(): string[] {
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; service?: string; type?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const params = await searchParams;
-  const category = serviceGroups.find((group) => group.id === params.category)?.id;
-  const service =
-    category && typeof params.service === "string" ? params.service.slice(0, 120) : undefined;
-  const type = (["appointment", "order", "quote"] as const).find((t) => t === params.type);
+  const sp = await searchParams;
+  const one = (k: string, max = 120) => {
+    const v = sp[k];
+    return (Array.isArray(v) ? v[0] : v ?? "").slice(0, max);
+  };
+  const date = one("date", 10);
   const NEXT_STEPS = nextSteps();
 
   return (
     <>
       <PageHero
         eyebrow="Book online"
-        title="Book a visit or order a service"
-        lede="Tell us what you need and we’ll be in touch. Book an appointment, order a job or request a quote — it takes about a minute."
+        title="Book a visit or get a quote"
+        lede="Three quick steps on any phone: pick the job, show us with a photo or voice note, and choose a time. You see an estimate straight away."
       />
 
       <section className="shell section">
         <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr]">
           <Reveal>
             <div className="card card-p6 sm:card-p8">
-              <BookingForm mode="full" defaultCategory={category} defaultService={service} defaultType={type} />
+              <QuickBook
+                initialCategory={one("category", 40)}
+                initialJob={one("job", 40)}
+                initialArea={one("area", 80)}
+                initialDate={/^\d{4}-\d{2}-\d{2}$/.test(date) ? date : ""}
+                initialService={one("service")}
+                initialDetails={one("details", 500)}
+              />
             </div>
           </Reveal>
 

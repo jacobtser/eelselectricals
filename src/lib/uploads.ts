@@ -25,10 +25,15 @@ const EXT_MIME: Record<string, string> = {
   avif: "image/avif",
   heic: "image/heic",
   heif: "image/heif",
+  webm: "audio/webm",
+  ogg: "audio/ogg",
+  m4a: "audio/mp4",
+  mp3: "audio/mpeg",
+  wav: "audio/wav",
 };
 
 /** Filenames are always `<uuid>.<ext>` — never trust the client-supplied name. */
-const SAFE_NAME = /^[a-f0-9-]{36}\.(?:jpg|jpeg|png|webp|gif|avif|heic|heif)$/i;
+const SAFE_NAME = /^[a-f0-9-]{36}\.(?:jpg|jpeg|png|webp|gif|avif|heic|heif|webm|ogg|m4a|mp3|wav)$/i;
 
 export type UploadSuccess = { ok: true; name: string; url: string };
 export type UploadFailure = { ok: false; name: string; message: string };
@@ -52,12 +57,13 @@ async function uploadToCloudinary(
   file: File,
   cloud: string,
   preset: string,
+  resource: "image" | "video" = "image",
 ): Promise<string | null> {
   const body = new FormData();
   body.append("file", file);
   body.append("upload_preset", preset);
   const res = await fetch(
-    `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloud)}/image/upload`,
+    `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloud)}/${resource}/upload`,
     { method: "POST", body },
   );
   if (!res.ok) return null;
@@ -128,6 +134,50 @@ export async function savePhoto(file: File): Promise<UploadOutcome> {
     );
   }
 
+  return { ok: true, name: label, url: `/api/uploads/${filename}` };
+}
+
+/** Voice notes up to about two minutes (booking flow, blueprint step 3). */
+export const MAX_VOICE_BYTES = 4 * 1024 * 1024;
+
+/** Identifies an audio recording by its magic bytes. */
+function sniffAudioExt(b: Buffer): string | null {
+  if (b.length < 12) return null;
+  const ascii = (start: number, end: number) => b.toString("latin1", start, end);
+  if (b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) return "webm";
+  if (ascii(0, 4) === "OggS") return "ogg";
+  if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WAVE") return "wav";
+  if (ascii(4, 8) === "ftyp") return "m4a";
+  if (ascii(0, 3) === "ID3" || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)) return "mp3";
+  return null;
+}
+
+/** Validates and stores one voice note. Cloudinary keeps audio as "video". */
+export async function saveVoiceNote(file: File): Promise<UploadOutcome> {
+  const label = file.name || "voice note";
+  if (!file || file.size === 0) return fail(label, "The recording is empty.");
+  if (file.size > MAX_VOICE_BYTES) return fail(label, "The voice note is too long. Keep it under two minutes.");
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const ext = sniffAudioExt(buffer);
+  if (!ext) return fail(label, "That recording format isn't supported. Type the details instead.");
+
+  const cloud = cloudinaryConfig();
+  if (cloud) {
+    try {
+      const url = await uploadToCloudinary(file, cloud.cloud, cloud.preset, "video");
+      if (url) return { ok: true, name: label, url };
+      return fail(label, "The voice note couldn't be stored. Type the details instead.");
+    } catch {
+      return fail(label, "Couldn't reach the file store. Type the details instead.");
+    }
+  }
+  const filename = `${crypto.randomUUID()}.${ext}`;
+  try {
+    await fs.mkdir(UPLOAD_DIR, { recursive: true });
+    await fs.writeFile(path.join(UPLOAD_DIR, filename), buffer);
+  } catch {
+    return fail(label, "Voice notes can't be stored on this host yet. Type the details instead.");
+  }
   return { ok: true, name: label, url: `/api/uploads/${filename}` };
 }
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { askAssistant, guardrailReply, localFallbackReply } from "@/lib/assistant";
-import { alertOwner } from "@/lib/auth";
+import { alertOwner, audit } from "@/lib/auth";
 import { recordKnowledgeGap } from "@/lib/db";
 import { loadKnowledge } from "@/lib/knowledge";
 import { assistantRequestSchema, firstError } from "@/lib/validation";
@@ -29,6 +29,16 @@ function emergencyAlerted(ip: string): boolean {
   if (last && now - last < 15 * 60_000) return true;
   alerted.set(ip, now);
   if (alerted.size > 2000) alerted.clear();
+  return false;
+}
+
+const ruleAlerts = new Map<string, number>();
+function ruleAlerted(ip: string): boolean {
+  const now = Date.now();
+  const last = ruleAlerts.get(ip);
+  if (last && now - last < 15 * 60_000) return true;
+  ruleAlerts.set(ip, now);
+  if (ruleAlerts.size > 2000) ruleAlerts.clear();
   return false;
 }
 
@@ -70,6 +80,13 @@ export async function POST(req: Request) {
     if (guard.mode === "emergency" && !emergencyAlerted(ip)) {
       const said = [...parsed.data.messages].reverse().find((m) => m.role === "user")?.content ?? "";
       await alertOwner(`EELS website chat: possible electrical emergency. Customer wrote: "${said.slice(0, 300)}" (page ${parsed.data.page ?? "unknown"}). They were told to call 112 if needed and the emergency line.`).catch(() => {});
+    }
+    // Attempts to change the assistant's rules are logged and staff are told
+    // (blueprint guardrail), at most once per visitor per 15 minutes.
+    if (guard.mode === "rules" && !ruleAlerted(ip)) {
+      const said = [...parsed.data.messages].reverse().find((m) => m.role === "user")?.content ?? "";
+      await audit(null, "Assistant: rule-change attempt", said.slice(0, 300)).catch(() => {});
+      await alertOwner(`EELS website chat: someone tried to change the assistant's rules: "${said.slice(0, 200)}"`).catch(() => {});
     }
     return NextResponse.json({ ok: true, reply: guard.reply, mode: guard.mode });
   }

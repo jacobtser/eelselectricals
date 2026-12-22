@@ -90,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       translate="no"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.variable} ${sora.variable}`}
     >

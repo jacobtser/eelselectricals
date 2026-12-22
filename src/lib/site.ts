@@ -64,7 +64,23 @@ export type ServiceGroup = {
   title: string;
   short: string;
   blurb: string;
-  icon: "home" | "building" | "battery" | "gauge" | "bolt" | "briefcase";
+  icon:
+    | "home"
+    | "building"
+    | "battery"
+    | "gauge"
+    | "bolt"
+    | "briefcase"
+    | "cpu"
+    | "plug"
+    | "ruler"
+    | "hardhat"
+    | "chart"
+    | "cloudbolt"
+    | "car"
+    | "camera";
+  /** Ten core services, five optional extras (Services Redesign Blueprint). */
+  tier: "core" | "extra";
   items: string[];
   /** Typical reasons a customer asks for this service. */
   reasons: string[];
@@ -76,7 +92,7 @@ export function getServiceGroup(id: string): ServiceGroup | undefined {
   return serviceGroups.find((g) => g.id === id);
 }
 
-/** The six approved EELS service categories from the specification. */
+/** Ten core service lines and the optional extras (Services Redesign Blueprint). */
 export const serviceGroups: ServiceGroup[] = [
   {
     id: "home-electrical",
@@ -85,6 +101,7 @@ export const serviceGroups: ServiceGroup[] = [
     blurb:
       "House wiring and rewiring, fault diagnosis, socket, switch and lighting work, distribution boards, repairs, inspections and maintenance.",
     icon: "home",
+    tier: "core",
     items: [
       "House wiring and rewiring",
       "Fault diagnosis and repairs",
@@ -113,6 +130,7 @@ export const serviceGroups: ServiceGroup[] = [
     blurb:
       "Shops, offices and commercial premises — distribution and wiring, maintenance and three-phase work where qualified.",
     icon: "building",
+    tier: "core",
     items: [
       "Shops, offices and commercial premises",
       "Distribution and wiring",
@@ -141,6 +159,7 @@ export const serviceGroups: ServiceGroup[] = [
     blurb:
       "Solar, inverter, battery and generator systems — planned, installed and maintained so outages never stop you.",
     icon: "battery",
+    tier: "core",
     items: [
       "Site assessment and system planning",
       "Solar / inverter / battery installation",
@@ -169,6 +188,7 @@ export const serviceGroups: ServiceGroup[] = [
     blurb:
       "Electrical condition assessments, protective-device checks, earthing and bonding checks, with written findings.",
     icon: "gauge",
+    tier: "core",
     items: [
       "Electrical condition assessments",
       "Protective-device checks",
@@ -197,6 +217,7 @@ export const serviceGroups: ServiceGroup[] = [
     blurb:
       "Urgent electrical-fault enquiries, safe isolation guidance and dispatch subject to availability.",
     icon: "bolt",
+    tier: "core",
     items: [
       "Urgent fault enquiries",
       "Safe isolation guidance",
@@ -225,6 +246,7 @@ export const serviceGroups: ServiceGroup[] = [
     blurb:
       "New builds, renovations, multi-unit properties, bulk materials supply, contractor coordination and maintenance agreements.",
     icon: "briefcase",
+    tier: "core",
     items: [
       "New builds and renovations",
       "Multi-unit and estate properties",
@@ -245,6 +267,166 @@ export const serviceGroups: ServiceGroup[] = [
       "Number of units or sites",
       "Who the main contractor or site contact is",
     ],
+  },
+  {
+    id: "automation-instrumentation",
+    title: "Automation & Instrumentation",
+    short: "Automation",
+    blurb:
+      "Control panels, PLCs, sensors, automatic pump control and smart systems that save water, power and time.",
+    icon: "cpu",
+    tier: "core",
+    items: [
+      "Tank auto-pump controller",
+      "Control panel design and build",
+      "PLC programming and commissioning",
+      "VFDs for pumps, fans and conveyors",
+      "Sensors, alarms and monitoring",
+      "Smart-home starter",
+    ],
+    reasons: [
+      "A pump you switch on and off by hand",
+      "A machine or process you want to control automatically",
+      "Alerts when a tank, pressure or temperature goes wrong",
+      "Lighting, gates or AC you want on a schedule",
+    ],
+    quoteNeeds: [
+      "What the system should do, in your own words",
+      "Photos of the pump, machine or panel",
+      "Motor or pump ratings if you have them",
+      "Your area in Greater Accra or the site location",
+    ],
+  },
+  {
+    id: "home-appliances",
+    title: "Electrical Home Appliances",
+    short: "Appliances",
+    blurb:
+      "Supply, installation, diagnosis and repair of ACs, cookers, water heaters, fridges and fans, with the right circuit behind each.",
+    icon: "plug",
+    tier: "core",
+    items: [
+      "AC installation (split)",
+      "Water heater installation",
+      "Cooker and oven wiring",
+      "Fridge and freezer electrical faults",
+      "Voltage stabilisers and surge protection",
+      "Appliance safety check",
+    ],
+    reasons: [
+      "A new AC, cooker or water heater to install",
+      "An appliance that trips the breaker or will not start",
+      "Appliances damaged by voltage swings",
+      "Getting key appliances to run during outages",
+    ],
+    quoteNeeds: [
+      "The appliance make, model and rating",
+      "Where it will go, with a photo of the space",
+      "A photo of your distribution board",
+      "Your area in Greater Accra",
+    ],
+  },
+  {
+    id: "plan-drawing",
+    title: "Electrical Plan Drawing",
+    short: "Plan drawing",
+    blurb:
+      "Lighting and power layouts, single-line diagrams, load calculations, cable sizing and BOQs, in PDF and editable DWG.",
+    icon: "ruler",
+    tier: "core",
+    items: [
+      "House electrical plan set",
+      "Single-line diagram and load schedule",
+      "Load and cable-size calculations",
+      "Board schedules and circuit charts",
+      "BOQ and cost estimate",
+      "Drawings for permits and inspections",
+    ],
+    reasons: [
+      "Planning a new house or building",
+      "Drawings needed for a permit or utility application",
+      "A contractor's drawings you want checked",
+      "As-built drawings of an existing site",
+    ],
+    quoteNeeds: [
+      "Architectural drawings, if you have them",
+      "Building type, floors and rough floor area",
+      "What the drawings are for (build, permit, tender)",
+      "When you need them",
+    ],
+  },
+  {
+    id: "mining",
+    title: "Mining Electrical Support",
+    short: "Mining",
+    blurb:
+      "Site power distribution, motor control, conveyors, dewatering pumps, lighting and shutdown support under strict site safety rules.",
+    icon: "hardhat",
+    tier: "core",
+    items: [
+      "Site power distribution",
+      "Motor control for crushers, mills and conveyors",
+      "Dewatering pump systems",
+      "Site and plant lighting",
+      "Preventive maintenance and shutdowns",
+      "Electrical testing and records",
+    ],
+    reasons: [
+      "Planned shutdown or maintenance window",
+      "Plant breakdowns stopping production",
+      "New plant or camp power",
+      "Testing and records for site compliance",
+    ],
+    quoteNeeds: [
+      "Site location and access arrangements",
+      "Scope of work and equipment involved",
+      "Induction, medical and PPE requirements",
+      "Shutdown dates, if planned",
+    ],
+  },
+  {
+    id: "energy-audits",
+    title: "Energy Audits & Power Quality",
+    short: "Energy audits",
+    blurb: "Bill review, load monitoring, efficiency upgrades and a payback report in plain GHS numbers.",
+    icon: "chart",
+    tier: "extra",
+    items: ["Bill review", "Load monitoring", "LED and efficiency upgrades", "Power factor correction", "Payback report in GHS"],
+    reasons: ["Electricity bills that keep rising", "Planning solar and wanting the right size", "Voltage problems damaging equipment"],
+    quoteNeeds: ["Recent electricity bills", "Type of premises", "Main equipment and appliances"],
+  },
+  {
+    id: "lightning-earthing",
+    title: "Lightning Protection & Earthing",
+    short: "Earthing",
+    blurb: "Earth pits, resistance tests, air terminals, surge protection and certificates for insurers.",
+    icon: "cloudbolt",
+    tier: "extra",
+    items: ["Risk assessment", "Air terminals and down conductors", "Earth pits and resistance tests", "Surge protectors", "Yearly testing and certificates"],
+    reasons: ["Equipment damaged in storms", "Shocks from metal parts", "An insurer asking for an earthing certificate"],
+    quoteNeeds: ["Building type and height", "Any existing earthing or lightning protection", "Photos of the roof and board"],
+  },
+  {
+    id: "ev-charging",
+    title: "EV Charging",
+    short: "EV charging",
+    blurb: "Home and workplace AC chargers on a dedicated, protected circuit, with solar-assisted charging where it fits.",
+    icon: "car",
+    tier: "extra",
+    items: ["Home and workplace AC chargers", "Dedicated circuit and protection", "Solar-assisted charging", "Load management", "User guide"],
+    reasons: ["A new electric vehicle", "Chargers for staff or guests", "Charging from solar"],
+    quoteNeeds: ["Vehicle and charger model", "Where the charger will go", "A photo of your distribution board"],
+  },
+  {
+    id: "smart-home-cctv",
+    title: "Smart Home & CCTV",
+    short: "Smart & CCTV",
+    blurb: "Cameras, access control, alarms and smart switches, with battery backup so security stays on in outages.",
+    icon: "camera",
+    tier: "extra",
+    items: ["Cameras and recorders", "Gate and door access", "Intercoms", "Alarms and smoke detectors", "Smart switches and scenes"],
+    reasons: ["Securing a home, shop or estate", "Cameras that go off in power cuts", "Controlling lights and gates from a phone"],
+    quoteNeeds: ["Property type and number of entrances", "Areas you want covered", "Any existing cameras or alarms"],
   },
 ];
 

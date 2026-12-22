@@ -12,7 +12,7 @@ import {
 } from "@/components/Icons";
 import { site, waLink } from "@/lib/site";
 
-type Message = { role: "user" | "assistant"; content: string; mode?: "emergency" | "refusal" };
+type Message = { role: "user" | "assistant"; content: string; mode?: "emergency" | "refusal" | "rules" };
 
 const INITIAL_MESSAGE: Message = {
   role: "assistant",
@@ -101,7 +101,7 @@ export function SupportChat() {
         ok?: boolean;
         reply?: string;
         message?: string;
-        mode?: "emergency" | "refusal";
+        mode?: "emergency" | "refusal" | "rules";
       } | null;
 
       if (!res.ok || !data?.ok || typeof data.reply !== "string") {

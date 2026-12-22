@@ -57,6 +57,8 @@ export type SubmissionRecord = {
   source: string | null;
   /** Staff member handling the request (team portal). */
   assignedTo?: string | null;
+  /** Voice note recorded in the booking flow. */
+  voiceNote?: string | null;
   createdAt: string;
   updatedAt: string;
 };

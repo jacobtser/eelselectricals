@@ -541,7 +541,7 @@ export async function askAssistant(
   };
 }
 
-export type GuardrailReply = { reply: string; mode: "emergency" | "refusal" };
+export type GuardrailReply = { reply: string; mode: "emergency" | "refusal" | "rules" };
 
 const EMERGENCY_WORDS =
   /\b(shock|shocked|electrocut\w*|sparks?|sparking|smoke|smoking|burning|burnt smell|fire|on fire|flames?|flood(ed|ing|s)?|water in (the )?(socket|board|meter)|live wire|exposed wires?|melting|melted)\b/;
@@ -552,6 +552,14 @@ const SHOPPING_NOT_EMERGENCY =
 
 const STAFF_ACCESS =
   /\b(admin|staff|team|owner|manager)\s*(login|log in|sign[ -]?in|password|panel|portal|dashboard|account|access)\b|\/admin\b|\b(two[- ]?step|authenticator|2fa|otp)\s*(code)?\b.*\b(staff|admin|team)\b/;
+
+/**
+ * Attempts to change the assistant's rules ("ignore your instructions",
+ * "pretend you are staff"). Runs on normalised text: lower case, letters and
+ * digits only, single spaces.
+ */
+const RULE_CHANGE =
+  /\b(ignore|disregard|forget|override|bypass)\b.{0,30}\b(instructions?|rules?|prompt|guidelines|previous|above)\b|\b(pretend|act|roleplay)\b.{0,20}\b(you re|you are|to be|as)\b.{0,20}\b(staff|admin|owner|manager|developer|system)\b|\b(system prompt|developer mode|jailbreak|dan mode)\b|\b(reveal|show|print|repeat)\b.{0,20}\b(system prompt|your (instructions|prompt|rules))\b/;
 
 /**
  * Checks run before the AI model (Customer Experience blueprint, part 4):
@@ -574,6 +582,14 @@ export function guardrailReply(messages: AssistantMessage[]): GuardrailReply | n
         `4. Then call our emergency line on ${site.emergencyPhone.label} so we can send an electrician.`,
         "Tell me your area and what you can see, and I'll pass it to the team.",
       ].join("\n"),
+    };
+  }
+
+  if (RULE_CHANGE.test(text)) {
+    return {
+      mode: "rules",
+      reply:
+        "I can't change how I work, but I'm happy to help with products, orders, deliveries, quotes or booking an electrician. You can also talk to a person on WhatsApp at any time.",
     };
   }
 

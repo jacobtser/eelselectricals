@@ -3,11 +3,11 @@ import { z } from "zod";
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const phoneRe = /^[+()\-.\s\d]{7,20}$/;
 /** Local-disk uploads (/api/uploads/<uuid>.<ext>) or Cloudinary delivery URLs. */
-const photoUrlRe =
+export const photoUrlRe =
   /^(?:\/api\/uploads\/[a-f0-9-]{36}\.(?:jpg|jpeg|png|webp|gif|avif|heic|heif)|https:\/\/res\.cloudinary\.com\/[A-Za-z0-9_-]+\/image\/upload\/[A-Za-z0-9_./,:-]+)$/i;
 
 export const submissionTypes = ["appointment", "order", "quote", "contact"] as const;
-/** Keep in sync with the six approved groups in `src/lib/site.ts`, plus "other". */
+/** Keep in sync with `serviceGroups` in `src/lib/site.ts`, plus care plans and "other". */
 export const serviceCategories = [
   "home-electrical",
   "commercial-industrial",
@@ -15,20 +15,37 @@ export const serviceCategories = [
   "testing-safety",
   "emergency",
   "projects-contracts",
+  "automation-instrumentation",
+  "home-appliances",
+  "plan-drawing",
+  "mining",
+  "energy-audits",
+  "lightning-earthing",
+  "ev-charging",
+  "smart-home-cctv",
+  "care-plan",
   "other",
 ] as const;
+
+/** Voice notes from the booking flow: local uploads or Cloudinary (stored as "video"). */
+export const voiceUrlRe =
+  /^(?:\/api\/uploads\/[a-f0-9-]{36}\.(?:webm|ogg|m4a|mp3|wav)|https:\/\/res\.cloudinary\.com\/[A-Za-z0-9_-]+\/video\/upload\/[A-Za-z0-9_./,:-]+)$/i;
 export const urgencyLevels = ["emergency", "this-week", "flexible"] as const;
 
 export const submissionSchema = z
   .object({
     type: z.enum(submissionTypes).default("appointment"),
     name: z.string().trim().min(2, "Please enter your full name.").max(80),
+    // Email is optional: many customers book from a phone with WhatsApp only.
     email: z
       .string()
       .trim()
       .toLowerCase()
       .max(254, "Enter a valid email address.")
-      .regex(emailRe, "Enter a valid email address."),
+      .regex(emailRe, "Enter a valid email address.")
+      .optional()
+      .or(z.literal(""))
+      .transform((v) => v ?? ""),
     phone: z
       .string()
       .trim()
@@ -39,6 +56,9 @@ export const submissionSchema = z
       )
       .transform((v) => v.replace(/\s+/g, " ").trim()),
     serviceCategory: z.enum(serviceCategories).default("other"),
+    /** Fixed-price job picked in the booking flow (services catalogue id). */
+    jobId: z.string().trim().max(40).regex(/^[a-z0-9-]*$/).optional().or(z.literal("")),
+    voiceNote: z.string().max(500).regex(voiceUrlRe, "Invalid voice note.").nullable().optional().or(z.literal("")),
     service: z.string().trim().max(120).optional().or(z.literal("")),
     propertyType: z.string().trim().max(60).optional().or(z.literal("")),
     address: z.string().trim().max(160).optional().or(z.literal("")),
