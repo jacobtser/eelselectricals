@@ -17,6 +17,7 @@ import {
   listInventory,
   saveInventory,
 } from "@/lib/shop/inventory";
+import { normalizeImageUrl } from "@/lib/image-url";
 import { savePhoto } from "@/lib/uploads";
 import { revalidateShop } from "@/lib/shop/revalidate";
 import type { CustomProductInput } from "@/lib/shop/custom-products";
@@ -163,6 +164,14 @@ export async function POST(req: Request) {
     } else {
       await setProductImage(record.slug, saved.url, "upload");
       imageUrl = saved.url;
+    }
+  } else if (typeof body.imageUrl === "string" && body.imageUrl.trim()) {
+    const link = normalizeImageUrl(body.imageUrl);
+    if (!link.ok) {
+      warning = `Item was added, but the picture link failed: ${link.message}`;
+    } else {
+      await setProductImage(record.slug, link.url, "link");
+      imageUrl = link.url;
     }
   }
 

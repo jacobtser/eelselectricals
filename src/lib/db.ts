@@ -1022,7 +1022,7 @@ export async function dismissKnowledgeGap(id: string): Promise<boolean> {
 export type ProductImageRecord = {
   slug: string;
   url: string;
-  source: "upload" | "ai";
+  source: "upload" | "ai" | "link";
   updatedAt: string;
 };
 
@@ -1055,10 +1055,11 @@ async function writeProductImageStore(rows: ProductImageRecord[]) {
 }
 
 function rowToProductImage(r: Record<string, unknown>): ProductImageRecord {
+  const source = r.source === "ai" ? "ai" : r.source === "link" ? "link" : "upload";
   return {
     slug: String(r.slug),
     url: String(r.url),
-    source: r.source === "ai" ? "ai" : "upload",
+    source,
     updatedAt: new Date(r.updated_at as string).toISOString(),
   };
 }
@@ -1076,7 +1077,7 @@ export async function listProductImages(): Promise<ProductImageRecord[]> {
 export async function setProductImage(
   slug: string,
   url: string,
-  source: "upload" | "ai",
+  source: "upload" | "ai" | "link",
 ): Promise<ProductImageRecord> {
   const record: ProductImageRecord = { slug, url, source, updatedAt: new Date().toISOString() };
   const sql = await getSql();

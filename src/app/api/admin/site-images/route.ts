@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { audit, sessionWith } from "@/lib/auth";
 import { isSameOrigin } from "@/lib/security";
 import { deleteSiteImage, isSiteImageKey, setSiteImage } from "@/lib/site-images";
+import { normalizeImageUrl } from "@/lib/image-url";
 import { savePhoto } from "@/lib/uploads";
 
 export const runtime = "nodejs";
@@ -28,27 +29,52 @@ function notifySiteImages() {
   revalidatePath("/", "layout");
 }
 
-/** Upload or replace a managed business image (logo, share image). */
+/**
+ * Upload or replace a managed business image (logo, share image).
+ * Accepts an uploaded `file` or a pasted `url` — uploading still works as before.
+ */
 export async function POST(req: Request) {
   const session = await guard(req);
   if (session instanceof NextResponse) return session;
 
-  const form = await req.formData().catch(() => null);
-  if (!form) return bad("Invalid upload.");
-  const key = form.get("key");
+  const type = req.headers.get("content-type") ?? "";
+  let key: unknown = null;
+  let file: File | null = null;
+  let rawUrl: unknown = null;
+
+  if (type.includes("multipart/form-data")) {
+    const form = await req.formData().catch(() => null);
+    if (!form) return bad("Invalid upload.");
+    key = form.get("key");
+    const upload = form.get("file");
+    if (upload instanceof File && upload.size > 0) file = upload;
+    rawUrl = form.get("url");
+  } else {
+    const body = (await req.json().catch(() => null)) as { key?: unknown; url?: unknown } | null;
+    if (!body || typeof body !== "object") return bad("Invalid request.");
+    key = body.key;
+    rawUrl = body.url;
+  }
+
   if (!isSiteImageKey(key)) return bad("Unknown picture slot.");
-  const file = form.get("file");
-  if (!(file instanceof File)) return bad("Choose a photo to upload.");
 
-  const saved = await savePhoto(file);
-  if (!saved.ok) return bad(saved.message);
+  let url: string;
+  if (file) {
+    const saved = await savePhoto(file);
+    if (!saved.ok) return bad(saved.message);
+    url = saved.url;
+  } else {
+    const link = normalizeImageUrl(rawUrl);
+    if (!link.ok) return bad(link.message);
+    url = link.url;
+  }
 
-  const record = await setSiteImage(key, saved.url, session.name);
+  const record = await setSiteImage(key, url, session.name);
   notifySiteImages();
   await audit(
     { id: session.id, name: session.name },
     "Changed site picture",
-    key === "logo" ? "Business logo" : "Social share picture",
+    `${key === "logo" ? "Business logo" : "Social share picture"}${file ? "" : " (image link)"}`,
   );
   return NextResponse.json({ ok: true, key, url: record.url, image: record });
 }

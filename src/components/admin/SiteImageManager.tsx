@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { notifySiteImagesChanged } from "@/components/SiteImages";
 
@@ -93,7 +93,8 @@ function SlotCard({
   onChange: (url: string | null, message?: { tone: "ok"; text: string }) => void;
   onError: (text: string) => void;
 }) {
-  const [busy, setBusy] = useState<"upload" | "remove" | null>(null);
+  const [busy, setBusy] = useState<"upload" | "link" | "remove" | null>(null);
+  const [link, setLink] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
   async function upload(file: File) {
@@ -114,6 +115,34 @@ function SlotCard({
     } finally {
       setBusy(null);
       if (fileRef.current) fileRef.current.value = "";
+    }
+  }
+
+  async function applyLink(e: FormEvent) {
+    e.preventDefault();
+    const value = link.trim();
+    if (!value) {
+      onError("Paste an image link first.");
+      return;
+    }
+    setBusy("link");
+    try {
+      const res = await fetch("/api/admin/site-images", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: slot.key, url: value }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; url?: string; message?: string };
+      if (!res.ok || !data.ok || !data.url) {
+        onError(data.message ?? "Could not use that image link. Please try again.");
+        return;
+      }
+      onChange(data.url, { tone: "ok", text: `${slot.title} updated from link.` });
+      setLink("");
+    } catch {
+      onError("Network error. Please try again.");
+    } finally {
+      setBusy(null);
     }
   }
 
@@ -158,7 +187,7 @@ function SlotCard({
           <h2 className="font-display text-lg font-bold text-white">{slot.title}</h2>
           <p className="mt-1 text-sm leading-relaxed text-mist-400">{slot.description}</p>
           <p className="mt-2 text-xs text-mist-500">
-            {url ? "Using your uploaded picture." : "Currently using the built-in default."}
+            {url ? "Using your own picture." : "Currently using the built-in default."}
           </p>
         </div>
 
@@ -192,6 +221,36 @@ function SlotCard({
             </button>
           )}
         </div>
+
+        <form onSubmit={applyLink} className="flex flex-col gap-2 border-t border-white/10 pt-3">
+          <label
+            htmlFor={`site-image-link-${slot.key}`}
+            className="text-xs font-semibold uppercase tracking-wider text-mist-400"
+          >
+            Or paste an image link
+          </label>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input
+              id={`site-image-link-${slot.key}`}
+              value={link}
+              onChange={(e) => setLink(e.target.value)}
+              placeholder="https://example.com/picture.jpg"
+              inputMode="url"
+              disabled={busy !== null}
+              className="min-w-0 flex-1 rounded-lg border border-white/10 bg-ink-950/70 px-3 py-2 text-sm text-white placeholder:text-mist-500 focus:border-volt-400/70 focus:outline-none disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              disabled={busy !== null || !link.trim()}
+              className="btn btn-sm btn-secondary shrink-0 disabled:opacity-50"
+            >
+              {busy === "link" ? "Saving…" : "Use link"}
+            </button>
+          </div>
+          <p className="text-xs text-mist-500">
+            Paste a direct image link from the web. Uploading a file above still works as before.
+          </p>
+        </form>
       </div>
     </article>
   );

@@ -84,6 +84,7 @@ export function ItemsManager({
   const [rows, setRows] = useState<ItemRow[]>(initialRows);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [file, setFile] = useState<File | null>(null);
+  const [imageLink, setImageLink] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: "ok" | "bad"; text: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -108,6 +109,7 @@ export function ItemsManager({
       body.append("description", form.description);
       body.append("published", String(form.published));
       if (file) body.append("file", file);
+      if (imageLink.trim()) body.append("imageUrl", imageLink.trim());
 
       const res = await fetch("/api/admin/items", { method: "POST", body });
       const data = await readJson<{ ok?: boolean; item?: ItemRow; warning?: string }>(res);
@@ -118,6 +120,7 @@ export function ItemsManager({
       setRows((prev) => [data.item as ItemRow, ...prev]);
       setForm(EMPTY_FORM);
       setFile(null);
+      setImageLink("");
       if (fileRef.current) fileRef.current.value = "";
       setMessage({
         tone: data.warning ? "bad" : "ok",
@@ -269,9 +272,9 @@ export function ItemsManager({
             />
           </label>
 
-          <label className="block sm:col-span-2">
+          <label className="block sm:col-span-2 lg:col-span-1">
             <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-mist-400">
-              Picture
+              Picture upload
             </span>
             <input
               ref={fileRef}
@@ -280,6 +283,22 @@ export function ItemsManager({
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               className="block w-full text-sm text-mist-300 file:mr-3 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-white/15"
             />
+          </label>
+
+          <label className="block sm:col-span-2 lg:col-span-2">
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-mist-400">
+              Or paste a picture link
+            </span>
+            <input
+              value={imageLink}
+              onChange={(e) => setImageLink(e.target.value)}
+              placeholder="https://example.com/item.jpg"
+              inputMode="url"
+              className={inputClass}
+            />
+            <span className="mt-1 block text-xs text-mist-500">
+              Upload a file or paste a direct link — either one works. If both are filled, the uploaded file is used.
+            </span>
           </label>
 
           <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2 lg:col-span-3">
@@ -351,8 +370,10 @@ function ItemCard({
 }) {
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<FormState>(() => rowToForm(row));
-  const [busy, setBusy] = useState<"save" | "photo" | "remove-photo" | "delete" | null>(null);
+  const [busy, setBusy] = useState<"save" | "photo" | "photo-link" | "remove-photo" | "delete" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [linkOpen, setLinkOpen] = useState(false);
+  const [link, setLink] = useState("");
   const photoRef = useRef<HTMLInputElement>(null);
 
   async function save(e: FormEvent) {
@@ -409,6 +430,36 @@ function ItemCard({
     } finally {
       setBusy(null);
       if (photoRef.current) photoRef.current.value = "";
+    }
+  }
+
+  async function usePhotoLink(e: FormEvent) {
+    e.preventDefault();
+    const value = link.trim();
+    if (!value) {
+      setError("Paste an image link first.");
+      return;
+    }
+    setError(null);
+    setBusy("photo-link");
+    try {
+      const res = await fetch("/api/admin/product-images", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: row.slug, url: value }),
+      });
+      const data = await readJson<{ ok?: boolean; image?: { url: string } }>(res);
+      if (!res.ok || !data.ok || !data.image) {
+        setError(data.message ?? "Could not use that image link.");
+        return;
+      }
+      onUpdate({ ...row, imageUrl: data.image.url });
+      setLinkOpen(false);
+      setLink("");
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setBusy(null);
     }
   }
 
@@ -544,7 +595,18 @@ function ItemCard({
               onClick={() => photoRef.current?.click()}
               className="rounded-lg px-3 py-1.5 text-xs font-semibold text-mist-200 ring-1 ring-white/15 hover:ring-volt-400/50 disabled:opacity-50"
             >
-              {busy === "photo" ? "Uploading…" : row.imageUrl ? "Replace picture" : "Upload picture"}
+              {busy === "photo" ? "Uploading…" : row.imageUrl ? "Replace picture (upload)" : "Upload picture"}
+            </button>
+            <button
+              type="button"
+              disabled={busy !== null}
+              onClick={() => {
+                setLinkOpen((v) => !v);
+                setError(null);
+              }}
+              className="rounded-lg px-3 py-1.5 text-xs font-semibold text-mist-200 ring-1 ring-white/15 hover:ring-volt-400/50 disabled:opacity-50"
+            >
+              {linkOpen ? "Close link" : row.imageUrl ? "Replace with link" : "Use picture link"}
             </button>
             {row.imageUrl && (
               <button
@@ -557,6 +619,26 @@ function ItemCard({
               </button>
             )}
           </div>
+
+          {linkOpen && (
+            <form onSubmit={usePhotoLink} className="mt-2 flex flex-col gap-2 sm:flex-row">
+              <input
+                value={link}
+                onChange={(e) => setLink(e.target.value)}
+                placeholder="https://example.com/picture.jpg"
+                inputMode="url"
+                disabled={busy !== null}
+                className={inputClass}
+              />
+              <button
+                type="submit"
+                disabled={busy !== null || !link.trim()}
+                className="btn btn-sm btn-primary shrink-0 disabled:opacity-50"
+              >
+                {busy === "photo-link" ? "Saving…" : "Use this link"}
+              </button>
+            </form>
+          )}
 
           {error && <p className="mt-2 text-xs text-red-300">{error}</p>}
 

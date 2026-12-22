@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { ProductArt } from "@/components/shop/ProductArt";
 import type { ProductArt as ArtKind } from "@/lib/products";
 
@@ -11,7 +11,7 @@ export type PhotoRow = {
   category: string;
   art: ArtKind;
   url: string | null;
-  source: "upload" | "ai" | null;
+  source: "upload" | "ai" | "link" | null;
 };
 
 type Props = {
@@ -22,7 +22,7 @@ type Props = {
 };
 
 type Filter = "all" | "missing" | "has";
-type Busy = "upload" | "ai" | "remove" | null;
+type Busy = "upload" | "ai" | "link" | "remove" | null;
 
 const PAGE = 48;
 
@@ -30,7 +30,7 @@ async function readJson(res: Response) {
   return (await res.json().catch(() => null)) as {
     ok?: boolean;
     message?: string;
-    image?: { url: string; source: "upload" | "ai" };
+    image?: { url: string; source: "upload" | "ai" | "link" };
   } | null;
 }
 
@@ -214,6 +214,8 @@ function PhotoCard({
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
   const [extra, setExtra] = useState("");
+  const [linkOpen, setLinkOpen] = useState(false);
+  const [link, setLink] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
   async function upload(file: File) {
@@ -235,6 +237,36 @@ function PhotoCard({
     } finally {
       setBusy(null);
       if (fileRef.current) fileRef.current.value = "";
+    }
+  }
+
+  async function applyLink(e: FormEvent) {
+    e.preventDefault();
+    const value = link.trim();
+    if (!value) {
+      setError("Paste an image link first.");
+      return;
+    }
+    setBusy("link");
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/product-images", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: row.slug, url: value }),
+      });
+      const data = await readJson(res);
+      if (!res.ok || !data?.ok || !data.image) {
+        setError(data?.message ?? "Could not use that image link.");
+        return;
+      }
+      onChange({ url: data.image.url, source: data.image.source });
+      setLinkOpen(false);
+      setLink("");
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setBusy(null);
     }
   }
 
@@ -285,7 +317,7 @@ function PhotoCard({
         )}
         {row.source && (
           <span className="absolute left-2 top-2 rounded-md bg-ink-950/85 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-300">
-            {row.source === "ai" ? "AI photo" : "Uploaded"}
+            {row.source === "ai" ? "AI photo" : row.source === "link" ? "Linked image" : "Uploaded"}
           </span>
         )}
         {busy === "ai" && (
@@ -341,6 +373,17 @@ function PhotoCard({
               {row.url ? "Regenerate (AI)" : "Generate (AI)"}
             </button>
           )}
+          <button
+            type="button"
+            disabled={busy !== null}
+            onClick={() => {
+              setLinkOpen((v) => !v);
+              setError(null);
+            }}
+            className="rounded-lg px-2 py-1 text-xs font-semibold text-mist-200 ring-1 ring-white/15 hover:ring-volt-400/50 disabled:opacity-50"
+          >
+            {linkOpen ? "Close link" : row.url ? "Replace with link" : "Use link"}
+          </button>
           {row.url && (
             <button
               type="button"
@@ -352,6 +395,26 @@ function PhotoCard({
             </button>
           )}
         </div>
+
+        {linkOpen && (
+          <form onSubmit={applyLink} className="flex flex-col gap-2">
+            <input
+              value={link}
+              onChange={(e) => setLink(e.target.value)}
+              placeholder="Paste image link (https://…)"
+              inputMode="url"
+              disabled={busy !== null}
+              className="min-w-0 flex-1 rounded-lg border border-white/10 bg-ink-950 px-3 py-2 text-xs text-white placeholder:text-mist-500 focus:border-volt-400/70 focus:outline-none disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              disabled={busy !== null || !link.trim()}
+              className="btn btn-sm btn-secondary disabled:opacity-50"
+            >
+              {busy === "link" ? "Saving…" : "Use this link"}
+            </button>
+          </form>
+        )}
 
         {error && <p className="text-xs text-red-300">{error}</p>}
       </div>
