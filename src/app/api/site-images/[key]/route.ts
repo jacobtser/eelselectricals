@@ -20,6 +20,18 @@ function imageResponse(data: Buffer, mime: string) {
   });
 }
 
+function parseDataImage(url: string): { data: Buffer; mime: string } | null {
+  const match = url.match(/^data:(image\/[a-z0-9.+-]+);base64,([a-z0-9+/=\s]+)$/i);
+  if (!match) return null;
+  try {
+    const data = Buffer.from(match[2].replace(/\s/g, ""), "base64");
+    if (data.length === 0) return null;
+    return { data, mime: match[1].toLowerCase() };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Stable address for a managed business image, e.g. the social share picture.
  * Always answers with the image bytes so link-preview crawlers get a direct 200.
@@ -37,6 +49,12 @@ export async function GET(req: Request, { params }: { params: Promise<{ key: str
     /* fall through to the default */
   }
   const target = url ?? FALLBACK[key] ?? "/";
+
+  if (target.startsWith("data:image/")) {
+    const parsed = parseDataImage(target);
+    if (parsed) return imageResponse(parsed.data, parsed.mime);
+    return new NextResponse("Not found", { status: 404 });
+  }
 
   if (target.startsWith("/api/uploads/")) {
     const upload = await loadStoredUpload(target.slice("/api/uploads/".length));

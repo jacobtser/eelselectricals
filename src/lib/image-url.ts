@@ -3,6 +3,7 @@
  * /api/uploads/...). Uploading a file remains a separate option everywhere. */
 
 export const MAX_IMAGE_URL_LENGTH = 8000;
+export const MAX_DATA_IMAGE_URL_LENGTH = 3_500_000; // ~2.5 MB image as data URL
 
 export type ImageUrlResult =
   | { ok: true; url: string }
@@ -16,11 +17,38 @@ export function normalizeImageUrl(value: unknown): ImageUrlResult {
   if (!raw) {
     return { ok: false, message: "Paste an image link first." };
   }
-  if (raw.length > MAX_IMAGE_URL_LENGTH) {
-    return { ok: false, message: "That image link is too long. Try a shorter direct image link." };
+
+  // Allow pasted data image URLs (e.g. data:image/webp;base64,...).
+  if (raw.toLowerCase().startsWith("data:image/")) {
+    if (/[\s<>"']/.test(raw)) {
+      // Some sources wrap base64; remove harmless whitespace and revalidate.
+      const compact = raw.replace(/\s+/g, "");
+      if (/[\s<>"']/.test(compact) || compact.length > MAX_DATA_IMAGE_URL_LENGTH) {
+        return { ok: false, message: "That image data link is not valid." };
+      }
+      if (!/^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+$/i.test(compact)) {
+        return { ok: false, message: "That image data link is not a supported image format." };
+      }
+      return { ok: true, url: compact };
+    }
+    if (raw.length > MAX_DATA_IMAGE_URL_LENGTH) {
+      return {
+        ok: false,
+        message: "That image data is too large. Upload the image file instead.",
+      };
+    }
+    if (!/^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+$/i.test(raw)) {
+      return { ok: false, message: "That image data link is not a supported image format." };
+    }
+    return { ok: true, url: raw };
   }
+
   if (/[\s<>"']/.test(raw)) {
     return { ok: false, message: "That image link contains characters that are not allowed." };
+  }
+
+  if (raw.length > MAX_IMAGE_URL_LENGTH) {
+    return { ok: false, message: "That image link is too long. Try a shorter direct image link." };
   }
 
   if (raw.startsWith("/") && !raw.startsWith("//")) {
