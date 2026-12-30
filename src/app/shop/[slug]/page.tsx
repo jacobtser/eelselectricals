@@ -8,13 +8,14 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { PaymentDetails } from "@/components/PaymentDetails";
 import { SolarEvContact } from "@/components/SolarEvContact";
 import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
-import { brandList, brandNames, cleanText, isPriced, products } from "@/lib/products";
+import { brandList, brandNames, cleanText, products } from "@/lib/products";
 import { getDepartment, placementOf } from "@/lib/shop/catalog";
 import { liveCatalog, liveProduct } from "@/lib/shop/inventory";
 import { InstallAddOn } from "@/components/shop/InstallAddOn";
 import { StickyBuyBar } from "@/components/shop/StickyBuyBar";
 import { site } from "@/lib/site";
 import { jsonLdString } from "@/lib/security";
+import { productJsonLd } from "@/lib/shop/structured-data";
 import { paystackConfigured } from "@/lib/paystack";
 
 type Params = { slug: string };
@@ -69,26 +70,14 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   ].slice(0, 4);
   const onlinePayments = paystackConfigured();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
+  // Search data only when the page has a real price and photo (Google rejects it otherwise).
+  const jsonLd = productJsonLd(product, {
     name,
-    sku: product.sku,
-    ...(brands.length ? { brand: { "@type": "Brand", name: brands[0] } } : {}),
     description: cleanText(product.description),
-    offers: {
-      "@type": "Offer",
-      url: `${site.url}/shop/${product.slug}`,
-      priceCurrency: "GHS",
-      ...(isPriced(product)
-        ? {
-            price: product.price,
-            availability:
-              product.stock === "out" ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-          }
-        : { availability: "https://schema.org/MadeToOrder" }),
-    },
-  };
+    brand: brands[0],
+    url: `${site.url}/shop/${product.slug}`,
+    siteUrl: site.url,
+  });
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
@@ -252,10 +241,12 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
       <StickyBuyBar product={product} />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
-      />
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+        />
+      )}
     </div>
   );
 }

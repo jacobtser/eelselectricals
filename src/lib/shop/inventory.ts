@@ -239,7 +239,10 @@ export async function liveCatalog(): Promise<Map<string, Product>> {
   for (const p of products) {
     const row = inv.get(p.sku);
     if (row && !row.published) continue;
-    bySlug.set(p.slug, overlay(p, row, held.get(p.sku) ?? 0));
+    // Photo from the Photos screen, so server-rendered pages (and search data) see it too.
+    const photo = photos.get(p.slug);
+    const base = photo ? { ...p, image: photo } : p;
+    bySlug.set(p.slug, overlay(base, row, held.get(p.sku) ?? 0));
   }
   for (const record of custom) {
     const row = inv.get(record.sku);
