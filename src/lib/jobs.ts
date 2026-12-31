@@ -19,6 +19,7 @@ import type { SubmissionRecord, SubmissionStatus } from "./types";
 import { submissionStatuses } from "./types";
 
 import { stageIndex, type JobFile, type JobStage } from "./job-stages";
+import { CacheTags, expireCache } from "./public-cache";
 
 export * from "./job-stages";
 
@@ -142,7 +143,7 @@ async function save(job: JobFile): Promise<JobFile> {
 }
 
 /** Reads (or starts) the job file, applies `change`, and saves it. */
-export async function updateJob(
+async function updateJobNow(
   sub: Pick<SubmissionRecord, "id" | "ref">,
   change: (job: JobFile) => void,
 ): Promise<JobFile> {
@@ -297,3 +298,13 @@ export function scorecard(subs: SubmissionRecord[], jobs: JobFile[], sinceIso?: 
 
 /** Public numbers are printed only once there is enough real data behind them. */
 export const SCORECARD_MIN_JOBS = 10;
+
+/* Changes that public pages show: clear their shared cache (see public-cache.ts). */
+
+export async function updateJob(...args: Parameters<typeof updateJobNow>): Promise<Awaited<ReturnType<typeof updateJobNow>>> {
+  try {
+    return await updateJobNow(...args);
+  } finally {
+    expireCache(CacheTags.proof);
+  }
+}

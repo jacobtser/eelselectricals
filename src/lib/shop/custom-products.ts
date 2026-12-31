@@ -156,15 +156,20 @@ async function writeFileStore(rows: CustomProductRecord[]) {
   await fs.writeFile(FILE, JSON.stringify(rows, null, 2), "utf8");
 }
 
+/** Admin-added goods. Throws when the database fails (used by the shop cache). */
+export async function readCustomProducts(): Promise<CustomProductRecord[]> {
+  const sql = await getSql();
+  if (sql) {
+    await ensureTable(sql);
+    const rows = await sql`SELECT * FROM custom_products ORDER BY created_at ASC`;
+    return rows.map((r) => rowFromSql(r as Record<string, unknown>));
+  }
+  return await readFileStore();
+}
+
 export async function listCustomProducts(): Promise<CustomProductRecord[]> {
   try {
-    const sql = await getSql();
-    if (sql) {
-      await ensureTable(sql);
-      const rows = await sql`SELECT * FROM custom_products ORDER BY created_at ASC`;
-      return rows.map((r) => rowFromSql(r as Record<string, unknown>));
-    }
-    return await readFileStore();
+    return await readCustomProducts();
   } catch (err) {
     console.error("[custom-products] list failed", err);
     return await readFileStore().catch(() => []);

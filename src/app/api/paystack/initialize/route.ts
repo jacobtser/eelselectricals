@@ -95,7 +95,8 @@ export async function POST(req: Request) {
   const items: OrderItem[] = [];
   let amount = 0;
 
-  const live = await liveCatalog();
+  // Checkout reads the database directly, never the shared cache.
+  const live = await liveCatalog({ fresh: true });
   const holdLines: { sku: string; qty: number }[] = [];
   for (const [slug, qty] of quantities) {
     const product = live.get(slug);

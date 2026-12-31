@@ -14,7 +14,12 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function AdminLoginPage() {
-  const session = await getSession();
+  // If the database can't be reached, still show the form: signing in then
+  // explains that sign-in is paused, instead of the whole page failing.
+  const session = await getSession().catch((err) => {
+    console.error("[login] could not check the current session", err);
+    return null;
+  });
   if (session) redirect(homeFor(session.role));
 
   return (

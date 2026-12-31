@@ -15,6 +15,7 @@ import type {
 } from "./types";
 import { contactRefPrefix, makeRef } from "./types";
 import type postgres from "postgres";
+import { CacheTags, expireCache } from "./public-cache";
 
 /* -------------------------------------------------------------------------- */
 /* Storage backend: Postgres (Neon / Vercel Postgres) with a JSON file        */
@@ -46,6 +47,30 @@ export async function getSql(): Promise<Sql | null> {
   globalThis.__pfSql = sql;
   return sql;
 }
+
+/**
+ * True when an error means the database can't be reached right now, for
+ * example the free plan's monthly compute allowance is used up (Postgres code
+ * 53000) or the connection timed out. Used to show staff a clear message.
+ */
+export function isDatabaseUnavailable(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const e = err as { code?: unknown; message?: unknown };
+  const code = typeof e.code === "string" ? e.code : "";
+  const message = typeof e.message === "string" ? e.message : "";
+  return (
+    code === "53000" ||
+    code === "57P01" ||
+    code === "CONNECT_TIMEOUT" ||
+    code === "ECONNREFUSED" ||
+    code === "ECONNRESET" ||
+    code === "ETIMEDOUT" ||
+    /exceeded the (compute time )?quota|CONNECT_TIMEOUT/i.test(message)
+  );
+}
+
+export const DATABASE_UNAVAILABLE_MESSAGE =
+  "Sign-in is paused because the team database isn't answering right now. Your account is safe. Please try again later.";
 
 async function ensureTable(sql: Sql) {
   if (globalThis.__pfTableReady) return;
@@ -458,7 +483,7 @@ export async function getSubmission(id: string): Promise<SubmissionRecord | null
   return rows.find((r) => r.id === id) ?? null;
 }
 
-export async function updateStatus(
+async function updateStatusNow(
   id: string,
   status: SubmissionStatus,
 ): Promise<SubmissionRecord | null> {
@@ -521,7 +546,7 @@ export async function listAssignedSubmissions(staffId: string): Promise<Submissi
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
-export async function deleteSubmission(id: string): Promise<boolean> {
+async function deleteSubmissionNow(id: string): Promise<boolean> {
   const sql = await getSql();
   if (sql) {
     await ensureTable(sql);
@@ -773,7 +798,7 @@ export async function listKnowledgeEntries(): Promise<KnowledgeRecord[]> {
   return (await readKnowledgeStore()).slice(0, 500);
 }
 
-export async function createKnowledgeEntry(input: {
+async function createKnowledgeEntryNow(input: {
   question: string;
   answer: string;
   keywords?: string[];
@@ -807,7 +832,7 @@ export async function createKnowledgeEntry(input: {
   return record;
 }
 
-export async function updateKnowledgeEntry(
+async function updateKnowledgeEntryNow(
   id: string,
   input: { question?: string; answer?: string; keywords?: string[] },
 ): Promise<KnowledgeRecord | null> {
@@ -853,7 +878,7 @@ export async function updateKnowledgeEntry(
   return rows[idx];
 }
 
-export async function deleteKnowledgeEntry(id: string): Promise<boolean> {
+async function deleteKnowledgeEntryNow(id: string): Promise<boolean> {
   const sql = await getSql();
   if (sql) {
     await ensureKnowledgeTables(sql);
@@ -937,7 +962,7 @@ export async function listKnowledgeGaps(
     .slice(0, 200);
 }
 
-export async function answerKnowledgeGap(
+async function answerKnowledgeGapNow(
   id: string,
   answer: string,
   keywords?: string[],
@@ -1109,4 +1134,54 @@ export async function deleteProductImage(slug: string): Promise<boolean> {
   if (next.length === rows.length) return false;
   await writeProductImageStore(next);
   return true;
+}
+
+/* Changes that public pages show: clear their shared cache (see public-cache.ts). */
+
+export async function updateStatus(...args: Parameters<typeof updateStatusNow>): Promise<Awaited<ReturnType<typeof updateStatusNow>>> {
+  try {
+    return await updateStatusNow(...args);
+  } finally {
+    expireCache(CacheTags.proof);
+  }
+}
+
+export async function deleteSubmission(...args: Parameters<typeof deleteSubmissionNow>): Promise<Awaited<ReturnType<typeof deleteSubmissionNow>>> {
+  try {
+    return await deleteSubmissionNow(...args);
+  } finally {
+    expireCache(CacheTags.proof);
+  }
+}
+
+export async function createKnowledgeEntry(...args: Parameters<typeof createKnowledgeEntryNow>): Promise<Awaited<ReturnType<typeof createKnowledgeEntryNow>>> {
+  try {
+    return await createKnowledgeEntryNow(...args);
+  } finally {
+    expireCache(CacheTags.knowledge);
+  }
+}
+
+export async function updateKnowledgeEntry(...args: Parameters<typeof updateKnowledgeEntryNow>): Promise<Awaited<ReturnType<typeof updateKnowledgeEntryNow>>> {
+  try {
+    return await updateKnowledgeEntryNow(...args);
+  } finally {
+    expireCache(CacheTags.knowledge);
+  }
+}
+
+export async function deleteKnowledgeEntry(...args: Parameters<typeof deleteKnowledgeEntryNow>): Promise<Awaited<ReturnType<typeof deleteKnowledgeEntryNow>>> {
+  try {
+    return await deleteKnowledgeEntryNow(...args);
+  } finally {
+    expireCache(CacheTags.knowledge);
+  }
+}
+
+export async function answerKnowledgeGap(...args: Parameters<typeof answerKnowledgeGapNow>): Promise<Awaited<ReturnType<typeof answerKnowledgeGapNow>>> {
+  try {
+    return await answerKnowledgeGapNow(...args);
+  } finally {
+    expireCache(CacheTags.knowledge);
+  }
 }

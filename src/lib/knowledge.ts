@@ -1,4 +1,5 @@
 import { listKnowledgeEntries } from "./db";
+import { CacheTags, cachedRead } from "./public-cache";
 import { categories, formatGHS, getProduct, products, type Product } from "./products";
 import { paystackConfigured } from "./paystack";
 import { site } from "./site";
@@ -1011,9 +1012,13 @@ export const builtInKnowledge: KnowledgeEntry[] = [
  * page. A database failure must never take the assistant offline, so it falls
  * back to the built-in knowledge.
  */
+// The help page and the assistant read the team's answers through the shared
+// cache; adding or editing an answer clears it (see db.ts).
+const cachedKnowledgeEntries = cachedRead("knowledge-v1", CacheTags.knowledge, listKnowledgeEntries);
+
 export async function loadKnowledge(): Promise<KnowledgeEntry[]> {
   try {
-    const records = await listKnowledgeEntries();
+    const records = await cachedKnowledgeEntries();
     return [...builtInKnowledge, ...records.map(toKnowledgeEntry)];
   } catch (error) {
     console.error("[assistant] could not load learned knowledge", error);

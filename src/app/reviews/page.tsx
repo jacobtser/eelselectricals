@@ -3,7 +3,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import { PageHero } from "@/components/PageHero";
 import { Stars } from "@/components/reviews/Stars";
-import { listReviews, ratingAspects, reviewServices, summarize, toPublic } from "@/lib/reviews";
+import { listPublishedReviewsCached, ratingAspects, reviewServices, summarize } from "@/lib/reviews";
 
 export const metadata: Metadata = {
   title: "Customer reviews",
@@ -14,7 +14,7 @@ export const revalidate = 120;
 
 export default async function ReviewsPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const sp = await searchParams;
-  const all = (await listReviews({ publishedOnly: true }).catch(() => [])).map(toPublic);
+  const all = await listPublishedReviewsCached().catch(() => []);
   const service = reviewServices.find((s) => s.id === sp.service)?.id;
   const shown = service ? all.filter((r) => r.service === service) : all;
   const { count, average } = summarize(shown);
