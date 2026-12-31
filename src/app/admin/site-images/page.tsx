@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminSiteImagesPage() {
   const session = await requirePermission("products", "edit");
-  const [images, persistent] = await Promise.all([getSiteImages(), isPersistent()]);
+  const [images, persistent] = await Promise.all([getSiteImages({ fresh: true }), isPersistent()]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">

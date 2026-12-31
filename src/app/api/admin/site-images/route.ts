@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { CacheTags, expireCache } from "@/lib/public-cache";
 import { audit, sessionWith } from "@/lib/auth";
 import { isSameOrigin } from "@/lib/security";
 import { deleteSiteImage, isSiteImageKey, setSiteImage } from "@/lib/site-images";
@@ -26,6 +27,7 @@ function bad(message: string, status = 422) {
 
 /** Re-render every page with the new header/footer logo. */
 function notifySiteImages() {
+  expireCache(CacheTags.siteImages);
   revalidatePath("/", "layout");
 }
 

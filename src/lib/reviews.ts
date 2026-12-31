@@ -10,6 +10,7 @@ import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { getSql } from "@/lib/db";
+import { CacheTags, cachedRead, expireCache } from "./public-cache";
 
 export const reviewServices = [
   { id: "home", label: "Home electrical" },
@@ -200,7 +201,7 @@ export async function getByToken(token: string): Promise<ReviewRecord | null> {
   return row ? strip(row) : null;
 }
 
-export async function submitReview(
+async function submitReviewNow(
   token: string,
   input: { name: string; area: string; overall: number; aspects: Partial<Record<Aspect, number>>; text: string },
 ): Promise<"ok" | "invalid" | "used"> {
@@ -270,7 +271,7 @@ export function summarize(reviews: Pick<ReviewRecord, "overall">[]): { count: nu
   return { count: rated.length, average: Math.round(avg * 10) / 10 };
 }
 
-export async function replyToReview(id: string, reply: string): Promise<boolean> {
+async function replyToReviewNow(id: string, reply: string): Promise<boolean> {
   const sql = await getSql();
   if (sql) {
     await ensure(sql);
@@ -287,7 +288,7 @@ export async function replyToReview(id: string, reply: string): Promise<boolean>
 }
 
 /** Hide a review only for abuse or private details; the reason is kept. */
-export async function setHidden(id: string, hidden: boolean, reason: string | null): Promise<boolean> {
+async function setHiddenNow(id: string, hidden: boolean, reason: string | null): Promise<boolean> {
   const status = hidden ? "hidden" : "published";
   const sql = await getSql();
   if (sql) {
@@ -306,3 +307,34 @@ export async function setHidden(id: string, hidden: boolean, reason: string | nu
   await writeFile(rows);
   return true;
 }
+
+/* Changes that public pages show: clear their shared cache (see public-cache.ts). */
+
+export async function submitReview(...args: Parameters<typeof submitReviewNow>): Promise<Awaited<ReturnType<typeof submitReviewNow>>> {
+  try {
+    return await submitReviewNow(...args);
+  } finally {
+    expireCache(CacheTags.proof);
+  }
+}
+
+export async function replyToReview(...args: Parameters<typeof replyToReviewNow>): Promise<Awaited<ReturnType<typeof replyToReviewNow>>> {
+  try {
+    return await replyToReviewNow(...args);
+  } finally {
+    expireCache(CacheTags.proof);
+  }
+}
+
+export async function setHidden(...args: Parameters<typeof setHiddenNow>): Promise<Awaited<ReturnType<typeof setHiddenNow>>> {
+  try {
+    return await setHiddenNow(...args);
+  } finally {
+    expireCache(CacheTags.proof);
+  }
+}
+
+/** Published reviews in their public form, from the shared cache (for /reviews). */
+export const listPublishedReviewsCached = cachedRead("published-reviews-v1", CacheTags.proof, async () =>
+  (await listReviews({ publishedOnly: true })).map(toPublic),
+);

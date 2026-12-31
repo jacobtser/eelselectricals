@@ -13,9 +13,10 @@ import { getSql, listProductImages } from "@/lib/db";
 import { products, type Product, type StockStatus } from "@/lib/products";
 import {
   customProductToProduct,
-  listCustomProducts,
+  readCustomProducts,
   type CustomProductRecord,
 } from "./custom-products";
+import { CacheTags, cachedRead, expireCache } from "@/lib/public-cache";
 
 export type InventoryRow = {
   sku: string;
@@ -204,36 +205,89 @@ function overlay(p: Product, row: InventoryRow | undefined, held: number): Produ
 type Live = { bySlug: Map<string, Product>; at: number };
 let cache: Live | null = null;
 // While building the static shop pages, reuse one database read for the whole
-// worker. At request time the catalogue is always read fresh: admin edits must
-// show straight away, including on a page that is being re-rendered.
+// worker.
 const BUILDING = process.env.NEXT_PHASE === "phase-production-build";
 const CACHE_MS = BUILDING ? 30_000 : 0;
 
-/** Published products with live price and stock. */
-export async function liveCatalog(): Promise<Map<string, Product>> {
-  if (CACHE_MS > 0 && cache && Date.now() - cache.at < CACHE_MS) return cache.bySlug;
-  let inv = new Map<string, InventoryRow>();
-  let held = new Map<string, number>();
-  let custom: CustomProductRecord[] = [];
-  let photos = new Map<string, string>();
+type ShopData = {
+  inv: [string, InventoryRow][];
+  held: [string, number][];
+  custom: CustomProductRecord[];
+  photos: [string, string][];
+};
 
+/** One read of everything the shop lays over the catalogue. Throws if any part fails. */
+async function readShopData(): Promise<ShopData> {
+  const [inv, held, custom, photos] = await Promise.all([
+    listInventory(),
+    heldUnits(),
+    readCustomProducts(),
+    listProductImages(),
+  ]);
+  return {
+    inv: [...inv.entries()],
+    held: [...held.entries()],
+    custom,
+    photos: photos.map((img) => [img.slug, img.url]),
+  };
+}
+
+/**
+ * Public pages share one cached copy of the shop data (see public-cache.ts),
+ * so visitors and search engines don't keep the database awake. Staff edits,
+ * holds and paid orders clear it at once (expireShopData). A hold that runs
+ * out on its own shows as free again at the next hourly refresh; checkout
+ * always reads the database directly.
+ */
+const cachedShopData = cachedRead("shop-data-v1", CacheTags.shop, readShopData);
+
+/** Read each part on its own, so one failing table doesn't hide the rest. */
+async function readShopDataSettled(): Promise<ShopData> {
+  const out: ShopData = { inv: [], held: [], custom: [], photos: [] };
   const [invRes, heldRes, customRes, photoRes] = await Promise.allSettled([
     listInventory(),
     heldUnits(),
-    listCustomProducts(),
+    readCustomProducts(),
     listProductImages(),
   ]);
-  if (invRes.status === "fulfilled") inv = invRes.value;
+  if (invRes.status === "fulfilled") out.inv = [...invRes.value.entries()];
   else console.error("[inventory] falling back to catalogue values", invRes.reason);
-  if (heldRes.status === "fulfilled") held = heldRes.value;
+  if (heldRes.status === "fulfilled") out.held = [...heldRes.value.entries()];
   else console.error("[inventory] could not load held units", heldRes.reason);
-  if (customRes.status === "fulfilled") custom = customRes.value;
+  if (customRes.status === "fulfilled") out.custom = customRes.value;
   else console.error("[inventory] could not load custom items", customRes.reason);
-  if (photoRes.status === "fulfilled") {
-    photos = new Map(photoRes.value.map((img) => [img.slug, img.url]));
+  if (photoRes.status === "fulfilled") out.photos = photoRes.value.map((img) => [img.slug, img.url]);
+  else console.error("[inventory] could not load product photos", photoRes.reason);
+  return out;
+}
+
+/** Clear the cached shop data after stock, prices, photos or holds change. */
+export function expireShopData() {
+  cache = null;
+  expireCache(CacheTags.shop);
+}
+
+/**
+ * Published products with live price and stock. Public pages use the shared
+ * cache; pass `fresh: true` where a stale value would matter (payments, admin).
+ */
+export async function liveCatalog(opts: { fresh?: boolean } = {}): Promise<Map<string, Product>> {
+  if (CACHE_MS > 0 && cache && Date.now() - cache.at < CACHE_MS) return cache.bySlug;
+
+  let data: ShopData;
+  if (opts.fresh || BUILDING) {
+    data = await readShopDataSettled();
   } else {
-    console.error("[inventory] could not load product photos", photoRes.reason);
+    try {
+      data = await cachedShopData();
+    } catch (err) {
+      console.error("[inventory] shared shop data unavailable, reading parts directly", err);
+      data = await readShopDataSettled();
+    }
   }
+  const inv = new Map(data.inv);
+  const held = new Map(data.held);
+  const photos = new Map(data.photos);
 
   const bySlug = new Map<string, Product>();
   for (const p of products) {
@@ -244,7 +298,7 @@ export async function liveCatalog(): Promise<Map<string, Product>> {
     const base = photo ? { ...p, image: photo } : p;
     bySlug.set(p.slug, overlay(base, row, held.get(p.sku) ?? 0));
   }
-  for (const record of custom) {
+  for (const record of data.custom) {
     const row = inv.get(record.sku);
     if (row && !row.published) continue;
     const base = customProductToProduct(record, photos.get(record.slug) ?? null);
@@ -254,13 +308,25 @@ export async function liveCatalog(): Promise<Map<string, Product>> {
   return bySlug;
 }
 
+/** Public map of product slug to photo URL, from the shared cache. */
+export async function publicProductPhotos(): Promise<Record<string, string>> {
+  let pairs: [string, string][];
+  try {
+    pairs = (await cachedShopData()).photos;
+  } catch (err) {
+    console.error("[inventory] shared shop data unavailable for photos", err);
+    pairs = (await listProductImages()).map((img) => [img.slug, img.url]);
+  }
+  return Object.fromEntries(pairs);
+}
+
 export async function liveProduct(slug: string): Promise<Product | undefined> {
   return (await liveCatalog()).get(slug);
 }
 
 /** Clear the cached catalogue so admin edits show up straight away. */
 export function invalidateCatalog() {
-  cache = null;
+  expireShopData();
 }
 
 /* --------------------------------- writes --------------------------------- */

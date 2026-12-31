@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { getSql } from "@/lib/db";
+import { CacheTags, cachedRead } from "@/lib/public-cache";
 
 /* -------------------------------------------------------------------------- */
 /* Business pictures managed from the team portal                             */
@@ -67,23 +68,45 @@ function rowFromSql(r: Record<string, unknown>): SiteImageRecord {
   };
 }
 
+/** Throws when the database fails, so the shared cache never stores a failure. */
+async function readSiteImageRecords(): Promise<SiteImageRecord[]> {
+  const sql = await getSql();
+  if (sql) {
+    await ensureTable(sql);
+    const rows = await sql`SELECT * FROM site_images`;
+    return rows.map((r) => rowFromSql(r as Record<string, unknown>));
+  }
+  return await readFileStore();
+}
+
 export async function listSiteImageRecords(): Promise<SiteImageRecord[]> {
   try {
-    const sql = await getSql();
-    if (sql) {
-      await ensureTable(sql);
-      const rows = await sql`SELECT * FROM site_images`;
-      return rows.map((r) => rowFromSql(r as Record<string, unknown>));
-    }
-    return await readFileStore();
+    return await readSiteImageRecords();
   } catch (err) {
     console.error("[site-images] list failed", err);
     return await readFileStore().catch(() => []);
   }
 }
 
-export async function getSiteImages(): Promise<SiteImages> {
-  const rows = await listSiteImageRecords();
+// Every public page shows the logo, so the public read comes from the shared cache.
+const cachedSiteImageRecords = cachedRead("site-images-v1", CacheTags.siteImages, readSiteImageRecords);
+
+/**
+ * Logo and share picture. Public pages use the shared cache; the admin screen
+ * passes `fresh: true` to see the database as it is.
+ */
+export async function getSiteImages(opts: { fresh?: boolean } = {}): Promise<SiteImages> {
+  let rows: SiteImageRecord[];
+  if (opts.fresh) {
+    rows = await listSiteImageRecords();
+  } else {
+    try {
+      rows = await cachedSiteImageRecords();
+    } catch (err) {
+      console.error("[site-images] list failed", err);
+      rows = await readFileStore().catch(() => []);
+    }
+  }
   const out: SiteImages = { ...DEFAULT_SITE_IMAGES };
   for (const row of rows) out[row.key] = row.url;
   return out;

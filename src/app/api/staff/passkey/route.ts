@@ -9,6 +9,7 @@ import {
 } from "@/lib/staff/passkeys";
 import { removePasskeys } from "@/lib/staff/store";
 import { fail, readJson, str } from "@/lib/staff/http";
+import { DATABASE_UNAVAILABLE_MESSAGE, isDatabaseUnavailable } from "@/lib/db";
 
 export const runtime = "nodejs";
 
@@ -21,6 +22,16 @@ export const runtime = "nodejs";
  *   { step: "remove", id }                → removes one of your passkeys
  */
 export async function POST(req: Request) {
+  try {
+    return await handle(req);
+  } catch (err) {
+    if (!isDatabaseUnavailable(err)) throw err;
+    console.error("[passkey] database unavailable", err);
+    return fail(DATABASE_UNAVAILABLE_MESSAGE, 503);
+  }
+}
+
+async function handle(req: Request) {
   const parsed = await readJson(req);
   if (!parsed.ok) return parsed.res;
   const step = str(parsed.body.step, 30);
